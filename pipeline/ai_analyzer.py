@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import time
+from typing import Callable, TypeVar
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
+
+T = TypeVar("T")
 
 
 class ExtractedEntities(BaseModel):
@@ -44,17 +48,35 @@ class GeminiAnalyzer:
         self.client = genai.Client(api_key=api_key)
         self.model = model
 
+    @staticmethod
+    def _call_with_retry(fn: Callable[[], T], max_retries: int = 5, base_delay: float = 2.0) -> T:
+        """遇到 503 UNAVAILABLE 或 429 時以指數退避重試，最多 max_retries 次。"""
+        for attempt in range(max_retries):
+            try:
+                return fn()
+            except Exception as exc:
+                msg = str(exc)
+                is_retryable = ("503" in msg) or ("UNAVAILABLE" in msg) or ("429" in msg)
+                if not is_retryable or attempt == max_retries - 1:
+                    raise
+                delay = base_delay * (2**attempt)
+                print(f"[Gemini Retry] 遇到暫時性錯誤 ({msg[:80]}...)，{delay:.1f}s 後進行第 {attempt + 1}/{max_retries} 次重試...")
+                time.sleep(delay)
+        raise RuntimeError("Unreachable retry state")
+
     def analyze_article(self, title: str, plain_text: str) -> tuple[ArticleAnalysis, dict[str, int]]:
         prompt = f"標題：{title}\n\n內文：\n{plain_text[:4000]}"
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=ArticleAnalysis,
-                temperature=0.1,
-            ),
+        response = self._call_with_retry(
+            lambda: self.client.models.generate_content(
+                model=self.model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_schema=ArticleAnalysis,
+                    temperature=0.1,
+                ),
+            )
         )
         usage = getattr(response, "usage_metadata", None)
         tokens = {
@@ -64,25 +86,29 @@ class GeminiAnalyzer:
         }
         return ArticleAnalysis.model_validate_json(response.text), tokens
 
-    def embed_texts(self, texts: list[str], model: str = "text-embedding-004") -> list[list[float]]:
+    def embed_texts(self, texts: list[str], model: str = "gemini-embedding-001") -> list[list[float]]:
         if not texts:
             return []
-        result = self.client.models.embed_content(
-            model=model,
-            contents=texts,
+        result = self._call_with_retry(
+            lambda: self.client.models.embed_content(
+                model=model,
+                contents=texts,
+            )
         )
         return [e.values for e in result.embeddings]
 
     def generate_story_gap_analysis(self, articles_brief: list[dict[str, str]]) -> StoryGapAnalysis:
         formatted = json.dumps(articles_brief, ensure_ascii=False, indent=2)
         prompt = f"以下是同一跨年度永續故事線的歷年報導摘要，請生成暫定故事名稱、主要校區系所、MRV 證據缺口與補訪問題清單：\n{formatted}"
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=StoryGapAnalysis,
-                temperature=0.2,
-            ),
+        response = self._call_with_retry(
+            lambda: self.client.models.generate_content(
+                model=self.model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=StoryGapAnalysis,
+                    temperature=0.2,
+                ),
+            )
         )
         return StoryGapAnalysis.model_validate_json(response.text)

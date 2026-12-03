@@ -1,14 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, FileText, ArrowRight } from "lucide-react";
+import { fetchStats, fetchStories, type Stats } from "../lib/api";
 import type { Story, StoryStatus } from "../types";
-
-interface Stats {
-  totalArticles: number;
-  discovered: number;
-  developing: number;
-  publishedGradeA: number;
-}
 
 const COLUMNS: { status: StoryStatus; title: string; badge: string }[] = [
   { status: "discovered", title: "探索礦脈 (Discovered)", badge: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300" },
@@ -22,13 +16,10 @@ export function KanbanPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/api/stats").then((r) => (r.ok ? (r.json() as Promise<Stats>) : null)),
-      fetch("/api/stories").then((r) => (r.ok ? (r.json() as Promise<{ stories: Story[] }>) : { stories: [] })),
-    ])
-      .then(([sData, stData]) => {
-        if (sData) setStats(sData);
-        if (stData?.stories) setStories(stData.stories);
+    Promise.all([fetchStats(), fetchStories()])
+      .then(([sData, stList]) => {
+        setStats(sData);
+        setStories(stList);
       })
       .finally(() => setLoading(false));
   }, []);

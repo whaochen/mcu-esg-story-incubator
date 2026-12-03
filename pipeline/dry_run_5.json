@@ -1,0 +1,86 @@
+{
+  "total_fetched": 5,
+  "passed_ai": 4,
+  "token_usage": {
+    "prompt_tokens": 2952,
+    "candidates_tokens": 1088,
+    "total_tokens": 4040
+  },
+  "articles": [
+    {
+      "id": 57543,
+      "title": "從建築到視覺設計 銘傳校友與學生齊放金點設計獎光彩",
+      "published_at": "2026-12-03T09:33:09",
+      "wp_url": "https://www.week.mcu.edu.tw/57543/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳校友與學生於2026金點設計獎表現亮眼。建築系校友方俊傑以《捷運台北車站B3｜以系統模組建立永續範本》獲年度設計獎；商設系校友李宜軒操刀頒獎典禮主視覺；商設系學生作品《紙祀》則關注傳統祭祀之剩食與環境負擔，獲金點概念設計獎標章，展現永續設計實力。"
+    },
+    {
+      "id": 57444,
+      "title": "高雄市校友會屏東藝文之旅 相挺蔡蓮梅校友創作展",
+      "published_at": "2026-11-26T09:56:50",
+      "wp_url": "https://www.week.mcu.edu.tw/57444/",
+      "filter_status": "passed",
+      "campus": "高雄市校友會",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "高雄市校友會組織理監事一行人前往屏東參訪蔡蓮梅校友創作展，行程中串聯校友捐贈車站公益鋼琴與支持校友創業店家，展現強大校友凝聚力與社會參與意象。"
+    },
+    {
+      "id": 57442,
+      "title": "銘傳時光機｜專屬銘傳人的三合一選舉",
+      "published_at": "2026-11-25T16:36:50",
+      "wp_url": "https://www.week.mcu.edu.tw/57442/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "gri_tags": [
+        "GRI 405 性別平等與多元化"
+      ],
+      "stars_tags": [
+        "EN 參與",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "本文回顧銘傳大學學生自治的三合一選舉歷史與學生議會設立過程，並提及創辦人鼓勵女性從政之理念及傑出校友潘維剛從政事蹟，展現校園民主參與及性別平權之實踐價值。"
+    },
+    {
+      "id": 57416,
+      "title": "銘傳台美雙碩士學程招生 12月辦4場說明會",
+      "published_at": "2026-11-24T10:20:43",
+      "wp_url": "https://www.week.mcu.edu.tw/57416/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 57409,
+      "title": "凱基人壽郭瑜玲總經理返母校 攜手銘傳培育金融人才",
+      "published_at": "2026-11-23T14:01:14",
+      "wp_url": "https://www.week.mcu.edu.tw/57409/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "gri_tags": [
+        "GRI 404 就業與培訓"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學商設科校友、凱基人壽總經理郭瑜玲返校與李選士校長簽署產學合作協定。雙方將從課程、實習、獎學金及職涯發展四大面向合作，結合企業資源與大學教育，培育金融人才並助學弟妹接軌產業。"
+    }
+  ]
+}

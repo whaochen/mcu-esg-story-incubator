@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Search, ExternalLink } from "lucide-react";
+import { fetchArticles } from "../lib/api";
 import type { Article } from "../types";
 
 export function ArchivePage() {
@@ -8,12 +9,7 @@ export function ArchivePage() {
   const [filterStatus, setFilterStatus] = useState("");
 
   const loadArticles = () => {
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (filterStatus) params.set("filter_status", filterStatus);
-    fetch(`/api/articles?${params.toString()}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ articles: Article[] }>) : { articles: [] }))
-      .then((d) => setArticles(d.articles || []));
+    fetchArticles(q, filterStatus).then(setArticles);
   };
 
   useEffect(() => {

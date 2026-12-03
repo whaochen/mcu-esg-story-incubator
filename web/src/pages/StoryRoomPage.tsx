@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ExternalLink, Download, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { fetchStoryDetail } from "../lib/api";
 import type { Article, ReviewLog, Story, StoryStatus } from "../types";
 
 const DIMENSIONS = [
@@ -21,8 +22,7 @@ export function StoryRoomPage() {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`/api/stories/${id}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ story: Story; articles: Article[]; logs: ReviewLog[] }>) : Promise.reject("載入失敗")))
+    fetchStoryDetail(id)
       .then((data) => {
         setStory(data.story);
         setArticles(data.articles || []);
