@@ -1,0 +1,126 @@
+"""第一道：WordPress REST API 增量擷取與零 Token 規則過濾器。"""
+
+from __future__ import annotations
+
+import html
+from dataclasses import dataclass
+from typing import Any
+
+import httpx
+from bs4 import BeautifulSoup
+
+from config import (
+    BLACKLIST_CATEGORY_IDS,
+    BLACKLIST_TITLE_KEYWORDS,
+    WHITELIST_CATEGORY_IDS,
+    WP_API_BASE,
+)
+
+
+@dataclass
+class RawArticle:
+    id: int
+    wp_url: str
+    title: str
+    published_at: str
+    publish_year: int
+    category_ids: list[int]
+    plain_text: str
+    featured_image_url: str | None
+    filter_status: str  # "passed" | "excluded_rule"
+
+
+def clean_html_to_text(raw_html: str) -> str:
+    """將 WordPress HTML 內文轉為純文字。"""
+    soup = BeautifulSoup(raw_html or "", "html.parser")
+    text = soup.get_text(separator="\n", strip=True)
+    return html.unescape(text)
+
+
+def apply_rule_filter(title: str, category_ids: list[int]) -> str:
+    """執行第一道零 Token 規則過濾，回傳 'passed' 或 'excluded_rule'。"""
+    cat_set = set(category_ids)
+    if cat_set & BLACKLIST_CATEGORY_IDS:
+        return "excluded_rule"
+    if not (cat_set & set(WHITELIST_CATEGORY_IDS)):
+        return "excluded_rule"
+    for kw in BLACKLIST_TITLE_KEYWORDS:
+        if kw in title:
+            return "excluded_rule"
+    return "passed"
+
+
+def extract_featured_image(post: dict[str, Any]) -> str | None:
+    """從 _embedded 中擷取精選圖片 URL。"""
+    embedded = post.get("_embedded", {})
+    media_list = embedded.get("wp:featuredmedia", [])
+    if media_list and isinstance(media_list, list):
+        first = media_list[0]
+        if isinstance(first, dict):
+            return first.get("source_url")
+    return None
+
+
+def fetch_posts(
+    after: str | None = None,
+    limit: int | None = None,
+    per_page: int = 50,
+) -> list[RawArticle]:
+    """從《銘傳一週》WP REST API 增量拉取白名單分類文章。"""
+    articles: list[RawArticle] = []
+    page = 1
+    categories_param = ",".join(str(c) for c in WHITELIST_CATEGORY_IDS)
+
+    with httpx.Client(timeout=30.0, follow_redirects=True) as client:
+        while True:
+            params: dict[str, Any] = {
+                "categories": categories_param,
+                "per_page": min(per_page, limit - len(articles)) if limit else per_page,
+                "page": page,
+                "orderby": "date",
+                "order": "asc" if after else "desc",
+                "_embed": "wp:featuredmedia",
+            }
+            if after:
+                params["after"] = after
+
+            resp = client.get(WP_API_BASE, params=params)
+            if resp.status_code == 400:
+                break
+            resp.raise_for_status()
+
+            posts = resp.json()
+            if not posts:
+                break
+
+            for post in posts:
+                title = clean_html_to_text(post.get("title", {}).get("rendered", ""))
+                published_at = post.get("date", "")
+                publish_year = int(published_at[:4]) if len(published_at) >= 4 else 0
+                category_ids = post.get("categories", [])
+                content_html = post.get("content", {}).get("rendered", "")
+                plain_text = clean_html_to_text(content_html)
+                status = apply_rule_filter(title, category_ids)
+
+                articles.append(
+                    RawArticle(
+                        id=int(post["id"]),
+                        wp_url=post.get("link", ""),
+                        title=title,
+                        published_at=published_at,
+                        publish_year=publish_year,
+                        category_ids=category_ids,
+                        plain_text=plain_text,
+                        featured_image_url=extract_featured_image(post),
+                        filter_status=status,
+                    )
+                )
+                if limit and len(articles) >= limit:
+                    return articles
+
+            total_pages = int(resp.headers.get("X-WP-TotalPages", "1"))
+            if page >= total_pages:
+                break
+            page += 1
+
+    return articles
