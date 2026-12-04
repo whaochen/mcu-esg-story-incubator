@@ -2,11 +2,11 @@ name: Daily ESG Story Sync
 
 on:
   schedule:
-    - cron: "0 18 * * *" # 每天?�灣?��??�晨 02:00 (UTC 18:00)
+    - cron: "0 18 * * *" # 每天?�灣?��??�晨 02:00 (UTC 18:00)
   workflow_dispatch:
     inputs:
       limit:
-        description: "?�次?��?篇數上�?"
+        description: "本次抓取篇數上限（預設 450）"
         required: false
         default: "450"
 
