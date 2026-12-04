@@ -55,6 +55,18 @@ def apply_rule_filter(
     return "passed"
 
 
+def fetch_total_post_count(baseline: int = 20561) -> int:
+    """向《銘傳一週》WP REST API 查詢目前全站公開文章總數（以 20,561 作為啟動基準保底）。"""
+    try:
+        with httpx.Client(timeout=15.0, follow_redirects=True) as client:
+            resp = client.get(WP_API_BASE, params={"per_page": 1})
+            resp.raise_for_status()
+            total = int(resp.headers.get("X-WP-Total", str(baseline)))
+            return max(baseline, total)
+    except Exception:
+        return baseline
+
+
 def fetch_categories() -> list[dict[str, Any]]:
     """列出《銘傳一週》WordPress API 的所有分類 ID、名稱與文章數。"""
     cat_url = WP_API_BASE.replace("/posts", "/categories")

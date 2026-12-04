@@ -13,7 +13,7 @@ from clusterer import cluster_articles
 from config import PipelineConfig
 from d1_sync import D1Client
 from media_handler import R2MediaHandler
-from wp_fetcher import fetch_categories, fetch_posts
+from wp_fetcher import fetch_categories, fetch_posts, fetch_total_post_count
 
 
 def load_checkpoint(checkpoint_path: str) -> tuple[set[int], list[dict[str, Any]]]:
@@ -298,17 +298,25 @@ def run_pipeline(
                         d1.execute("UPDATE articles SET r2_thumb_key = ? WHERE id = ?", [thumb_key, aid])
 
     if dry_run:
-        total_passed = sum(1 for r in dry_run_records if r.get("filter_status") == "passed")
+        # 依 id 去重，確保累計統計精確
+        dedup_map: dict[int, dict[str, Any]] = {}
+        for r in dry_run_records:
+            if "id" in r:
+                dedup_map[int(r["id"])] = r
+        deduped_records = list(dedup_map.values())
+        total_passed = sum(1 for r in deduped_records if r.get("filter_status") == "passed")
+        corpus_total = fetch_total_post_count(20561)
         summary = {
-            "total_fetched": len(dry_run_records),
+            "corpus_total": corpus_total,
+            "total_fetched": len(deduped_records),
             "passed_ai": total_passed,
             "token_usage": token_totals,
             "stories": dry_run_stories,
-            "articles": dry_run_records,
+            "articles": deduped_records,
         }
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, ensure_ascii=False, indent=2)
-        print(f"[Dry Run] 已輸出結果至 {output_path}，Token 消耗：{token_totals}")
+        print(f"[Dry Run] 已輸出結果至 {output_path}（母體 {corpus_total} / 累計盤點 {len(deduped_records)} / 有效 {total_passed}），Token 消耗：{token_totals}")
 
     if d1 and raw_articles:
         latest_date = max(a.published_at for a in raw_articles if a.published_at)

@@ -5,6 +5,7 @@ import { MasterArchitectureBlueprint } from "../components/MasterArchitectureBlu
 import { AiMethodologyMatrix } from "../components/AiMethodologyMatrix";
 
 interface DryRunStats {
+  corpusTotal: number;
   totalFetched: number;
   passedAi: number;
   storyCount: number;
@@ -95,6 +96,7 @@ const STANDARD_CITATION = `本年度永續報告書之故事素材盤點，係�
 
 export function ArchitecturePage() {
   const [stats, setStats] = useState<DryRunStats>({
+    corpusTotal: 20561,
     totalFetched: 50,
     passedAi: 48,
     storyCount: MOCK_CONSTELLATIONS.length,
@@ -108,6 +110,7 @@ export function ArchitecturePage() {
       .then((r) =>
         r.ok
           ? (r.json() as Promise<{
+              corpus_total?: number;
               total_fetched?: number;
               passed_ai?: number;
               stories?: unknown[];
@@ -117,8 +120,13 @@ export function ArchitecturePage() {
       )
       .then((data) => {
         if (!data) return;
-        const latest = data.articles?.[0]?.published_at?.slice(0, 10) || "2026-12-03";
+        const dates = (data.articles ?? [])
+          .map((a) => a.published_at?.slice(0, 10) || "")
+          .filter(Boolean)
+          .sort();
+        const latest = dates.length > 0 ? dates[dates.length - 1] : "2026-12-03";
         setStats({
+          corpusTotal: data.corpus_total ?? 20561,
           totalFetched: data.total_fetched ?? data.articles?.length ?? 50,
           passedAi: data.passed_ai ?? 48,
           storyCount: data.stories && data.stories.length > 0 ? data.stories.length : MOCK_CONSTELLATIONS.length,
@@ -163,7 +171,7 @@ export function ArchitecturePage() {
           {/* 即時 KPI 轉換條 */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: "母體總量", value: "20,561 篇", sub: "《銘傳一週》十年紀實" },
+              { label: "母體總量", value: `${stats.corpusTotal.toLocaleString()} 篇`, sub: "啟動基數 20,561 篇 + 持續新增報導" },
               { label: "已盤點篇數", value: `${stats.totalFetched} 篇`, sub: `更新至 ${stats.lastUpdated}` },
               { label: "有效永續語料", value: `${stats.passedAi} 篇`, sub: "通過雙軌指標對齊" },
               { label: "已成形跨年度故事線", value: `${stats.storyCount} 條`, sub: "可核對離巢或補件" },

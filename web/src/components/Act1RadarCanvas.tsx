@@ -7,6 +7,7 @@ interface Act1RadarCanvasProps {
   activeLens: LensCategory;
   onLensChange: (lens: LensCategory) => void;
   onScrollDown: () => void;
+  corpusTotal?: number;
 }
 
 const CAMPUSES = ["桃園校區", "台北校區", "金門分部", "美國分校", "跨校區"] as const;
@@ -42,6 +43,7 @@ export function Act1RadarCanvas({
   activeLens,
   onLensChange,
   onScrollDown,
+  corpusTotal = 20561,
 }: Act1RadarCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [replayCount, setReplayCount] = useState(0);
@@ -97,9 +99,9 @@ export function Act1RadarCanvas({
       const isCruising = elapsed > scanDuration;
       const scanX = rawProgress * w;
 
-      // 更新年份游標 (2016 -> 2026) 與中央計數 (0 -> 20,561)
+      // 更新年份游標 (2016 -> 2026) 與中央計數 (0 -> corpusTotal)
       setScanYear(Math.min(2026, Math.round(2016 + rawProgress * 10)));
-      setArticleCount(Math.round(rawProgress * 20561));
+      setArticleCount(Math.round(rawProgress * corpusTotal));
 
       ctx.clearRect(0, 0, w, h);
 
@@ -254,7 +256,7 @@ export function Act1RadarCanvas({
           <span>十年校園記憶星圖 · 已掃描 {articleCount.toLocaleString()} 篇報導</span>
         </div>
         <h1 className="font-serif font-bold tracking-tight leading-tight text-3xl md:text-5xl text-[#F8FAFC]">
-          <span className="block md:whitespace-nowrap">過去十年，銘傳做了 20,561 件事。</span>
+          <span className="block md:whitespace-nowrap">過去十年，銘傳做了 {corpusTotal.toLocaleString()} 件事。</span>
           <span className="block md:whitespace-nowrap text-[#F59E0B] mt-2">
             它們一直都在，只是還沒被串起來。
           </span>

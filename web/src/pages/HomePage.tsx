@@ -11,6 +11,7 @@ import { MOCK_CONSTELLATIONS, type ConstellationStory, type LensCategory } from 
 
 export function HomePage() {
   const [stories, setStories] = useState<ConstellationStory[]>(MOCK_CONSTELLATIONS);
+  const [corpusTotal, setCorpusTotal] = useState<number>(20561);
   const [activeLens, setActiveLens] = useState<LensCategory>("all");
   const [fledgeStory, setFledgeStory] = useState<ConstellationStory | null>(null);
 
@@ -23,8 +24,11 @@ export function HomePage() {
 
   useEffect(() => {
     fetch("/dry_run_50.json")
-      .then((r) => (r.ok ? (r.json() as Promise<{ stories?: ConstellationStory[] }>) : null))
+      .then((r) => (r.ok ? (r.json() as Promise<{ corpus_total?: number; stories?: ConstellationStory[] }>) : null))
       .then((data) => {
+        if (data?.corpus_total) {
+          setCorpusTotal(data.corpus_total);
+        }
         if (data?.stories && data.stories.length > 0) {
           setStories(data.stories);
         }
@@ -101,6 +105,7 @@ export function HomePage() {
         activeLens={activeLens}
         onLensChange={setActiveLens}
         onScrollDown={() => act3Ref.current?.scrollIntoView({ behavior: "smooth" })}
+        corpusTotal={corpusTotal}
       />
 
       <Act2StoryThread story={featuredStory} />
