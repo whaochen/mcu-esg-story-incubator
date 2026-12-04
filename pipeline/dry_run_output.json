@@ -1,0 +1,151 @@
+{
+  "total_fetched": 490,
+  "passed_ai": 0,
+  "token_usage": {
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "total_tokens": 0
+  },
+  "articles": [
+    {
+      "id": 49375,
+      "title": "銘傳大學2025海青班招生佔半數 大馬巡迴說明會引熱烈迴響",
+      "published_at": "2024-08-08T08:42:29",
+      "wp_url": "https://www.week.mcu.edu.tw/49375/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46279,
+      "title": "十力創意金句暨品牌SLOGN設計大賽 萬元獎金等你哦！",
+      "published_at": "2023-11-07T10:26:52",
+      "wp_url": "https://www.week.mcu.edu.tw/46279/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 42296,
+      "title": "33屆銘傳文藝獎 戶外頒獎初體驗",
+      "published_at": "2022-05-06T15:25:38",
+      "wp_url": "https://www.week.mcu.edu.tw/42296/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 15935,
+      "title": "【銘傳一週983期】北銘金鳴獎 孫翊家 劉婉瀅 一鳴驚人",
+      "published_at": "2017-05-31T21:54:47",
+      "wp_url": "https://www.week.mcu.edu.tw/15935/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 5030,
+      "title": "【銘傳一週981期】暑期設計學院體驗營招生",
+      "published_at": "2017-05-14T23:10:28",
+      "wp_url": "https://www.week.mcu.edu.tw/5030/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3870,
+      "title": "【973】翻滾青春 數位學伴招募",
+      "published_at": "2017-03-04T22:19:21",
+      "wp_url": "https://www.week.mcu.edu.tw/3870/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3799,
+      "title": "【973】翻滾青春 數位學伴招募",
+      "published_at": "2017-03-03T17:36:48",
+      "wp_url": "https://www.week.mcu.edu.tw/3799/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3777,
+      "title": "【973】IELTS雅思密集專班招生中",
+      "published_at": "2017-03-02T10:34:25",
+      "wp_url": "https://www.week.mcu.edu.tw/3777/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3500,
+      "title": "【972】英語教學中心＞數位學伴團隊向你招手",
+      "published_at": "2017-02-18T15:19:16",
+      "wp_url": "https://www.week.mcu.edu.tw/3500/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 2014,
+      "title": "【964】應英系＞招募明年三月國際研討會義工",
+      "published_at": "2016-11-04T16:53:32",
+      "wp_url": "https://www.week.mcu.edu.tw/2014/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 980,
+      "title": "【957】華語教學中心>>華語義工熱情招募",
+      "published_at": "2016-09-10T16:19:31",
+      "wp_url": "https://www.week.mcu.edu.tw/980/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 951,
+      "title": "【957】北銘>跆拳道校隊招募新血",
+      "published_at": "2016-09-10T14:42:35",
+      "wp_url": "https://www.week.mcu.edu.tw/951/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 699,
+      "title": "【105S】數位學伴計畫團隊向你招手",
+      "published_at": "2016-08-18T10:51:39",
+      "wp_url": "https://www.week.mcu.edu.tw/699/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 422,
+      "title": "【105新生特刊】156個社團 向你招手",
+      "published_at": "2016-08-02T11:17:20",
+      "wp_url": "https://www.week.mcu.edu.tw/422/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 14651,
+      "title": "【944】時報金犢獎 週三台北校園說明會",
+      "published_at": "2016-06-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/14651/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3651,
+      "title": "喚起創作的心跳 27th文藝獎啟動",
+      "published_at": "2015-11-30T20:06:50",
+      "wp_url": "https://www.week.mcu.edu.tw/3651/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 14312,
+      "title": "【926】數位學伴計畫招募 週二說明會登場",
+      "published_at": "2015-09-21T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/14312/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13676,
+      "title": "【914】傳播學院>第24屆時報金犢獎校園4/8說明會",
+      "published_at": "2015-03-30T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13676/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13648,
+      "title": "【913】師資生招生列車啟動 說明會陸續登場",
+      "published_at": "2015-03-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13648/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13378,
+      "title": "【908】兩岸招生中心蒞校與陸生座談",
+      "published_at": "2014-12-27T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13378/",
+      "filter_status": "excluded_rule"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
-"""MCU ESG Story Incubator - 背景資料管線主進入點。"""
+"""MCU ESG Story Incubator - 背景資料管線主進入點（支援斷點續傳與指定分類抓取）。"""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import uuid
 from typing import Any
 
@@ -12,13 +13,47 @@ from clusterer import cluster_articles
 from config import PipelineConfig
 from d1_sync import D1Client
 from media_handler import R2MediaHandler
-from wp_fetcher import fetch_posts
+from wp_fetcher import fetch_categories, fetch_posts
+
+
+def load_checkpoint(checkpoint_path: str) -> tuple[set[int], list[dict[str, Any]]]:
+    """讀取本機 JSONL 斷點進度檔，回傳已處理之 post_id 集合與紀錄。"""
+    seen_ids: set[int] = set()
+    records: list[dict[str, Any]] = []
+    if not os.path.exists(checkpoint_path):
+        return seen_ids, records
+
+    with open(checkpoint_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+                if "id" in rec:
+                    seen_ids.add(int(rec["id"]))
+                    records.append(rec)
+            except json.JSONDecodeError:
+                continue
+    return seen_ids, records
+
+
+def flush_checkpoint(checkpoint_path: str, batch: list[dict[str, Any]]) -> None:
+    """將批次紀錄附加寫入 JSONL 斷點進度檔。"""
+    if not batch:
+        return
+    with open(checkpoint_path, "a", encoding="utf-8") as f:
+        for rec in batch:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"[Checkpoint] 已存檔 {len(batch)} 筆進度至 {checkpoint_path}")
 
 
 def run_pipeline(
     limit: int | None = None,
     dry_run: bool = False,
     output_path: str = "dry_run_output.json",
+    checkpoint_path: str = "checkpoint.jsonl",
+    categories: list[int] | None = None,
 ) -> None:
     cfg = PipelineConfig.from_env()
     d1 = None if dry_run else D1Client(cfg.cf_account_id, cfg.d1_database_id, cfg.cf_api_token)
@@ -31,27 +66,35 @@ def run_pipeline(
     )
     analyzer = GeminiAnalyzer(cfg.gemini_api_key) if cfg.gemini_api_key else None
 
+    seen_ids, existing_records = load_checkpoint(checkpoint_path)
+    if seen_ids:
+        print(f"[Checkpoint] 偵測到既有進度，將自動跳過已處理的 {len(seen_ids)} 篇文章。")
+
     after_watermark = d1.get_sync_state("wp_last_after") if d1 else None
-    print(f"[1/4] 開始擷取《銘傳一週》WP API（after={after_watermark}, limit={limit}）...")
-    raw_articles = fetch_posts(after=after_watermark, limit=limit)
+    print(f"[1/4] 開始擷取《銘傳一週》WP API（categories={categories or '白名單'}, after={after_watermark}, limit={limit}）...")
+    raw_articles = fetch_posts(after=after_watermark, limit=limit, categories=categories)
     print(f"      共擷取 {len(raw_articles)} 篇。")
 
     passed_articles: list[dict[str, Any]] = []
-    dry_run_records: list[dict[str, Any]] = []
+    dry_run_records: list[dict[str, Any]] = list(existing_records) if dry_run else []
+    pending_checkpoint: list[dict[str, Any]] = []
     token_totals = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
 
     for art in raw_articles:
+        if art.id in seen_ids:
+            continue
+
         if art.filter_status != "passed":
+            rec = {
+                "id": art.id,
+                "title": art.title,
+                "published_at": art.published_at,
+                "wp_url": art.wp_url,
+                "filter_status": "excluded_rule",
+            }
+            pending_checkpoint.append(rec)
             if dry_run:
-                dry_run_records.append(
-                    {
-                        "id": art.id,
-                        "title": art.title,
-                        "published_at": art.published_at,
-                        "wp_url": art.wp_url,
-                        "filter_status": "excluded_rule",
-                    }
-                )
+                dry_run_records.append(rec)
             if d1:
                 d1.execute(
                     """
@@ -69,6 +112,9 @@ def run_pipeline(
                         "excluded_rule",
                     ],
                 )
+            if len(pending_checkpoint) >= 50:
+                flush_checkpoint(checkpoint_path, pending_checkpoint)
+                pending_checkpoint.clear()
             continue
 
         if not analyzer:
@@ -77,24 +123,28 @@ def run_pipeline(
         analysis, tokens = analyzer.analyze_article(art.title, art.plain_text)
         for k in token_totals:
             token_totals[k] += tokens[k]
+
+        gri_list = [t.value for t in analysis.gri_tags]
+        stars_list = [t.value for t in analysis.stars_tags]
         final_status = "passed" if analysis.is_esg_relevant else "excluded_ai"
         snapshot_key = r2.upload_text_snapshot(art.id, art.plain_text) if r2 else ""
 
+        rec = {
+            "id": art.id,
+            "title": art.title,
+            "published_at": art.published_at,
+            "wp_url": art.wp_url,
+            "filter_status": final_status,
+            "campus": analysis.campus,
+            "lens": analysis.lens.value,
+            "gri_tags": gri_list,
+            "stars_tags": stars_list,
+            "maturity_score": analysis.maturity_score,
+            "ai_summary": analysis.ai_summary,
+        }
+        pending_checkpoint.append(rec)
         if dry_run:
-            dry_run_records.append(
-                {
-                    "id": art.id,
-                    "title": art.title,
-                    "published_at": art.published_at,
-                    "wp_url": art.wp_url,
-                    "filter_status": final_status,
-                    "campus": analysis.campus,
-                    "gri_tags": analysis.gri_tags,
-                    "stars_tags": analysis.stars_tags,
-                    "maturity_score": analysis.maturity_score,
-                    "ai_summary": analysis.ai_summary,
-                }
-            )
+            dry_run_records.append(rec)
 
         if d1:
             d1.execute(
@@ -123,8 +173,8 @@ def run_pipeline(
                     json.dumps(art.category_ids),
                     analysis.campus,
                     analysis.entities.model_dump_json(),
-                    json.dumps(analysis.gri_tags, ensure_ascii=False),
-                    json.dumps(analysis.stars_tags, ensure_ascii=False),
+                    json.dumps(gri_list, ensure_ascii=False),
+                    json.dumps(stars_list, ensure_ascii=False),
                     analysis.ai_summary,
                     analysis.maturity_score,
                     snapshot_key,
@@ -140,11 +190,20 @@ def run_pipeline(
                     "published_at": art.published_at,
                     "publish_year": art.publish_year,
                     "ai_summary": analysis.ai_summary,
-                    "gri_tags": analysis.gri_tags,
-                    "stars_tags": analysis.stars_tags,
+                    "gri_tags": gri_list,
+                    "stars_tags": stars_list,
                     "featured_image_url": art.featured_image_url,
                 }
             )
+
+        # 每完成 50 篇文章自動存檔至本機 JSONL
+        if len(pending_checkpoint) >= 50:
+            flush_checkpoint(checkpoint_path, pending_checkpoint)
+            pending_checkpoint.clear()
+
+    if pending_checkpoint:
+        flush_checkpoint(checkpoint_path, pending_checkpoint)
+        pending_checkpoint.clear()
 
     print(f"[2/4] 通過第二道 AI 雙軌貼標：{len(passed_articles)} 篇。")
 
@@ -219,8 +278,26 @@ def run_pipeline(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="MCU ESG Story Incubator Pipeline")
+    parser.add_argument("--list-categories", action="store_true", help="列出《銘傳一週》WP API 所有分類 ID 與文章數")
+    parser.add_argument("--category", type=str, default=None, help="指定抓取分類 ID（可用逗號分隔，例如 14,15）")
     parser.add_argument("--limit", type=int, default=None, help="抽樣驗證篇數上限（例如 50）")
     parser.add_argument("--dry-run", action="store_true", help="僅執行擷取與 AI 分析，不寫入 D1/R2，並輸出本機 JSON")
     parser.add_argument("--output", type=str, default="dry_run_output.json", help="Dry Run 輸出 JSON 路徑")
+    parser.add_argument("--checkpoint", type=str, default="checkpoint.jsonl", help="斷點續傳 JSONL 進度檔路徑")
     args = parser.parse_args()
-    run_pipeline(limit=args.limit, dry_run=args.dry_run, output_path=args.output)
+
+    if args.list_categories:
+        cats = fetch_categories()
+        print(f"{'ID':>6} | {'文章數':>6} | 分類名稱")
+        print("-" * 40)
+        for c in cats:
+            print(f"{c['id']:>6} | {c['count']:>6} | {c['name']}")
+    else:
+        cat_ids = [int(x.strip()) for x in args.category.split(",") if x.strip()] if args.category else None
+        run_pipeline(
+            limit=args.limit,
+            dry_run=args.dry_run,
+            output_path=args.output,
+            checkpoint_path=args.checkpoint,
+            categories=cat_ids,
+        )

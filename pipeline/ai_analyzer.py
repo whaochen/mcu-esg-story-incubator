@@ -4,12 +4,41 @@ from __future__ import annotations
 
 import json
 import time
+from enum import Enum
 from typing import Callable, TypeVar
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
 T = TypeVar("T")
+
+
+class GriTag(str, Enum):
+    GRI_102 = "GRI 102 治理"
+    GRI_203 = "GRI 203 間接經濟衝擊"
+    GRI_302 = "GRI 302 能源"
+    GRI_304 = "GRI 304 生物多樣性"
+    GRI_305 = "GRI 305 排放"
+    GRI_306 = "GRI 306 廢棄物"
+    GRI_403 = "GRI 403 職業安全衛生"
+    GRI_404 = "GRI 404 訓練與教育"
+    GRI_413 = "GRI 413 當地社區"
+
+
+class StarsTag(str, Enum):
+    AC = "AC 課程"
+    OP = "OP 營運"
+    EN = "EN 社會參與"
+    PA = "PA 規劃與行政"
+    IN = "IN 創新"
+
+
+class SustainabilityLens(str, Enum):
+    LOCAL = "地方創生"
+    NETZERO = "淨零校園"
+    GLOBAL = "跨國共融"
+    TEN_POWERS = "十力教育"
+    GOVERNANCE = "全校治理"
 
 
 class ExtractedEntities(BaseModel):
@@ -21,9 +50,10 @@ class ExtractedEntities(BaseModel):
 class ArticleAnalysis(BaseModel):
     is_esg_relevant: bool = Field(description="是否具備環境、社會、治理或大學永續內化價值")
     campus: str = Field(default="", description="主要校區或系所（如：桃園校區、台北校區、金門分部、美國分校）")
+    lens: SustainabilityLens = Field(default=SustainabilityLens.GOVERNANCE, description="對應之五大永續透鏡")
     entities: ExtractedEntities = Field(default_factory=ExtractedEntities)
-    gri_tags: list[str] = Field(default_factory=list, description="對齊之 GRI 準則標籤，如 GRI 302 能源")
-    stars_tags: list[str] = Field(default_factory=list, description="對齊之 AASHE STARS 標籤，如 AC 課程、OP 營運、EN 參與")
+    gri_tags: list[GriTag] = Field(default_factory=list, description="嚴格對齊之 GRI 準則標籤")
+    stars_tags: list[StarsTag] = Field(default_factory=list, description="嚴格對齊之 AASHE STARS 標籤")
     ai_summary: str = Field(default="", description="100 字以內之客觀繁體中文摘要")
     maturity_score: int = Field(ge=1, le=5, description="單篇永續內化潛力初評 (1-5)")
 
@@ -44,23 +74,33 @@ SYSTEM_PROMPT = """你是銘傳大學永續發展辦公室的資深編輯與 ESG
 
 
 class GeminiAnalyzer:
-    def __init__(self, api_key: str, model: str = "gemini-3.5-flash-lite") -> None:
+    def __init__(self, api_key: str, model: str = "gemini-3.5-flash-lite", rate_limit_sec: float = 4.5) -> None:
         self.client = genai.Client(api_key=api_key)
         self.model = model
+        self.rate_limit_sec = rate_limit_sec
+        self._last_call_ts = 0.0
 
-    @staticmethod
-    def _call_with_retry(fn: Callable[[], T], max_retries: int = 5, base_delay: float = 2.0) -> T:
-        """遇到 503 UNAVAILABLE 或 429 時以指數退避重試，最多 max_retries 次。"""
+    def _wait_rate_limit(self) -> None:
+        """每次呼叫 Gemini API 前強制間隔 rate_limit_sec 秒（預設 4.5 秒）。"""
+        elapsed = time.monotonic() - self._last_call_ts
+        if self._last_call_ts > 0 and elapsed < self.rate_limit_sec:
+            time.sleep(self.rate_limit_sec - elapsed)
+        self._last_call_ts = time.monotonic()
+
+    def _call_with_retry(self, fn: Callable[[], T], max_retries: int = 5, base_delay: float = 2.0) -> T:
+        """遇到 429 時退避等待 60 秒；遇到 503 UNAVAILABLE 時以指數退避重試，最多 max_retries 次。"""
         for attempt in range(max_retries):
+            self._wait_rate_limit()
             try:
                 return fn()
             except Exception as exc:
                 msg = str(exc)
-                is_retryable = ("503" in msg) or ("UNAVAILABLE" in msg) or ("429" in msg)
-                if not is_retryable or attempt == max_retries - 1:
+                is_429 = "429" in msg or "RESOURCE_EXHAUSTED" in msg
+                is_503 = "503" in msg or "UNAVAILABLE" in msg
+                if not (is_429 or is_503) or attempt == max_retries - 1:
                     raise
-                delay = base_delay * (2**attempt)
-                print(f"[Gemini Retry] 遇到暫時性錯誤 ({msg[:80]}...)，{delay:.1f}s 後進行第 {attempt + 1}/{max_retries} 次重試...")
+                delay = 60.0 if is_429 else base_delay * (2**attempt)
+                print(f"[Gemini Retry] 遇到 {'429 限流' if is_429 else '503 暫時不可用'}，{delay:.1f}s 後進行第 {attempt + 1}/{max_retries} 次重試...")
                 time.sleep(delay)
         raise RuntimeError("Unreachable retry state")
 
