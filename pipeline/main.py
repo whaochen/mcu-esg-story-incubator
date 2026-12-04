@@ -8,7 +8,7 @@ import os
 import uuid
 from typing import Any
 
-from ai_analyzer import GeminiAnalyzer
+from ai_analyzer import GeminiAnalyzer, QuotaExhaustedError
 from clusterer import cluster_articles
 from config import PipelineConfig
 from d1_sync import D1Client
@@ -120,7 +120,11 @@ def run_pipeline(
         if not analyzer:
             continue
 
-        analysis, tokens = analyzer.analyze_article(art.title, art.plain_text)
+        try:
+            analysis, tokens = analyzer.analyze_article(art.title, art.plain_text)
+        except QuotaExhaustedError as exc:
+            print(f"[Quota] 偵測到 Gemini 每日配額上限 ({exc})，優雅停止本次 AI 分析並保留既有進度。")
+            break
         for k in token_totals:
             token_totals[k] += tokens[k]
 
@@ -209,9 +213,13 @@ def run_pipeline(
 
     if analyzer and len(passed_articles) >= 3:
         print("[3/4] 執行 Text Embedding + HDBSCAN 跨年度聚類...")
-        texts = [f"{a['title']}\n{a['ai_summary']}" for a in passed_articles]
-        embeddings = analyzer.embed_texts(texts)
-        clusters = cluster_articles(passed_articles, embeddings)
+        try:
+            texts = [f"{a['title']}\n{a['ai_summary']}" for a in passed_articles]
+            embeddings = analyzer.embed_texts(texts)
+        except QuotaExhaustedError as exc:
+            print(f"[Quota] 聚類階段遇到配額上限 ({exc})，略過本次聚類，保留已貼標資料。")
+            embeddings = []
+        clusters = cluster_articles(passed_articles, embeddings) if embeddings else []
         print(f"      發現 {len(clusters)} 個符合「>=3 年且 >=3 篇」之候選故事線。")
 
         art_map = {a["id"]: a for a in passed_articles}

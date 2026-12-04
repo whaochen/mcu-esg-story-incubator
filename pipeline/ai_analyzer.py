@@ -13,6 +13,10 @@ from pydantic import BaseModel, Field
 T = TypeVar("T")
 
 
+class QuotaExhaustedError(RuntimeError):
+    """Gemini API 每日配額耗盡（429 RESOURCE_EXHAUSTED）時拋出，供主流程優雅停止。"""
+
+
 class GriTag(str, Enum):
     GRI_102 = "GRI 102 治理"
     GRI_203 = "GRI 203 間接經濟衝擊"
@@ -87,8 +91,8 @@ class GeminiAnalyzer:
             time.sleep(self.rate_limit_sec - elapsed)
         self._last_call_ts = time.monotonic()
 
-    def _call_with_retry(self, fn: Callable[[], T], max_retries: int = 5, base_delay: float = 2.0) -> T:
-        """遇到 429 時退避等待 60 秒；遇到 503 UNAVAILABLE 時以指數退避重試，最多 max_retries 次。"""
+    def _call_with_retry(self, fn: Callable[[], T], max_retries: int = 3, base_delay: float = 2.0) -> T:
+        """遇到 429 最多重試 2 次（每次 15s），若仍為 429 或每日配額耗盡則拋出 QuotaExhaustedError。"""
         for attempt in range(max_retries):
             self._wait_rate_limit()
             try:
@@ -96,10 +100,14 @@ class GeminiAnalyzer:
             except Exception as exc:
                 msg = str(exc)
                 is_429 = "429" in msg or "RESOURCE_EXHAUSTED" in msg
+                is_daily_quota = "PerDay" in msg or "RPD" in msg or "Quota exceeded" in msg
+                if is_429 and (is_daily_quota or attempt >= 1):
+                    raise QuotaExhaustedError(f"Gemini API quota exhausted: {msg[:120]}") from exc
+
                 is_503 = "503" in msg or "UNAVAILABLE" in msg
                 if not (is_429 or is_503) or attempt == max_retries - 1:
                     raise
-                delay = 60.0 if is_429 else base_delay * (2**attempt)
+                delay = 15.0 if is_429 else base_delay * (2**attempt)
                 print(f"[Gemini Retry] 遇到 {'429 限流' if is_429 else '503 暫時不可用'}，{delay:.1f}s 後進行第 {attempt + 1}/{max_retries} 次重試...")
                 time.sleep(delay)
         raise RuntimeError("Unreachable retry state")
