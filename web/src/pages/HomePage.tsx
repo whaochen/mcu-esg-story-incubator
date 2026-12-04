@@ -5,6 +5,8 @@ import { Act2StoryThread } from "../components/Act2StoryThread";
 import { Act3DualTrack } from "../components/Act3DualTrack";
 import { Act4FledgeModal } from "../components/Act4FledgeModal";
 import { StoryFilterBar, type MaturityFilter } from "../components/StoryFilterBar";
+import { BlindSpotRescueCard } from "../components/BlindSpotRescueCard";
+import { getRelatedSynonyms } from "../data/synonymMap";
 import { MOCK_CONSTELLATIONS, type ConstellationStory, type LensCategory } from "../data/mockConstellations";
 
 export function HomePage() {
@@ -58,6 +60,13 @@ export function HomePage() {
     });
   }, [stories, query, campusFilter, maturityFilter]);
 
+  const hasActiveFilter = query.trim() !== "" || campusFilter !== "全部校區" || maturityFilter !== "all";
+  const showRescueCard = hasActiveFilter && filteredStories.length < 3;
+  const synonymSuggestions = useMemo(
+    () => (showRescueCard ? getRelatedSynonyms(query, campusFilter) : []),
+    [showRescueCard, query, campusFilter]
+  );
+
   const handleResetFilters = () => {
     setQuery("");
     setCampusFilter("全部校區");
@@ -97,6 +106,17 @@ export function HomePage() {
           totalCount={stories.length}
           onReset={handleResetFilters}
         />
+
+        {showRescueCard && (
+          <BlindSpotRescueCard
+            filteredCount={filteredStories.length}
+            suggestions={synonymSuggestions}
+            maturity={maturityFilter}
+            onSelectSuggestion={(term) => setQuery(term)}
+            onSwitchToSprouting={() => setMaturityFilter("sprouting")}
+            onReset={handleResetFilters}
+          />
+        )}
 
         {filteredStories.length === 0 ? (
           <div className="max-w-3xl mx-auto px-6 py-20 text-center space-y-4">
