@@ -211,16 +211,16 @@ export function Act1RadarCanvas({
       onMouseLeave={() => setTooltip(null)}
       className="relative w-screen h-screen min-h-[720px] overflow-hidden bg-[#0B1120] text-[#F8FAFC] flex flex-col justify-between"
     >
-      {/* 頂部刊頭與年份游標 / 重新探勘按鈕 */}
-      <div className="relative z-20 max-w-6xl w-full mx-auto px-6 pt-7 flex items-center justify-between text-xs text-[#94A3B8]">
+      {/* 頂部刊頭與年份游標 / 重新探勘按鈕（預留頂部空間避開右上角懸浮導覽膠囊） */}
+      <div className="relative z-20 max-w-6xl w-full mx-auto px-6 pt-16 sm:pt-14 flex flex-wrap items-center justify-between gap-3 text-xs text-[#94A3B8]">
         <span className="font-medium tracking-widest uppercase text-[#10B981]">
           MCU ESG Story Incubator
         </span>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-amber-400">2016 ➔ {scanYear}</span>
           <button
             onClick={() => setReplayCount((c) => c + 1)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 text-white hover:bg-white/10 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 text-white hover:bg-white/10 transition whitespace-nowrap"
           >
             <RotateCw className="w-3 h-3" />
             <span>⟳ 重新雷達探勘</span>
