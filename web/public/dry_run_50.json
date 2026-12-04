@@ -1,10 +1,10 @@
 {
-  "total_fetched": 490,
-  "passed_ai": 0,
+  "total_fetched": 10,
+  "passed_ai": 9,
   "token_usage": {
-    "prompt_tokens": 0,
-    "candidates_tokens": 0,
-    "total_tokens": 0
+    "prompt_tokens": 6861,
+    "candidates_tokens": 2582,
+    "total_tokens": 9443
   },
   "articles": [
     {
@@ -7637,6 +7637,183 @@
       ],
       "maturity_score": 1,
       "ai_summary": "銘傳大學財金系舉辦「財金週」活動，以大富翁環遊世界為主題，於萊爾富前廣場進行表演、遊戲及美食展售，旨在豐富校園生活與促進師生互動。"
+    },
+    {
+      "id": 57543,
+      "title": "從建築到視覺設計 銘傳校友與學生齊放金點設計獎光彩",
+      "published_at": "2026-12-03T09:33:09",
+      "wp_url": "https://www.week.mcu.edu.tw/57543/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳建築系與商設系校友及學生於「2026金點設計獎」表現優異。校友方俊傑以北捷改造案獲年度設計獎，李宜軒操刀頒獎典禮主視覺；學生作品《紙祀》則獲概念設計獎標章，展現銘傳人在永續設計與文化傳承上的卓越實力。"
+    },
+    {
+      "id": 57444,
+      "title": "高雄市校友會屏東藝文之旅 相挺蔡蓮梅校友創作展",
+      "published_at": "2026-11-26T09:56:50",
+      "wp_url": "https://www.week.mcu.edu.tw/57444/",
+      "filter_status": "passed",
+      "campus": "高雄市校友會",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "高雄市校友會理事長陳麗華帶領理監事一行人前往屏東美術館參觀蔡蓮梅校友創作展，並走訪校友串聯之公益鋼琴與勝利星村店家，展現銘傳校友凝聚力與在地文化參與。"
+    },
+    {
+      "id": 57442,
+      "title": "銘傳時光機｜專屬銘傳人的三合一選舉",
+      "published_at": "2026-11-25T16:36:50",
+      "wp_url": "https://www.week.mcu.edu.tw/57442/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "本文回顧銘傳學生自治歷史，介紹校園「三合一選舉」之演變與學生議會設立。同時提及創辦人鼓勵女性「從政」理念及第一位從政校友潘維剛的事蹟，展現校園民主治理與公民參與實踐。"
+    },
+    {
+      "id": 57416,
+      "title": "銘傳台美雙碩士學程招生 12月辦4場說明會",
+      "published_at": "2026-11-24T10:20:43",
+      "wp_url": "https://www.week.mcu.edu.tw/57416/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 57409,
+      "title": "凱基人壽郭瑜玲總經理返母校 攜手銘傳培育金融人才",
+      "published_at": "2026-11-23T14:01:14",
+      "wp_url": "https://www.week.mcu.edu.tw/57409/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學校友、凱基人壽總經理郭瑜玲返校與李選士校長簽署產學合作協定。雙方將透過課程、實習、獎學金與職涯發展四大面向深化合作，結合企業資源與大學教育，培育未來金融人才並助學子接軌產業。"
+    },
+    {
+      "id": 57406,
+      "title": "銘傳攜手凱基人壽深化產學合作 培育保險金融新世代人才",
+      "published_at": "2026-11-23T13:52:13",
+      "wp_url": "https://www.week.mcu.edu.tw/57406/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學與凱基人壽簽署產學合作協定，結合課程、實習、獎學金與職涯發展四大方向，由校友總經理郭瑜玲推動，深化金融保險人才培育並實踐企業社會責任。"
+    },
+    {
+      "id": 57396,
+      "title": "丁菱娟校友推新書《人生下半場，關係剛剛好就好》 分享45堂人際關係課",
+      "published_at": "2026-11-20T17:15:32",
+      "wp_url": "https://www.week.mcu.edu.tw/57396/",
+      "filter_status": "passed",
+      "campus": "全校治理",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳傑出校友、公關教母丁菱娟出版新書《人生下半場，關係剛剛好就好》，透過45堂人際關係課分享自我覺醒與人際相處智慧，鼓勵讀者在人生下半場學會放下與接納，展現終身學習與社會關懷之永續內化價值。"
+    },
+    {
+      "id": 57380,
+      "title": "銘傳校友屠潔製播《Go For Gold：運科台灣隊》再奪亞洲電視大獎",
+      "published_at": "2026-11-20T15:20:08",
+      "wp_url": "https://www.week.mcu.edu.tw/57380/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳廣告系校友屠潔製作並主持之運動紀實節目《Go For Gold：運科台灣隊》，榮獲第31屆亞洲電視大獎最佳體育節目獎與國際傳媒優異大獎。節目聚焦運動科學與平權，展現台灣運動員韌性。"
+    },
+    {
+      "id": 57347,
+      "title": "台北市校友會攜手校友處辦陽明山一日遊 迎接母校70校慶",
+      "published_at": "2026-11-19T08:33:47",
+      "wp_url": "https://www.week.mcu.edu.tw/57347/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "校友服務暨資源發展處與台北市校友會共同舉辦「陽明山芒花一日遊」，吸引師長與校友熱情參與。活動結合歷史文化導覽與在地餐敘，凝聚校友向心力，為即將到來的七十週年校慶展開暖身交流。"
+    },
+    {
+      "id": 57337,
+      "title": "銘傳傳播學院校友杜宜諳、屠潔 勇奪第二十五屆卓越新聞獎",
+      "published_at": "2026-11-18T15:51:24",
+      "wp_url": "https://www.week.mcu.edu.tw/57337/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學傳播學院校友杜宜諳與屠潔榮獲第二十五屆卓越新聞獎。杜宜諳以照護悲歌攝影作品獲單張新聞攝影獎；屠潔則以探討運動場平權之廣播專題獲廣播新聞獎，展現銘傳新聞教育培育之社會關懷與專業影響力。"
     }
   ]
 }
