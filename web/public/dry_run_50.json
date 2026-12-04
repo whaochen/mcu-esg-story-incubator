@@ -1,10 +1,10 @@
 {
-  "total_fetched": 10,
-  "passed_ai": 9,
+  "total_fetched": 450,
+  "passed_ai": 2,
   "token_usage": {
-    "prompt_tokens": 6861,
-    "candidates_tokens": 2582,
-    "total_tokens": 9443
+    "prompt_tokens": 1262,
+    "candidates_tokens": 538,
+    "total_tokens": 1800
   },
   "articles": [
     {
@@ -7814,6 +7814,41 @@
       ],
       "maturity_score": 4,
       "ai_summary": "銘傳大學傳播學院校友杜宜諳與屠潔榮獲第二十五屆卓越新聞獎。杜宜諳以照護悲歌攝影作品獲單張新聞攝影獎；屠潔則以探討運動場平權之廣播專題獲廣播新聞獎，展現銘傳新聞教育培育之社會關懷與專業影響力。"
+    },
+    {
+      "id": 57582,
+      "title": "2026九合一選舉 銘傳校友賀凍蒜",
+      "published_at": "2026-12-04T10:15:56",
+      "wp_url": "https://www.week.mcu.edu.tw/57582/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "2026九合一選舉結果出爐，銘傳大學共有41位校友當選縣市議員、鄉鎮長、民代表及里長等職務。校友深入地方與基層服務鄰里，為地方發展與公共服務貢獻心力。"
+    },
+    {
+      "id": 57315,
+      "title": "教育部全球留台傑出校友獎 銘傳校友克國新聞局長馬柏妮獲表揚",
+      "published_at": "2026-11-18T10:20:25",
+      "wp_url": "https://www.week.mcu.edu.tw/57315/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學國際學院新聞與大眾傳播學士學位學程校友、現任聖克里斯多福及尼維斯新聞局局長馬柏妮，榮獲教育部第5屆「全球留台傑出校友獎」。其透過新聞傳播專業推動台聖雙邊合作，展現台灣高等教育之國際影響力與跨國共融成果。"
     }
   ]
 }
