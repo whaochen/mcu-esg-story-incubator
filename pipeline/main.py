@@ -77,6 +77,7 @@ def run_pipeline(
 
     passed_articles: list[dict[str, Any]] = []
     dry_run_records: list[dict[str, Any]] = list(existing_records) if dry_run else []
+    dry_run_stories: list[dict[str, Any]] = []
     pending_checkpoint: list[dict[str, Any]] = []
     token_totals = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
 
@@ -237,6 +238,35 @@ def run_pipeline(
             gri_union = sorted({t for aid in cl.article_ids for t in art_map[aid]["gri_tags"]})
             stars_union = sorted({t for aid in cl.article_ids for t in art_map[aid]["stars_tags"]})
 
+            if dry_run:
+                dry_run_stories.append(
+                    {
+                        "id": story_id,
+                        "title": gap.suggested_title,
+                        "subtitle": f"{gap.campus_dept} · 跨年度永續實證",
+                        "campus": gap.campus_dept or "跨校區",
+                        "department": gap.campus_dept or "跨院系",
+                        "lens": "all",
+                        "track": "incubating",
+                        "temperature": 38,
+                        "yearStart": cl.year_start,
+                        "yearEnd": cl.year_end,
+                        "griTags": gri_union,
+                        "starsTags": stars_union,
+                        "missingPuzzle": "、".join(gap.missing_evidence) if gap.missing_evidence else "待補齊量化數據或訪談紀錄",
+                        "draftExcerpt": " ".join(art_map[aid]["ai_summary"] for aid in cl.article_ids[:2]),
+                        "nodes": [
+                            {
+                                "year": art_map[aid]["publish_year"],
+                                "title": art_map[aid]["title"],
+                                "url": art_map[aid].get("wp_url", "https://www.week.mcu.edu.tw/"),
+                                "excerpt": art_map[aid]["ai_summary"],
+                            }
+                            for aid in cl.article_ids
+                        ],
+                    }
+                )
+
             if d1:
                 d1.execute(
                     """
@@ -268,10 +298,12 @@ def run_pipeline(
                         d1.execute("UPDATE articles SET r2_thumb_key = ? WHERE id = ?", [thumb_key, aid])
 
     if dry_run:
+        total_passed = sum(1 for r in dry_run_records if r.get("filter_status") == "passed")
         summary = {
-            "total_fetched": len(raw_articles),
-            "passed_ai": len(passed_articles),
+            "total_fetched": len(dry_run_records),
+            "passed_ai": total_passed,
             "token_usage": token_totals,
+            "stories": dry_run_stories,
             "articles": dry_run_records,
         }
         with open(output_path, "w", encoding="utf-8") as f:

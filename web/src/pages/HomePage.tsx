@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Act1RadarCanvas } from "../components/Act1RadarCanvas";
 import { Act2StoryThread } from "../components/Act2StoryThread";
@@ -20,6 +20,17 @@ export function HomePage() {
   const [maturityFilter, setMaturityFilter] = useState<MaturityFilter>("all");
 
   const act3Ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetch("/dry_run_50.json")
+      .then((r) => (r.ok ? (r.json() as Promise<{ stories?: ConstellationStory[] }>) : null))
+      .then((data) => {
+        if (data?.stories && data.stories.length > 0) {
+          setStories(data.stories);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const featuredStory =
     [...stories].sort((a, b) => b.temperature - a.temperature || b.nodes.length - a.nodes.length)[0] ??

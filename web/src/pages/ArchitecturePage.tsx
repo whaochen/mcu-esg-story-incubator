@@ -107,7 +107,12 @@ export function ArchitecturePage() {
     fetch("/dry_run_50.json")
       .then((r) =>
         r.ok
-          ? (r.json() as Promise<{ total_fetched?: number; passed_ai?: number; articles?: Array<{ published_at?: string }> }>)
+          ? (r.json() as Promise<{
+              total_fetched?: number;
+              passed_ai?: number;
+              stories?: unknown[];
+              articles?: Array<{ published_at?: string }>;
+            }>)
           : null
       )
       .then((data) => {
@@ -116,7 +121,7 @@ export function ArchitecturePage() {
         setStats({
           totalFetched: data.total_fetched ?? data.articles?.length ?? 50,
           passedAi: data.passed_ai ?? 48,
-          storyCount: MOCK_CONSTELLATIONS.length,
+          storyCount: data.stories && data.stories.length > 0 ? data.stories.length : MOCK_CONSTELLATIONS.length,
           lastUpdated: latest,
         });
       })
