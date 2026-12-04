@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Flame, ArrowRight, ExternalLink, CheckCircle2, Puzzle } from "lucide-react";
+import { EvidenceGapBadge } from "./EvidenceGapBadge";
 import type { ConstellationStory } from "../data/mockConstellations";
 
 interface Act3DualTrackProps {
@@ -174,6 +175,8 @@ export function Act3DualTrack({ stories, onWarmUp, onOpenFledge }: Act3DualTrack
                       <Puzzle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                       <span>{story.missingPuzzle}</span>
                     </div>
+
+                    <EvidenceGapBadge story={story} />
                   </div>
 
                   <div className="flex items-center gap-3 pt-2">
