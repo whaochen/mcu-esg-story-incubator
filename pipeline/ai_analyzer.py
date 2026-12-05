@@ -62,6 +62,21 @@ class ArticleAnalysis(BaseModel):
     maturity_score: int = Field(ge=1, le=5, description="單篇永續內化潛力初評 (1-5)")
 
 
+class BatchArticleResult(BaseModel):
+    id: int = Field(description="對應輸入文章的 id")
+    is_esg_relevant: bool = Field(description="是否具備環境、社會、治理或大學永續內化價值")
+    campus: str = Field(default="", description="主要校區或系所")
+    lens: SustainabilityLens = Field(default=SustainabilityLens.GOVERNANCE)
+    gri_tags: list[GriTag] = Field(default_factory=list)
+    stars_tags: list[StarsTag] = Field(default_factory=list)
+    ai_summary: str = Field(default="", description="100 字以內繁體中文摘要")
+    maturity_score: int = Field(ge=1, le=5)
+
+
+class BatchAnalysisResponse(BaseModel):
+    results: list[BatchArticleResult] = Field(default_factory=list)
+
+
 class StoryGapAnalysis(BaseModel):
     suggested_title: str = Field(description="具備永續故事張力之暫定故事線名稱")
     campus_dept: str = Field(description="主要校區／系所")
@@ -133,6 +148,31 @@ class GeminiAnalyzer:
             "total_tokens": getattr(usage, "total_token_count", 0) or 0,
         }
         return ArticleAnalysis.model_validate_json(response.text), tokens
+
+    def analyze_batch(self, items: list[dict[str, str | int]]) -> tuple[list[BatchArticleResult], dict[str, int]]:
+        """加速器 2：單次請求同時打包多篇報導進行雙軌貼標。"""
+        formatted = json.dumps(items, ensure_ascii=False)
+        prompt = f"請針對以下多篇《銘傳一週》報導逐一分析，並依原 id 回傳 results 陣列：\n{formatted}"
+        response = self._call_with_retry(
+            lambda: self.client.models.generate_content(
+                model=self.model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_schema=BatchAnalysisResponse,
+                    temperature=0.1,
+                ),
+            )
+        )
+        usage = getattr(response, "usage_metadata", None)
+        tokens = {
+            "prompt_tokens": getattr(usage, "prompt_token_count", 0) or 0,
+            "candidates_tokens": getattr(usage, "candidates_token_count", 0) or 0,
+            "total_tokens": getattr(usage, "total_token_count", 0) or 0,
+        }
+        parsed = BatchAnalysisResponse.model_validate_json(response.text)
+        return parsed.results, tokens
 
     def embed_texts(self, texts: list[str], model: str = "gemini-embedding-001") -> list[list[float]]:
         if not texts:

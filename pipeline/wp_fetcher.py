@@ -112,19 +112,21 @@ def fetch_posts(
     limit: int | None = None,
     per_page: int = 50,
     categories: list[int] | None = None,
+    skip_ids: set[int] | None = None,
 ) -> list[RawArticle]:
-    """從《銘傳一週》WP REST API 增量拉取白名單或指定分類文章。"""
+    """從《銘傳一週》WP REST API 增量拉取白名單或指定分類文章（自動跳過 skip_ids）。"""
     articles: list[RawArticle] = []
     page = 1
     target_cats = categories if categories else list(WHITELIST_CATEGORY_IDS)
     categories_param = ",".join(str(c) for c in target_cats)
     custom_wl = set(categories) if categories else None
+    skipped = skip_ids or set()
 
     with httpx.Client(timeout=30.0, follow_redirects=True) as client:
         while True:
             params: dict[str, Any] = {
                 "categories": categories_param,
-                "per_page": min(per_page, limit - len(articles)) if limit else per_page,
+                "per_page": per_page,
                 "page": page,
                 "orderby": "date",
                 "order": "asc" if after else "desc",
@@ -143,6 +145,9 @@ def fetch_posts(
                 break
 
             for post in posts:
+                post_id = int(post["id"])
+                if post_id in skipped:
+                    continue
                 title = clean_html_to_text(post.get("title", {}).get("rendered", ""))
                 published_at = post.get("date", "")
                 publish_year = int(published_at[:4]) if len(published_at) >= 4 else 0

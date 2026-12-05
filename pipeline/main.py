@@ -173,6 +173,9 @@ def run_pipeline(
     output_path: str = "dry_run_output.json",
     checkpoint_path: str = "checkpoint.jsonl",
     categories: list[int] | None = None,
+    model_override: str | None = None,
+    prefilter_only: bool = False,
+    batch_size: int = 1,
 ) -> None:
     cfg = PipelineConfig.from_env()
     d1 = None if dry_run else D1Client(cfg.cf_account_id, cfg.d1_database_id, cfg.cf_api_token)
@@ -183,7 +186,15 @@ def run_pipeline(
             cfg.r2_bucket_name, cfg.r2_endpoint_url, cfg.r2_access_key_id, cfg.r2_secret_access_key
         )
     )
-    analyzer = GeminiAnalyzer(cfg.gemini_api_key) if cfg.gemini_api_key else None
+    analyzer = (
+        None
+        if prefilter_only
+        else (
+            GeminiAnalyzer(cfg.gemini_api_key, model=model_override or "gemini-3.5-flash-lite")
+            if cfg.gemini_api_key
+            else None
+        )
+    )
 
     seen_ids, existing_records = load_checkpoint(checkpoint_path)
     if seen_ids:
@@ -191,7 +202,7 @@ def run_pipeline(
 
     after_watermark = d1.get_sync_state("wp_last_after") if d1 else None
     print(f"[1/4] 開始擷取《銘傳一週》WP API（categories={categories or '白名單'}, after={after_watermark}, limit={limit}）...")
-    raw_articles = fetch_posts(after=after_watermark, limit=limit, categories=categories)
+    raw_articles = fetch_posts(after=after_watermark, limit=limit, categories=categories, skip_ids=seen_ids)
     print(f"      共擷取 {len(raw_articles)} 篇。")
 
     passed_articles: list[dict[str, Any]] = []
@@ -199,6 +210,68 @@ def run_pipeline(
     dry_run_stories: list[dict[str, Any]] = []
     pending_checkpoint: list[dict[str, Any]] = []
     token_totals = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+
+    if prefilter_only:
+        excluded_new = sum(1 for a in raw_articles if a.filter_status != "passed")
+        remaining_for_ai = sum(1 for a in raw_articles if a.filter_status == "passed")
+        print(f"[加速器 1｜前置規則過濾] 本次排除雜訊 {excluded_new} 篇，剩餘待 AI 判讀 {remaining_for_ai} 篇。")
+
+    if analyzer and batch_size > 1 and not prefilter_only:
+        ai_candidates = [a for a in raw_articles if a.id not in seen_ids and a.filter_status == "passed"]
+        for i in range(0, len(ai_candidates), batch_size):
+            chunk = ai_candidates[i : i + batch_size]
+            payload = [
+                {"id": a.id, "title": a.title, "content": a.plain_text[:1200]}
+                for a in chunk
+            ]
+            try:
+                results, tokens = analyzer.analyze_batch(payload)
+            except QuotaExhaustedError as exc:
+                print(f"[Quota] 偵測到 Gemini 每日配額上限 ({exc})，優雅停止本次批次分析並保留既有進度。")
+                break
+            for k in token_totals:
+                token_totals[k] += tokens[k]
+            res_map = {r.id: r for r in results}
+            for art in chunk:
+                r = res_map.get(art.id)
+                if not r:
+                    continue
+                gri_list = [t.value for t in r.gri_tags]
+                stars_list = [t.value for t in r.stars_tags]
+                final_status = "passed" if r.is_esg_relevant else "excluded_ai"
+                rec = {
+                    "id": art.id,
+                    "title": art.title,
+                    "published_at": art.published_at,
+                    "wp_url": art.wp_url,
+                    "filter_status": final_status,
+                    "campus": r.campus,
+                    "lens": r.lens.value,
+                    "gri_tags": gri_list,
+                    "stars_tags": stars_list,
+                    "maturity_score": r.maturity_score,
+                    "ai_summary": r.ai_summary,
+                }
+                pending_checkpoint.append(rec)
+                if dry_run:
+                    dry_run_records.append(rec)
+                if final_status == "passed":
+                    passed_articles.append(
+                        {
+                            "id": art.id,
+                            "title": art.title,
+                            "published_at": art.published_at,
+                            "publish_year": art.publish_year,
+                            "ai_summary": r.ai_summary,
+                            "gri_tags": gri_list,
+                            "stars_tags": stars_list,
+                            "featured_image_url": art.featured_image_url,
+                        }
+                    )
+            if len(pending_checkpoint) >= 50:
+                flush_checkpoint(checkpoint_path, pending_checkpoint)
+                pending_checkpoint.clear()
+        raw_articles = []
 
     for art in raw_articles:
         if art.id in seen_ids:
@@ -455,6 +528,9 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="僅執行擷取與 AI 分析，不寫入 D1/R2，並輸出本機 JSON")
     parser.add_argument("--output", type=str, default="dry_run_output.json", help="Dry Run 輸出 JSON 路徑")
     parser.add_argument("--checkpoint", type=str, default="checkpoint.jsonl", help="斷點續傳 JSONL 進度檔路徑")
+    parser.add_argument("--model", type=str, default=None, help="覆寫預設 Gemini 模型名稱（預設 gemini-3.5-flash-lite）")
+    parser.add_argument("--prefilter-only", action="store_true", help="加速器 1：僅執行前置規則過濾（零 AI 成本）並寫入 checkpoint.jsonl")
+    parser.add_argument("--batch-size", type=int, default=1, help="加速器 2：單次 Gemini 請求打包篇數（建議本地衝刺設為 10）")
     args = parser.parse_args()
 
     if args.list_categories:
@@ -471,4 +547,7 @@ if __name__ == "__main__":
             output_path=args.output,
             checkpoint_path=args.checkpoint,
             categories=cat_ids,
+            model_override=args.model,
+            prefilter_only=args.prefilter_only,
+            batch_size=args.batch_size,
         )
