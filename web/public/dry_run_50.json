@@ -1,11 +1,13 @@
 {
-  "total_fetched": 450,
-  "passed_ai": 2,
+  "corpus_total": 20568,
+  "total_fetched": 440,
+  "passed_ai": 414,
   "token_usage": {
-    "prompt_tokens": 1262,
-    "candidates_tokens": 538,
-    "total_tokens": 1800
+    "prompt_tokens": 5776,
+    "candidates_tokens": 2122,
+    "total_tokens": 7898
   },
+  "stories": [],
   "articles": [
     {
       "id": 49375,
@@ -7849,6 +7851,146 @@
       ],
       "maturity_score": 4,
       "ai_summary": "銘傳大學國際學院新聞與大眾傳播學士學位學程校友、現任聖克里斯多福及尼維斯新聞局局長馬柏妮，榮獲教育部第5屆「全球留台傑出校友獎」。其透過新聞傳播專業推動台聖雙邊合作，展現台灣高等教育之國際影響力與跨國共融成果。"
+    },
+    {
+      "id": 57353,
+      "title": "金門校友會歡慶20週年 手作烘焙凝聚溫暖校友情",
+      "published_at": "2026-11-16T08:38:01",
+      "wp_url": "https://www.week.mcu.edu.tw/57353/",
+      "filter_status": "passed",
+      "campus": "金門分部",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "金門校友會舉辦20週年慶祝活動暨第七屆理監事改選，校友處長吳新興代表母校前往參與並致贈祝賀金。活動結合手作烘焙體驗與餐敘，凝聚金門校友向心力，展現跨海情誼與社群凝聚力。"
+    },
+    {
+      "id": 57350,
+      "title": "高雄市校友會召開理監事會議 攜手支持母校70週年校慶",
+      "published_at": "2026-11-16T08:34:55",
+      "wp_url": "https://www.week.mcu.edu.tw/57350/",
+      "filter_status": "passed",
+      "campus": "高雄市校友會",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "高雄市校友會召開理監事會議，商討財務收支與2026-2027年度工作計畫，並捐款支持台北校區電扶梯工程。會中並號召校友參與70週年校慶系列活動及各項聯誼，展現校友凝聚力與回饋母校之具體行動。"
+    },
+    {
+      "id": 57272,
+      "title": "鍾鳴時校友獲選人社院傑出校友 推動智慧交通不忘照顧母校",
+      "published_at": "2026-11-13T15:40:02",
+      "wp_url": "https://www.week.mcu.edu.tw/57272/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳公事所校友、新北市交通局長鍾鳴時獲選人社院傑出校友。其具備豐富公共治理與交通工程經驗，除推動智慧交通與地方觀光重建外，亦曾協助促成鶯桃福德至桃園銘傳的跳蛙公車路線，便利師生通勤，落實學以致用。"
+    },
+    {
+      "id": 57254,
+      "title": "楊信國策顧問捐贈百萬美元 設立許清秀校友紀念獎學金嘉惠銘傳學子",
+      "published_at": "2026-11-12T08:49:20",
+      "wp_url": "https://www.week.mcu.edu.tw/57254/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "楊信國策顧問與夫人何巧玲透過楊信家族基金會捐贈美金100萬元予銘傳大學，設立「許清秀校友紀念獎學金」，支持台灣及美國校區優秀學生減輕求學負擔、拓展跨國學習經驗，強化台美教育資源連結。"
+    },
+    {
+      "id": 57249,
+      "title": "走進色彩交織的群山世界 銘傳商設系校友陳慈禛「山的記憶」個展登場",
+      "published_at": "2026-11-11T16:20:03",
+      "wp_url": "https://www.week.mcu.edu.tw/57249/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳商設系校友陳慈禛舉辦「山的記憶」個展，融合商業攝影經驗與旅歐瑞士自然觀察，展現多元媒材與文化意象。多位校內師長出席開幕，展現校友成就與美學教育之社會連結與傳承。"
+    },
+    {
+      "id": 57213,
+      "title": "余湘校友心繫母校挺AI教育 銘傳AI自學中心揭牌啟用",
+      "published_at": "2026-11-10T08:33:50",
+      "wp_url": "https://www.week.mcu.edu.tw/57213/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學舉行「余湘博士AI自學中心」揭牌儀式，傑出校友余湘捐款三百萬元支持校園AI教育資源。校方期盼透過完善AI學習環境，培養學生獨立思考、善用科技工具與發揮創意之能力，展現校友支持與永續教育的結合。"
+    },
+    {
+      "id": 57091,
+      "title": "賴俊儒校友九度獲教育部文藝創作獎 首度跨足童話奪特優",
+      "published_at": "2026-10-28T08:40:10",
+      "wp_url": "https://www.week.mcu.edu.tw/57091/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 57074,
+      "title": "電視金鐘61／銘傳校友師長金光熠熠 唐從聖、呂奇駿獲肯定",
+      "published_at": "2026-10-27T11:21:29",
+      "wp_url": "https://www.week.mcu.edu.tw/57074/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳師長與校友在第61屆戲劇類金鐘獎大放異彩。商設系林作賢老師真實生命故事改編之《我們六個》獲最具人氣戲劇節目獎；傳管所校友唐從聖以《台語有影－我的陽過阿公》獲迷你劇集男配角獎；數媒系呂奇駿老師以《乩身》榮獲視覺特效獎，展現銘傳在影視創作與教育的卓越成就。"
     }
   ]
 }
