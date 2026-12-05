@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ExternalLink, ArrowLeft, Layers, Sparkles, EyeOff, Eye } from "lucide-react";
+import { Search, ExternalLink, ArrowLeft, Layers, Sparkles } from "lucide-react";
 import { fetchArticles } from "../lib/api";
 import { buildSemanticClusters } from "../utils/semanticClustering";
 import type { Article } from "../types";
@@ -12,7 +12,6 @@ export function ArchivePage() {
   const [q, setQ] = useState("");
   const [campusFilter, setCampusFilter] = useState("全部校區");
   const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
-  const [showExcluded, setShowExcluded] = useState(false);
 
   useEffect(() => {
     fetchArticles("", "").then(setAllArticles);
@@ -33,11 +32,6 @@ export function ArchivePage() {
     });
   }, [allArticles, q, campusFilter]);
 
-  const excludedArticles = useMemo(
-    () => allArticles.filter((a) => a.filter_status !== "passed"),
-    [allArticles]
-  );
-
   const clusters = useMemo(() => buildSemanticClusters(passedArticles), [passedArticles]);
 
   const activeCluster = useMemo(
@@ -47,29 +41,17 @@ export function ArchivePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-12 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-[#1F2937]">
-            <ArrowLeft className="w-3.5 h-3.5" />
-            返回時光星圖
-          </Link>
-          <h1 className="text-3xl font-serif font-semibold text-[#1F2937]">
-            《銘傳一週》語料典藏館 · 語意叢集視圖
-          </h1>
-          <p className="text-sm text-stone-500">
-            依據 GRI / STARS 雙軌指標、主題關鍵詞與校區特徵自動聚類，預設隔離一般公告與非永續雜訊。
-          </p>
-        </div>
-
-        <button
-          onClick={() => setShowExcluded((v) => !v)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-xs text-stone-600 hover:bg-stone-50 transition self-start sm:self-auto"
-        >
-          {showExcluded ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-          <span>
-            {showExcluded ? "隱藏未納入排除項目" : `檢視未納入排除項目 (${excludedArticles.length})`}
-          </span>
-        </button>
+      <div className="space-y-2">
+        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-[#1F2937]">
+          <ArrowLeft className="w-3.5 h-3.5" />
+          返回時光星圖
+        </Link>
+        <h1 className="text-3xl font-serif font-semibold text-[#1F2937]">
+          《銘傳一週》語料典藏館 · 語意叢集視圖
+        </h1>
+        <p className="text-sm text-stone-500">
+          依據 GRI / STARS 雙軌指標、主題關鍵詞與校區特徵自動聚類，專注呈現已納入之永續語料。
+        </p>
       </div>
 
       {/* 搜尋框與校區篩選 */}
@@ -204,26 +186,6 @@ export function ArchivePage() {
         </section>
       )}
 
-      {/* 次要收合區：未納入排除項目 */}
-      {showExcluded && (
-        <section className="rounded-2xl border border-stone-200 bg-stone-50 p-6 space-y-3">
-          <h3 className="text-sm font-semibold text-stone-600">
-            未納入排除項目（一般校園公告／非永續主題，共 {excludedArticles.length} 篇）
-          </h3>
-          <div className="divide-y divide-stone-200/70">
-            {excludedArticles.map((a) => (
-              <div key={a.id} className="py-2.5 flex items-center justify-between text-xs">
-                <span className="text-stone-600 truncate pr-4">
-                  [{a.published_at.slice(0, 10)}] {a.title}
-                </span>
-                <a href={a.wp_url} target="_blank" rel="noreferrer" className="text-stone-400 hover:underline shrink-0">
-                  原文
-                </a>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
