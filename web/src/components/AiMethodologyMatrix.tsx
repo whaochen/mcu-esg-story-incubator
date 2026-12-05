@@ -118,7 +118,7 @@ function EngineeringInspector({ num }: { num: string }) {
           ))}
         </div>
         <p className="font-mono text-emerald-400 text-[11px]">
-          Cosine Sim: 0.86 ➔ 串聯為同一演化時間軸
+          依單位 × 指標 × 主題串聯時間軸
         </p>
       </div>
     );
@@ -132,7 +132,7 @@ function EngineeringInspector({ num }: { num: string }) {
           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
         </div>
         <div className="rounded-lg bg-slate-950 border border-emerald-500/30 px-3 py-2 text-emerald-300 flex items-center justify-between">
-          <span>[A 系] ──(跨院擴散)──▶ [B 院]</span>
+          <span>[推動單位／校區] ──(跨年度共創)──▶ [合作夥伴／場域]</span>
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
         </div>
       </div>
@@ -140,33 +140,30 @@ function EngineeringInspector({ num }: { num: string }) {
   }
 
   if (num === "05") {
-    const dims = [
-      { label: "跨年延續", val: 92, warn: false },
-      { label: "標準對齊", val: 88, warn: false },
-      { label: "組織內化", val: 85, warn: false },
-      { label: "量化證據", val: 45, warn: true },
-      { label: "衝突張力", val: 40, warn: true },
-    ];
     return (
-      <div className="h-[190px] p-3.5 flex flex-col justify-between text-[10px]">
-        <div className="space-y-1.5">
-          {dims.map((d) => (
-            <div key={d.label} className="flex items-center gap-2">
-              <span className="w-14 text-slate-300 shrink-0">{d.label}</span>
-              <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div
-                  className={`h-full ${d.warn ? "bg-amber-400" : "bg-emerald-400"}`}
-                  style={{ width: `${d.val}%` }}
-                />
-              </div>
-              <span className={`w-7 text-right font-mono ${d.warn ? "text-amber-400" : "text-emerald-400"}`}>
-                {d.val}
-              </span>
-            </div>
-          ))}
+      <div className="h-[190px] p-4 flex flex-col justify-center gap-2.5 text-[10.5px]">
+        <div className="flex items-center justify-between text-slate-300 font-mono">
+          <span>story_criteria.json</span>
+          <span className="text-emerald-400">Governance-as-Config</span>
         </div>
-        <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 text-amber-200 truncate">
-          🤖 建議補訪題：「請問這 6 年推動過程曾遇過哪些阻力？」
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="rounded bg-white/5 border border-white/10 py-1.5 px-1 text-slate-200">
+            時間跨度 ≥ 3 年
+          </div>
+          <div className="rounded bg-white/5 border border-white/10 py-1.5 px-1 text-slate-200">
+            報導篇數 ≥ 3 篇
+          </div>
+          <div className="rounded bg-white/5 border border-white/10 py-1.5 px-1 text-slate-200">
+            實證／制度化
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <span className="flex-1 text-center rounded bg-emerald-500/15 border border-emerald-400/40 py-1 text-emerald-300">
+            達標 ➔ 免孵直通車
+          </span>
+          <span className="flex-1 text-center rounded bg-amber-500/15 border border-amber-400/40 py-1 text-amber-300">
+            延展中 ➔ 故事孵化室
+          </span>
         </div>
       </div>
     );
@@ -183,7 +180,7 @@ function EngineeringInspector({ num }: { num: string }) {
       <div className="rounded-lg bg-rose-950/30 border border-rose-500/40 p-2.5 flex items-center justify-between gap-2">
         <span className="text-slate-400 line-through">全校師生滿意度高達 99.9%。</span>
         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/50 font-mono text-[10px] shrink-0">
-          [✕ 無來源攔截 / 防漂綠]
+          [✕ 無原文出處 / 不予推論]
         </span>
       </div>
     </div>
