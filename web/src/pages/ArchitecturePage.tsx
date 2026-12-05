@@ -273,12 +273,24 @@ export function ArchitecturePage() {
         style={{ background: "linear-gradient(180deg, #0B1120 0%, #FAF9F6 12%, #FAF9F6 100%)" }}
       >
         <div className="max-w-5xl mx-auto space-y-16 pt-8">
-          {/* 立論基礎 */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-xs space-y-3">
+          {/* 立論基礎與系統開發基準紀錄 */}
+          <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-xs space-y-4">
             <h2 className="text-2xl font-serif font-semibold">立論基礎：為何從《銘傳一週》出發？</h2>
             <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
               銘傳大學長期在各校區推動減碳校園、地方創生與國際共融，但過去永續報告書編製常面臨「資料分散於各處室、年底催繳耗時」的痛點。事實上，<strong>「銘傳一直都在做，只是還沒被串起來。」</strong>以《銘傳一週》十年公開紀實為唯一語料源頭，能直接把真實發生過的行動轉化為可追溯的永續證據鏈。
             </p>
+            <div className="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div>
+                <span className="font-semibold text-[#15803D]">系統建置與基準起算時間：</span>
+                <span className="text-[#4B5563]">2026 年 12 月（孵化器啟動基準點）</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#B45309]">起始母體基數與動態成長口徑：</span>
+                <span className="text-[#4B5563]">
+                  以建置時《銘傳一週》十年紀實總量 <strong>20,561 篇</strong> 作為歷史基準錨點，此後隨新刊報導與每日凌晨 02:00 自動排程動態累計（目前動態總量為 <strong>{stats.corpusTotal.toLocaleString()} 篇</strong>）。
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* 六大 AI 核心方法學與工程價值矩陣 */}
