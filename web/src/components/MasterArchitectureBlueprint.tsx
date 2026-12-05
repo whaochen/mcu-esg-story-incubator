@@ -150,8 +150,8 @@ const NODE_SPECS: Record<string, NodeSpec> = {
   },
   hitl: {
     id: "hitl",
-    title: "Human-in-the-Loop 共創",
-    sub: "跨單位交流與人工核定",
+    title: "跨單位脈絡交流",
+    sub: "政策參照與校史回溯",
     mechanism: "由永續發展處與各系所師長共同核對脈絡、補充量化成效與利害關係人回饋。",
     mrvStandard: "AI 僅負責發現與診斷，最終對外發布權保留於校內人工治理。",
     metric: () => "100% 人工覆核把關",
@@ -412,8 +412,8 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
                 onClick={() => setSelectedNodeId("hitl")}
                 className={nodeCls("hitl", mode === "ai_anti_hallucination" ? "border-rose-400/70" : "border-emerald-400/60")}
               >
-                <p className="text-xs font-semibold text-white">Human-in-the-Loop 共創</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">業務單位交流與人工核定</p>
+                <p className="text-xs font-semibold text-white">跨單位脈絡交流</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">政策參照與校史回溯</p>
               </button>
             </div>
           </div>

@@ -80,10 +80,10 @@ export function ArchitecturePage() {
               Architecture & MRV Disclosure
             </span>
             <h1 className="text-3xl sm:text-4xl font-serif font-bold">
-              系統架構與 MRV 治理白皮書
+              語料淘金與校務脈絡動態全景圖
             </h1>
             <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-              完整公開「銘傳大學永續故事孵化器」如何將兩萬篇校園紀實蒸餾為可查證、可報告的永續故事線，並透過人機協作確保零幻覺。
+              呈現《銘傳一週》兩萬多篇校刊紀實如何經由規則淘洗、語意聚類與跨年串聯，成為永續處與各校務單位對話的脈絡地圖。
             </p>
           </div>
 
