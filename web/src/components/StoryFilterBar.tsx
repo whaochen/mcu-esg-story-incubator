@@ -36,8 +36,8 @@ export function StoryFilterBar({
   const hasActiveFilter = query.trim() !== "" || campus !== "全部校區" || maturity !== "all";
 
   return (
-    <div className="max-w-6xl mx-auto px-6 pt-12">
-      <div className="rounded-2xl bg-white border border-stone-200 p-5 shadow-xs space-y-4">
+    <div className="max-w-6xl mx-auto px-6 pt-5">
+      <div className="rounded-2xl bg-white border border-stone-200 p-4 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           {/* 關鍵字搜尋框 */}
           <div className="relative flex-1">

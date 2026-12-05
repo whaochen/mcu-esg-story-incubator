@@ -30,8 +30,8 @@ export const DEFAULT_CRITERIA: StoryCriteria = {
 
 export function CriteriaSummaryCard({ criteria }: { criteria: StoryCriteria }) {
   return (
-    <div className="max-w-6xl mx-auto px-6 pt-12">
-      <div className="rounded-2xl bg-white border border-stone-200 p-5 sm:p-6 shadow-xs space-y-3">
+    <div id="criteria-panel" className="max-w-6xl mx-auto px-6 pt-6">
+      <div className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 shadow-xs space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#1F2937]">
             <SlidersHorizontal className="w-4 h-4 text-[#15803D]" />

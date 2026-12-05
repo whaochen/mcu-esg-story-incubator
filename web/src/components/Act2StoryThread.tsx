@@ -72,44 +72,55 @@ export function Act2StoryThread({ story }: Act2StoryThreadProps) {
           </p>
         </div>
 
-        <div className="space-y-20 relative z-10">
+        <div className="space-y-12 relative z-10">
           {displayNodes.map((node, idx) => {
             const lit = progress >= (thresholds[idx] ?? 0.5);
             const isLeft = idx % 2 === 0;
             return (
               <div
                 key={`${node.year}-${idx}`}
-                className={`flex flex-col md:flex-row items-center gap-6 transition-all duration-700 ${
+                className={`flex flex-col md:flex-row items-center gap-4 transition-all duration-700 ${
                   lit ? "opacity-100 translate-y-0" : "opacity-25 translate-y-4"
                 } ${isLeft ? "md:flex-row" : "md:flex-row-reverse"}`}
               >
-                <div className="md:w-[44%] bg-white/95 backdrop-blur rounded-2xl border border-stone-200 p-6 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between text-xs">
+                <div className="md:w-[43%] bg-white/95 backdrop-blur rounded-2xl border border-stone-200 p-6 shadow-sm space-y-2.5">
+                  <div className="flex items-center justify-between text-sm">
                     <span className="font-mono font-bold text-[#B45309]">{node.year}</span>
                     <a
                       href={node.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-stone-400 hover:text-[#15803D] inline-flex items-center gap-1"
+                      className="text-stone-500 hover:text-[#15803D] inline-flex items-center gap-1 font-medium"
                     >
-                      《銘傳一週》 <ExternalLink className="w-3 h-3" />
+                      《銘傳一週》 <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
-                  <h3 className="font-serif font-semibold text-base text-[#1F2937]">{node.title}</h3>
-                  <p className="text-xs text-[#4B5563] leading-relaxed">{node.excerpt}</p>
+                  <h3 className="font-serif font-bold text-lg text-[#1E293B]">{node.title}</h3>
+                  <p className="text-sm sm:text-base text-[#1E293B] leading-relaxed">{node.excerpt}</p>
                 </div>
 
-                <div className="hidden md:flex md:w-[12%] justify-center">
+                {/* 中央發光節點 + 年份里程碑大字 + 橫向導引線 */}
+                <div className="hidden md:flex md:w-[14%] items-center justify-center relative">
                   <div
-                    className={`w-4 h-4 rounded-full border-2 transition-all duration-500 ${
-                      lit
-                        ? "bg-amber-400 border-white scale-125 shadow-[0_0_16px_rgba(251,191,36,0.9)]"
-                        : "bg-slate-700 border-slate-500"
+                    className={`h-[2px] w-full absolute top-1/2 -translate-y-1/2 ${
+                      lit ? "bg-amber-400/60" : "bg-slate-600/40"
                     }`}
                   />
+                  <div className="relative z-10 flex flex-col items-center">
+                    <div
+                      className={`w-4 h-4 rounded-full border-2 transition-all duration-500 ${
+                        lit
+                          ? "bg-amber-400 border-white scale-125 shadow-[0_0_16px_rgba(251,191,36,0.9)]"
+                          : "bg-slate-700 border-slate-500"
+                      }`}
+                    />
+                    <span className="mt-1.5 px-2 py-0.5 rounded bg-slate-900/90 text-amber-300 font-mono text-sm font-bold shadow">
+                      {node.year}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="hidden md:block md:w-[44%]" />
+                <div className="hidden md:block md:w-[43%]" />
               </div>
             );
           })}
