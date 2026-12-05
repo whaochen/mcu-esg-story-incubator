@@ -177,13 +177,18 @@ class GeminiAnalyzer:
     def embed_texts(self, texts: list[str], model: str = "gemini-embedding-001") -> list[list[float]]:
         if not texts:
             return []
-        result = self._call_with_retry(
-            lambda: self.client.models.embed_content(
-                model=model,
-                contents=texts,
+        all_embeddings: list[list[float]] = []
+        # Gemini BatchEmbedContentsRequest 單次上限為 100 筆
+        for i in range(0, len(texts), 100):
+            chunk = texts[i : i + 100]
+            result = self._call_with_retry(
+                lambda c=chunk: self.client.models.embed_content(
+                    model=model,
+                    contents=c,
+                )
             )
-        )
-        return [e.values for e in result.embeddings]
+            all_embeddings.extend(e.values for e in result.embeddings)
+        return all_embeddings
 
     def generate_story_gap_analysis(self, articles_brief: list[dict[str, str]]) -> StoryGapAnalysis:
         formatted = json.dumps(articles_brief, ensure_ascii=False, indent=2)
