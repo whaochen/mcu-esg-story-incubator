@@ -14,6 +14,7 @@ export interface ConstellationStory {
   campus: "桃園校區" | "台北校區" | "金門分部" | "美國分校" | "跨校區";
   department: string;
   lens: Exclude<LensCategory, "all">;
+  status?: "mature" | "incubating";
   track: "express" | "incubating" | "archived";
   temperature: number; // 36 (萌芽) | 38 (發酵) | 40 (準備破殼)
   yearStart: number;
