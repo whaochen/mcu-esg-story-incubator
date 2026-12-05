@@ -3,7 +3,7 @@ import { RotateCcw } from "lucide-react";
 import { Act1RadarCanvas } from "../components/Act1RadarCanvas";
 import { Act2StoryThread } from "../components/Act2StoryThread";
 import { Act3DualTrack } from "../components/Act3DualTrack";
-import { Act4FledgeModal } from "../components/Act4FledgeModal";
+import { CriteriaSummaryCard, DEFAULT_CRITERIA, type StoryCriteria } from "../components/CriteriaSummaryCard";
 import { StoryFilterBar, type MaturityFilter } from "../components/StoryFilterBar";
 import { BlindSpotRescueCard } from "../components/BlindSpotRescueCard";
 import { getRelatedSynonyms } from "../data/synonymMap";
@@ -11,9 +11,9 @@ import { MOCK_CONSTELLATIONS, type ConstellationStory, type LensCategory } from 
 
 export function HomePage() {
   const [stories, setStories] = useState<ConstellationStory[]>(MOCK_CONSTELLATIONS);
+  const [criteria, setCriteria] = useState<StoryCriteria>(DEFAULT_CRITERIA);
   const [corpusTotal, setCorpusTotal] = useState<number>(20561);
   const [activeLens, setActiveLens] = useState<LensCategory>("all");
-  const [fledgeStory, setFledgeStory] = useState<ConstellationStory | null>(null);
 
   // Phase 1 篩選與檢索狀態
   const [query, setQuery] = useState("");
@@ -24,14 +24,19 @@ export function HomePage() {
 
   useEffect(() => {
     fetch("/dry_run_50.json")
-      .then((r) => (r.ok ? (r.json() as Promise<{ corpus_total?: number; stories?: ConstellationStory[] }>) : null))
+      .then((r) =>
+        r.ok
+          ? (r.json() as Promise<{
+              corpus_total?: number;
+              criteria?: StoryCriteria;
+              stories?: ConstellationStory[];
+            }>)
+          : null
+      )
       .then((data) => {
-        if (data?.corpus_total) {
-          setCorpusTotal(data.corpus_total);
-        }
-        if (data?.stories && data.stories.length > 0) {
-          setStories(data.stories);
-        }
+        if (data?.corpus_total) setCorpusTotal(data.corpus_total);
+        if (data?.criteria) setCriteria(data.criteria);
+        if (data?.stories && data.stories.length > 0) setStories(data.stories);
       })
       .catch(() => {});
   }, []);
@@ -43,18 +48,15 @@ export function HomePage() {
   const filteredStories = useMemo(() => {
     const q = query.trim().toLowerCase();
     return stories.filter((s) => {
-      // 校區安全容錯比對
       if (campusFilter !== "全部校區") {
         const cText = (s.campus || "").toLowerCase();
         if (!cText.includes(campusFilter.toLowerCase())) return false;
       }
 
-      // 成熟度切換（跨年度成熟故事：跨度 >= 3 年且溫度 >= 40 或 track === 'express'）
       const isMature = (s.yearEnd - s.yearStart + 1 >= 3 && s.temperature >= 40) || s.track === "express";
       if (maturityFilter === "mature" && !isMature) return false;
       if (maturityFilter === "sprouting" && isMature) return false;
 
-      // 關鍵字比對（標題、摘要、系所、標籤、節點標題）
       if (q) {
         const haystack = [
           s.title,
@@ -88,16 +90,6 @@ export function HomePage() {
     setMaturityFilter("all");
   };
 
-  const handleWarmUp = (id: string) => {
-    setStories((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, temperature: Math.min(40, s.temperature + 2) } : s))
-    );
-  };
-
-  const handleMarkArchived = (id: string) => {
-    setStories((prev) => prev.map((s) => (s.id === id ? { ...s, track: "archived" } : s)));
-  };
-
   return (
     <div className="min-h-screen bg-[#FAF9F6]">
       <Act1RadarCanvas
@@ -111,6 +103,8 @@ export function HomePage() {
       <Act2StoryThread story={featuredStory} />
 
       <div ref={act3Ref}>
+        <CriteriaSummaryCard criteria={criteria} />
+
         <StoryFilterBar
           query={query}
           onQueryChange={setQuery}
@@ -148,19 +142,9 @@ export function HomePage() {
             </button>
           </div>
         ) : (
-          <Act3DualTrack
-            stories={filteredStories}
-            onWarmUp={handleWarmUp}
-            onOpenFledge={setFledgeStory}
-          />
+          <Act3DualTrack stories={filteredStories} />
         )}
       </div>
-
-      <Act4FledgeModal
-        story={fledgeStory}
-        onClose={() => setFledgeStory(null)}
-        onMarkArchived={handleMarkArchived}
-      />
     </div>
   );
 }

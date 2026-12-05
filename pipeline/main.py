@@ -16,6 +16,125 @@ from media_handler import R2MediaHandler
 from wp_fetcher import fetch_categories, fetch_posts, fetch_total_post_count
 
 
+def load_story_criteria(criteria_path: str = "story_criteria.json") -> dict[str, Any]:
+    """讀取故事熟成評鑑標準設定檔（Governance-as-Config）。"""
+    default_criteria: dict[str, Any] = {
+        "version": "v1.0",
+        "updated_at": "2026-12-05",
+        "governance_note": "由永續發展處與校務單位共識訂定，調整門檻參數後重新執行管線即可自動更新故事分類",
+        "mature_thresholds": {
+            "min_year_span": 3,
+            "min_article_count": 3,
+            "require_evidence_or_institutionalization": True,
+        },
+        "incubating_thresholds": {
+            "min_article_count": 2,
+        },
+    }
+    if not os.path.exists(criteria_path):
+        return default_criteria
+    with open(criteria_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build_stories_from_records(
+    records: list[dict[str, Any]],
+    criteria: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """依據 checkpoint.jsonl 累計有效永續語料與 story_criteria.json 門檻進行動態聚類與分流。"""
+    passed = [r for r in records if r.get("filter_status") == "passed"]
+    if not passed:
+        return []
+
+    theme_rules = [
+        ("indigenous-culture", "原住民與文化共融", "文化傳承與多元共融", ["原住民", "原民", "部落", "族語", "文化祭", "文化傳承"]),
+        ("usr-community", "USR 與社區陪伴", "在地關懷與社會實踐", ["社區", "在地", "usr", "地方創生", "伴讀", "志工", "社會實踐", "老街", "gri 413"]),
+        ("netzero-circular", "淨零校園與循環減廢", "環境永續與淨零行動", ["淨零", "減碳", "節能", "綠電", "太陽能", "碳盤查", "廢棄物", "生態", "gri 302", "gri 304", "gri 305", "gri 306"]),
+        ("cross-edu-global", "跨域永續教育與國際連結", "十力教育與國際視野", ["十力", "課程", "國際", "美國分校", "跨國", "教育", "ac 課程", "gri 404"]),
+    ]
+
+    buckets: dict[str, list[dict[str, Any]]] = {r[0]: [] for r in theme_rules}
+    buckets["governance-resilience"] = []
+
+    for art in passed:
+        tags = (art.get("gri_tags") or []) + (art.get("stars_tags") or [])
+        haystack = f"{art.get('title', '')} {art.get('ai_summary', '')} {art.get('campus', '')} {' '.join(tags)}".lower()
+        matched = "governance-resilience"
+        for tid, _, _, kws in theme_rules:
+            if any(kw in haystack for kw in kws):
+                matched = tid
+                break
+        buckets[matched].append(art)
+
+    mature_cfg = criteria.get("mature_thresholds", {})
+    inc_cfg = criteria.get("incubating_thresholds", {})
+    min_year_span = int(mature_cfg.get("min_year_span", 3))
+    min_mature_count = int(mature_cfg.get("min_article_count", 3))
+    min_inc_count = int(inc_cfg.get("min_article_count", 2))
+
+    theme_meta = {r[0]: (r[1], r[2]) for r in theme_rules}
+    theme_meta["governance-resilience"] = ("校園治理與永續韌性", "校務發展與制度內化")
+
+    stories: list[dict[str, Any]] = []
+    for tid, items in buckets.items():
+        if len(items) < min_inc_count:
+            continue
+
+        sorted_items = sorted(items, key=lambda x: x.get("published_at", ""))
+        years = [int(str(x.get("published_at", ""))[:4]) for x in sorted_items if len(str(x.get("published_at", ""))) >= 4]
+        year_start = min(years) if years else 2026
+        year_end = max(years) if years else 2026
+        year_span = year_end - year_start + 1
+
+        is_mature = year_span >= min_year_span and len(sorted_items) >= min_mature_count
+        status = "mature" if is_mature else "incubating"
+        track = "express" if is_mature else "incubating"
+
+        gri_union = sorted({t for x in sorted_items for t in (x.get("gri_tags") or [])})
+        stars_union = sorted({t for x in sorted_items for t in (x.get("stars_tags") or [])})
+        campuses = [x.get("campus") for x in sorted_items if x.get("campus")]
+        main_campus = max(set(campuses), key=campuses.count) if campuses else "跨校區"
+
+        if is_mature:
+            obs = "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
+        elif year_span < min_year_span:
+            obs = f"時間軸跨度目前為 {year_span} 年（門檻 {min_year_span} 年），期待與業務單位共同串聯後續進展。"
+        else:
+            obs = "尚缺近年量化成果或利害關係人回饋，適合作為與主責單位交流共創的對話起點。"
+
+        title, subtitle = theme_meta[tid]
+        stories.append(
+            {
+                "id": tid,
+                "title": title,
+                "subtitle": f"{main_campus} · {subtitle}",
+                "campus": main_campus,
+                "department": main_campus,
+                "lens": "all",
+                "status": status,
+                "track": track,
+                "temperature": 40 if is_mature else 38,
+                "yearStart": year_start,
+                "yearEnd": year_end,
+                "griTags": gri_union[:5],
+                "starsTags": stars_union[:4],
+                "missingPuzzle": obs,
+                "draftExcerpt": sorted_items[-1].get("ai_summary", ""),
+                "nodes": [
+                    {
+                        "year": int(str(x.get("published_at", ""))[:4]) if len(str(x.get("published_at", ""))) >= 4 else 2026,
+                        "title": x.get("title", ""),
+                        "url": x.get("wp_url", "https://www.week.mcu.edu.tw/"),
+                        "excerpt": x.get("ai_summary", ""),
+                    }
+                    for x in sorted_items
+                ],
+            }
+        )
+
+    return stories
+
+
 def load_checkpoint(checkpoint_path: str) -> tuple[set[int], list[dict[str, Any]]]:
     """讀取本機 JSONL 斷點進度檔，回傳已處理之 post_id 集合與紀錄。"""
     seen_ids: set[int] = set()
@@ -306,17 +425,21 @@ def run_pipeline(
         deduped_records = list(dedup_map.values())
         total_passed = sum(1 for r in deduped_records if r.get("filter_status") == "passed")
         corpus_total = fetch_total_post_count(20561)
+        criteria = load_story_criteria()
+        computed_stories = build_stories_from_records(deduped_records, criteria)
+        final_stories = computed_stories if computed_stories else dry_run_stories
         summary = {
             "corpus_total": corpus_total,
             "total_fetched": len(deduped_records),
             "passed_ai": total_passed,
             "token_usage": token_totals,
-            "stories": dry_run_stories,
+            "criteria": criteria,
+            "stories": final_stories,
             "articles": deduped_records,
         }
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, ensure_ascii=False, indent=2)
-        print(f"[Dry Run] 已輸出結果至 {output_path}（母體 {corpus_total} / 累計盤點 {len(deduped_records)} / 有效 {total_passed}），Token 消耗：{token_totals}")
+        print(f"[Dry Run] 已輸出結果至 {output_path}（母體 {corpus_total} / 累計盤點 {len(deduped_records)} / 有效 {total_passed} / 故事線 {len(final_stories)}），Token 消耗：{token_totals}")
 
     if d1 and raw_articles:
         latest_date = max(a.published_at for a in raw_articles if a.published_at)

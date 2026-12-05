@@ -1,0 +1,13 @@
+{
+  "version": "v1.0",
+  "updated_at": "2026-12-05",
+  "governance_note": "由永續發展處與校務單位共識訂定，調整門檻參數後重新執行管線即可自動更新故事分類",
+  "mature_thresholds": {
+    "min_year_span": 3,
+    "min_article_count": 3,
+    "require_evidence_or_institutionalization": true
+  },
+  "incubating_thresholds": {
+    "min_article_count": 2
+  }
+}

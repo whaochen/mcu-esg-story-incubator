@@ -11,11 +11,11 @@ export function EvidenceGapBadge({ story }: EvidenceGapBadgeProps) {
 
   return (
     <div className="space-y-2.5 pt-1">
-      {/* 通用永續報告書證據缺口 */}
+      {/* 脈絡延伸觀察點 */}
       <div className="rounded-xl bg-stone-50 border border-stone-200 p-3 space-y-1.5">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700">
           <AlertCircle className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-          <span>報告書證據檢核提示</span>
+          <span>脈絡延伸觀察點</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {generalGaps.map((gap) => (
