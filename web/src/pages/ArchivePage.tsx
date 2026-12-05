@@ -39,6 +39,12 @@ export function ArchivePage() {
     [clusters, selectedClusterId]
   );
 
+  const mostArticlesCluster = clusters[0] ?? null;
+  const highestMaturityCluster = useMemo(() => {
+    if (clusters.length === 0) return null;
+    return [...clusters].sort((a, b) => b.strengthScore - a.strengthScore)[0];
+  }, [clusters]);
+
   return (
     <div className="max-w-6xl mx-auto px-6 py-12 space-y-8">
       <div className="space-y-2">
@@ -106,7 +112,11 @@ export function ArchivePage() {
             <span>脈絡完整度參考指標說明（非統計檢定值或單位考核分數）</span>
           </div>
           <p className="text-base text-[#1E293B] leading-relaxed">
-            本百分比綜合考量（1）跨年度延續性、（2）GRI / STARS 雙軌指標對齊度與（3）具體行動／實證紀實比重。篇數多代表語料涵蓋廣度高（如 935 篇、758 篇）；篇數較少但主題高度聚焦、跨年連貫者（如 62 篇的淨零校園），在單一主軸的成熟度參考值可能更高，僅供校務脈絡梳理與跨單位對話參考。
+            本百分比綜合考量（1）跨年度延續性、（2）GRI / STARS 雙軌指標對齊度與（3）具體行動／實證紀實比重。篇數多代表語料涵蓋廣度高
+            {mostArticlesCluster ? `（如目前「${mostArticlesCluster.name}」累計 ${mostArticlesCluster.articles.length} 篇）` : ""}
+            ；篇數較少但主題高度聚焦、跨年連貫者
+            {highestMaturityCluster ? `（如目前「${highestMaturityCluster.name}」達 ${highestMaturityCluster.strengthScore}%）` : ""}
+            ，在單一主軸的成熟度參考值可能更高，僅供校務脈絡梳理與跨單位對話參考。
           </p>
         </div>
 
