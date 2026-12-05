@@ -210,9 +210,9 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
   const nodeCls = (id: string, ring = "border-amber-400/60 shadow-[0_0_18px_rgba(245,158,11,0.18)]") => {
     const isSelected = selectedNodeId === id;
     const isHighlighted = activeSet.has(id);
-    return `w-full text-left rounded-xl border p-3.5 transition-all duration-300 cursor-pointer ${
+    return `w-full text-left rounded-lg border p-2.5 transition-all duration-300 cursor-pointer ${
       isSelected
-        ? "bg-slate-800/95 border-white ring-2 ring-amber-400/70 opacity-100 scale-[1.02]"
+        ? "bg-slate-800/95 border-white ring-2 ring-amber-400/70 opacity-100"
         : isHighlighted
         ? `bg-slate-900/90 ${ring} opacity-100 hover:border-white/50`
         : "bg-slate-900/40 border-white/10 opacity-35 hover:opacity-75"
@@ -220,7 +220,7 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
   };
 
   return (
-    <div className="rounded-2xl bg-[#0B1120] border border-white/15 p-5 sm:p-7 shadow-xl space-y-6">
+    <div className="rounded-2xl bg-[#0B1120] border border-white/15 p-4 sm:p-5 shadow-xl space-y-3.5">
       {/* 標題與四種實戰運轉劇本切換列 */}
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
@@ -327,9 +327,9 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
           )}
         </svg>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           {/* 左欄｜資料擷取與淨化 */}
-          <div className="lg:col-span-3 rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex flex-col justify-between gap-3">
+          <div className="lg:col-span-3 rounded-xl bg-white/[0.03] border border-white/10 p-3 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-slate-400">左欄｜資料擷取與淨化</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
@@ -355,14 +355,14 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
           </div>
 
           {/* 中欄｜六大 AI 引擎核心 */}
-          <div className="lg:col-span-6 rounded-2xl bg-white/[0.03] border border-amber-500/25 p-4 flex flex-col justify-between gap-3">
+          <div className="lg:col-span-6 rounded-xl bg-white/[0.03] border border-amber-500/25 p-3 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-amber-400">中欄｜六大語意精煉核心</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
                 有效語料 {stats.passedAi.toLocaleString()} 篇 ➔ 聚類收斂
               </span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 my-auto">
               {SIX_ENGINES.map((id) => {
                 const spec = NODE_SPECS[id];
                 return (
@@ -387,7 +387,7 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
           </div>
 
           {/* 右欄｜應用與人機協作 */}
-          <div className="lg:col-span-3 rounded-2xl bg-white/[0.03] border border-emerald-500/25 p-4 flex flex-col justify-between gap-3">
+          <div className="lg:col-span-3 rounded-xl bg-white/[0.03] border border-emerald-500/25 p-3 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-emerald-400">右欄｜應用與跨單位共創</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">
@@ -420,28 +420,27 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
         </div>
       </div>
 
-      {/* 底部橫條｜MRV 雲端自動化底座 */}
-      <div className="rounded-2xl bg-white/[0.03] border border-sky-500/25 p-4 space-y-3">
-        <div className="text-[11px] font-mono text-sky-400">底部橫條｜MRV 雲端自動化底座</div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {(["ckpt", "gha", "pages"] as const).map((id) => {
-            const spec = NODE_SPECS[id];
-            return (
-              <button key={id} onClick={() => setSelectedNodeId(id)} className={nodeCls(id, "border-sky-400/60")}>
-                <p className="text-xs font-semibold text-sky-200">{spec.title}</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">{spec.sub}</p>
-              </button>
-            );
-          })}
-        </div>
+      {/* 緊湊底座狀態列｜MRV 雲端自動化 */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        {(["ckpt", "gha", "pages"] as const).map((id) => {
+          const spec = NODE_SPECS[id];
+          return (
+            <button key={id} onClick={() => setSelectedNodeId(id)} className={nodeCls(id, "border-sky-400/60")}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-sky-200">{spec.title}</span>
+                <span className="text-[10px] text-slate-400">{spec.sub}</span>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* 整合底部：節點工程與 MRV 稽核規格抽屜 */}
       <motion.div
         key={activeSpec.id + mode}
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl bg-slate-900/95 border border-amber-500/35 p-5 space-y-4"
+        className="rounded-xl bg-slate-900/95 border border-amber-500/35 p-4 space-y-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
