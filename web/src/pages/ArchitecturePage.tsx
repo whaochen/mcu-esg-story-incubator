@@ -137,6 +137,16 @@ export function ArchitecturePage() {
           {/* 六大 AI 核心方法學與工程價值矩陣 */}
           <AiMethodologyMatrix />
 
+          {/* 脈絡成熟度參考指標說明 */}
+          <div className="bg-white rounded-2xl border border-stone-200 p-7 shadow-xs space-y-3">
+            <h2 className="text-xl font-serif font-semibold text-[#1F2937]">
+              「脈絡完整度／成熟度參考指標」定義與判讀方式
+            </h2>
+            <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+              語意叢集卡片中的百分比為「脈絡完整度參考指標」，綜合考量<strong>（1）跨年度延續性</strong>、<strong>（2）GRI / STARS 指標對齊度</strong>與<strong>（3）具體行動／實證紀實比重</strong>。篇數多代表語料廣度高；而主題聚焦且連貫度高者（例如篇數較少但高度集中的主題），其成熟度參考值亦可能較高。<strong>本指標僅供脈絡梳理與溝通參考，非統計檢定值或單位考核分數。</strong>
+            </p>
+          </div>
+
           {/* MRV 原則落地對照表 */}
           <div className="space-y-4">
             <h2 className="text-2xl font-serif font-semibold">MRV 原則落地對照表</h2>

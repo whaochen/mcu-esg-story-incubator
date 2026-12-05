@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ExternalLink, ArrowLeft, Layers, Sparkles } from "lucide-react";
+import { Search, ExternalLink, ArrowLeft, Layers, Sparkles, HelpCircle } from "lucide-react";
 import { fetchArticles } from "../lib/api";
 import { buildSemanticClusters } from "../utils/semanticClustering";
 import type { Article } from "../types";
@@ -140,16 +140,23 @@ export function ArchivePage() {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-[11px] text-stone-400 mb-1">
-                      <span className="inline-flex items-center gap-1">
+                    <div className="flex justify-between text-[11px] text-stone-500 mb-1">
+                      <span
+                        className="inline-flex items-center gap-1"
+                        title="脈絡完整度參考指標：綜合考量（1）跨年度延續性、（2）GRI / STARS 指標對齊度與（3）具體行動／實證紀實比重；篇數多代表語料廣度高，主題聚焦且連貫度高者參考值可能更高。僅供脈絡梳理與溝通參考，非統計檢定值或單位考核分數。"
+                      >
                         <Sparkles className="w-3 h-3 text-[#B45309]" />
-                        群聚強度／成熟度
+                        脈絡完整度參考指標
+                        <HelpCircle className="w-3 h-3 text-stone-400" />
                       </span>
                       <span className="font-mono text-[#1F2937] font-semibold">{cl.strengthScore}%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-stone-100 overflow-hidden">
                       <div className="h-full bg-[#15803D]" style={{ width: `${cl.strengthScore}%` }} />
                     </div>
+                    <p className="mt-1.5 text-[10px] text-stone-400 leading-snug">
+                      僅供脈絡梳理與溝通參考，非統計檢定值或單位考核分數。
+                    </p>
                   </div>
                 </div>
               </button>
