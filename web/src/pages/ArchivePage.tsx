@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ExternalLink, ArrowLeft, Layers, Sparkles, HelpCircle } from "lucide-react";
+import { Search, ExternalLink, ArrowLeft, Layers, Sparkles, Info } from "lucide-react";
 import { fetchArticles } from "../lib/api";
 import { buildSemanticClusters } from "../utils/semanticClustering";
 import type { Article } from "../types";
@@ -99,6 +99,17 @@ export function ArchivePage() {
           )}
         </div>
 
+        {/* 全寬脈絡完整度參考指標說明橫幅 */}
+        <div className="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5 space-y-2">
+          <div className="flex items-center gap-2 text-base font-bold text-[#1E293B]">
+            <Info className="w-4 h-4 text-[#B45309] shrink-0" />
+            <span>脈絡完整度參考指標說明（非統計檢定值或單位考核分數）</span>
+          </div>
+          <p className="text-base text-[#1E293B] leading-relaxed">
+            本百分比綜合考量（1）跨年度延續性、（2）GRI / STARS 雙軌指標對齊度與（3）具體行動／實證紀實比重。篇數多代表語料涵蓋廣度高（如 935 篇、758 篇）；篇數較少但主題高度聚焦、跨年連貫者（如 62 篇的淨零校園），在單一主軸的成熟度參考值可能更高，僅供校務脈絡梳理與跨單位對話參考。
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {clusters.map((cl) => {
             const selected = selectedClusterId === cl.id;
@@ -140,23 +151,16 @@ export function ArchivePage() {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-[11px] text-stone-500 mb-1">
-                      <span
-                        className="inline-flex items-center gap-1"
-                        title="脈絡完整度參考指標：綜合考量（1）跨年度延續性、（2）GRI / STARS 指標對齊度與（3）具體行動／實證紀實比重；篇數多代表語料廣度高，主題聚焦且連貫度高者參考值可能更高。僅供脈絡梳理與溝通參考，非統計檢定值或單位考核分數。"
-                      >
-                        <Sparkles className="w-3 h-3 text-[#B45309]" />
+                    <div className="flex items-center justify-between text-xs text-[#1E293B] mb-1.5">
+                      <span className="inline-flex items-center gap-1 font-medium">
+                        <Sparkles className="w-3.5 h-3.5 text-[#B45309]" />
                         脈絡完整度參考指標
-                        <HelpCircle className="w-3 h-3 text-stone-400" />
                       </span>
-                      <span className="font-mono text-[#1F2937] font-semibold">{cl.strengthScore}%</span>
+                      <span className="font-mono text-base font-bold text-[#1E293B]">{cl.strengthScore}%</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-stone-100 overflow-hidden">
+                    <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
                       <div className="h-full bg-[#15803D]" style={{ width: `${cl.strengthScore}%` }} />
                     </div>
-                    <p className="mt-1.5 text-[10px] text-stone-400 leading-snug">
-                      僅供脈絡梳理與溝通參考，非統計檢定值或單位考核分數。
-                    </p>
                   </div>
                 </div>
               </button>
