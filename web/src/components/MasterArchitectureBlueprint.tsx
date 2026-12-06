@@ -273,6 +273,48 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
           preserveAspectRatio="none"
           className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
         >
+          {/* 左欄 -> 匯流排：32 條高密度萬篇語料洪流（強烈呈現 20,569 篇份量感） */}
+          {Array.from({ length: 28 }, (_, i) => {
+            const y1 = 36 + (i % 14) * 18;
+            const y2 = 45 + (i % 7) * 34;
+            return (
+              <g key={`dense-${i}`}>
+                <path
+                  d={`M 230 ${y1} C 244 ${y1}, 246 ${y2}, 258 ${y2}`}
+                  fill="none"
+                  stroke="#F59E0B"
+                  strokeWidth="0.8"
+                  opacity={mode === "main" || mode === "noise_gate" ? 0.28 : 0.08}
+                />
+                <circle r="1.8" fill="#FBBF24" opacity={mode === "main" ? 0.9 : 0.25}>
+                  <animateMotion
+                    dur={`${1.1 + (i % 5) * 0.25}s`}
+                    begin={`${i * 0.11}s`}
+                    repeatCount="indefinite"
+                    path={`M 230 ${y1} C 244 ${y1}, 246 ${y2}, 258 ${y2}`}
+                  />
+                </circle>
+              </g>
+            );
+          })}
+
+          {/* 黑名單閘門 -> 零 AI 成本排除槽：大量灰色雜訊粒子向下墜落 */}
+          {Array.from({ length: 10 }, (_, i) => (
+            <circle
+              key={`drop-${i}`}
+              r={mode === "noise_gate" ? "2.6" : "1.8"}
+              fill="#94A3B8"
+              opacity={mode === "noise_gate" ? 0.9 : 0.45}
+            >
+              <animateMotion
+                dur={`${1.2 + (i % 3) * 0.3}s`}
+                begin={`${i * 0.18}s`}
+                repeatCount="indefinite"
+                path={`M ${85 + (i % 5) * 14} 185 L ${85 + (i % 5) * 14} 265`}
+              />
+            </circle>
+          ))}
+
           {/* 中央垂直語料匯流排 (Data Bus Spine) */}
           <line x1="258" y1="28" x2="258" y2="292" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
           {[65, 115, 165, 215, 265].map((py) => (
