@@ -316,10 +316,40 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
           ))}
 
           {/* 中央垂直語料匯流排 (Data Bus Spine) */}
-          <line x1="258" y1="28" x2="258" y2="292" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
-          {[65, 115, 165, 215, 265].map((py) => (
-            <circle key={py} cx="258" cy={py} r="4" fill="#F59E0B" opacity="0.7" />
+          <line x1="258" y1="24" x2="258" y2="296" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
+          {Array.from({ length: 12 }, (_, i) => 36 + i * 23).map((py) => (
+            <circle key={py} cx="258" cy={py} r="2.5" fill="#F59E0B" opacity="0.65" />
           ))}
+
+          {/* 匯流排 -> 中欄六大核心：60 條高密度交錯三次貝茲曲線（Spotlight 聚焦高亮） */}
+          {[
+            { id: "e01", tx: 295, ty: 95, color: "#F59E0B" },
+            { id: "e02", tx: 445, ty: 95, color: "#10B981" },
+            { id: "e03", tx: 595, ty: 95, color: "#F59E0B" },
+            { id: "e04", tx: 295, ty: 205, color: "#38BDF8" },
+            { id: "e05", tx: 445, ty: 205, color: "#10B981" },
+            { id: "e06", tx: 595, ty: 205, color: "#FB7185" },
+          ].flatMap((target) =>
+            Array.from({ length: 10 }, (_, j) => {
+              const sy = 36 + ((j * 2 + (target.ty > 150 ? 3 : 0)) % 12) * 23;
+              const cx1 = 258 + (target.tx - 258) * 0.42;
+              const cy1 = sy + (j % 2 === 0 ? -24 : 24);
+              const cx2 = 258 + (target.tx - 258) * 0.72;
+              const cy2 = target.ty + (j % 3 - 1) * 28;
+              const isLit = focusNodeId === target.id;
+              return (
+                <path
+                  key={`bus-${target.id}-${j}`}
+                  d={`M 258 ${sy} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${target.tx} ${target.ty}`}
+                  fill="none"
+                  stroke={isLit ? target.color : "#CBD5E1"}
+                  strokeWidth={isLit ? "1.8" : "0.75"}
+                  opacity={isLit ? 0.88 : 0.12}
+                  className={isLit ? "animate-bus-pulse" : ""}
+                />
+              );
+            })
+          )}
 
           {/* 多股三次貝茲曲線：左欄 -> 匯流排 -> 中欄六大核心 -> 右欄 */}
           {[
