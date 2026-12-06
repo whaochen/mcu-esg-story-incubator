@@ -14,11 +14,29 @@ export interface RawDryRunArticle {
   ai_summary?: string;
 }
 
-export interface ClusterDimensions {
-  theme: boolean;
-  campus: boolean;
-  indicator: boolean;
-}
+export type MenuPresetId = "flagship" | "campus" | "standards";
+
+export const MENU_PRESETS: Array<{
+  id: MenuPresetId;
+  label: string;
+  desc: string;
+}> = [
+  {
+    id: "flagship",
+    label: "🍽️ 菜單 A｜全校旗艦成果桌",
+    desc: "嚴選全校最具代表性的跨年度旗艦成果（直通車 4–5 條），搭配高潛力待串聯主線（孵化室 2–3 條）。",
+  },
+  {
+    id: "campus",
+    label: "🍽️ 菜單 B｜四校區特色盤點桌",
+    desc: "依「主題 × 校區」精選各校區成熟亮點（直通車 4–6 條）與剛萌芽的校區特色線索（孵化室 3–4 條）。",
+  },
+  {
+    id: "standards",
+    label: "🍽️ 菜單 C｜GRI / STARS 評鑑專章桌",
+    desc: "對齊國際永續評鑑專章，端出證據齊全的主打故事（直通車 4–5 條）與尚待補齊量化成效的專章（孵化室 3–4 條）。",
+  },
+];
 
 const THEME_RULES: Array<{ id: string; name: string; sub: string; keywords: string[] }> = [
   {
@@ -67,103 +85,170 @@ function normalizeCampus(raw?: string): ConstellationStory["campus"] {
   return "跨校區";
 }
 
-export function computeDynamicStories(
+function buildStoryObject(
+  id: string,
+  title: string,
+  campus: ConstellationStory["campus"],
+  sub: string,
+  items: RawDryRunArticle[],
+  track: "express" | "incubating",
+  obs: string
+): ConstellationStory {
+  const sorted = [...items].sort((a, c) => (a.published_at || "").localeCompare(c.published_at || ""));
+  const years = sorted.map((x) => Number((x.published_at || "").slice(0, 4))).filter((y) => y > 0);
+  const yearStart = years.length ? Math.min(...years) : 2026;
+  const yearEnd = years.length ? Math.max(...years) : 2026;
+  const griUnion = Array.from(new Set(sorted.flatMap((x) => x.gri_tags ?? []))).slice(0, 4);
+  const starsUnion = Array.from(new Set(sorted.flatMap((x) => x.stars_tags ?? []))).slice(0, 3);
+
+  return {
+    id,
+    title,
+    subtitle: `${campus} · ${sub}`,
+    campus,
+    department: campus,
+    lens: "netzero",
+    status: track === "express" ? "mature" : "incubating",
+    track,
+    temperature: track === "express" ? 40 : 38,
+    yearStart,
+    yearEnd,
+    griTags: griUnion,
+    starsTags: starsUnion,
+    missingPuzzle: obs,
+    draftExcerpt: sorted[sorted.length - 1]?.ai_summary || "",
+    nodes: sorted.map((x) => ({
+      year: Number((x.published_at || "").slice(0, 4)) || 2026,
+      title: x.title,
+      url: x.wp_url,
+      excerpt: x.ai_summary || "",
+    })),
+  };
+}
+
+/**
+ * 依據所選「校務策展菜單」嚴選出一桌菜（同時包含免孵直通車主菜與故事孵化室潛力線）。
+ */
+export function computeCuratedMenu(
   articles: RawDryRunArticle[],
-  dims: ClusterDimensions,
-  minYearSpan: number,
-  minMatureCount: number,
-  minIncCount = 2
+  preset: MenuPresetId
 ): ConstellationStory[] {
-  const passed = articles.filter((a) => a.filter_status === "passed");
+  // 過濾掉僅沾邊的低含金量新聞，保留具實質永續價值語料
+  const passed = articles.filter(
+    (a) => a.filter_status === "passed" && (a.maturity_score ?? 3) >= 3
+  );
   if (passed.length === 0) return [];
 
+  if (preset === "flagship") {
+    // 菜單 A：主題旗艦直通車 (最多 5 條) + 高潛力細分校區孵化室 (精選 3 條)
+    const themeBuckets = new Map<string, { name: string; sub: string; items: RawDryRunArticle[] }>();
+    const campusSubBuckets = new Map<string, { title: string; campus: ConstellationStory["campus"]; sub: string; items: RawDryRunArticle[] }>();
+
+    for (const art of passed) {
+      const theme = classifyTheme(art);
+      const campus = normalizeCampus(art.campus);
+      if (!themeBuckets.has(theme.id)) {
+        themeBuckets.set(theme.id, { name: theme.name, sub: theme.sub, items: [] });
+      }
+      themeBuckets.get(theme.id)!.items.push(art);
+
+      if (campus !== "跨校區") {
+        const ck = `${theme.id}::${campus}`;
+        if (!campusSubBuckets.has(ck)) {
+          campusSubBuckets.set(ck, { title: `${theme.name} × ${campus}`, campus, sub: theme.sub, items: [] });
+        }
+        campusSubBuckets.get(ck)!.items.push(art);
+      }
+    }
+
+    const express = Array.from(themeBuckets.entries())
+      .sort((a, b) => b[1].items.length - a[1].items.length)
+      .slice(0, 5)
+      .map(([id, b]) =>
+        buildStoryObject(
+          id,
+          b.name,
+          "跨校區",
+          b.sub,
+          b.items,
+          "express",
+          "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
+        )
+      );
+
+    // 從校區細分中挑選篇數適中（2~40 篇）的高潛力主線作為孵化室
+    const incubating = Array.from(campusSubBuckets.entries())
+      .filter(([, b]) => b.items.length >= 2)
+      .sort((a, b) => a[1].items.length - b[1].items.length)
+      .slice(0, 3)
+      .map(([id, b]) =>
+        buildStoryObject(
+          `inc-${id}`,
+          b.title,
+          b.campus,
+          b.sub,
+          b.items,
+          "incubating",
+          `目前累積 ${b.items.length} 篇校區實證，適合作為與主責單位交流共創、補齊量化成效的對話起點。`
+        )
+      );
+
+    return [...express, ...incubating];
+  }
+
+  // 菜單 B（四校區特色）或 菜單 C（GRI/STARS 專章）
   const buckets = new Map<
     string,
-    { titleParts: string[]; sub: string; campus: ConstellationStory["campus"]; items: RawDryRunArticle[] }
+    { title: string; campus: ConstellationStory["campus"]; sub: string; items: RawDryRunArticle[] }
   >();
 
   for (const art of passed) {
     const theme = classifyTheme(art);
     const campus = normalizeCampus(art.campus);
-    const primaryIndicator = art.gri_tags?.[0] || art.stars_tags?.[0] || "一般永續";
+    const indicator = art.gri_tags?.[0] || art.stars_tags?.[0] || "一般永續";
 
-    const keyParts: string[] = [];
-    const titleParts: string[] = [];
-    if (dims.theme) {
-      keyParts.push(theme.id);
-      titleParts.push(theme.name);
-    }
-    if (dims.campus) {
-      keyParts.push(campus);
-      titleParts.push(campus);
-    }
-    if (dims.indicator) {
-      keyParts.push(primaryIndicator);
-      titleParts.push(primaryIndicator);
-    }
-    if (keyParts.length === 0) {
-      keyParts.push(theme.id);
-      titleParts.push(theme.name);
-    }
+    const key = preset === "campus" ? `${theme.id}::${campus}` : `${theme.id}::${indicator}`;
+    const title = preset === "campus" ? `${theme.name} × ${campus}` : `${theme.name} × ${indicator}`;
 
-    const key = keyParts.join("::");
     if (!buckets.has(key)) {
       buckets.set(key, {
-        titleParts,
+        title,
+        campus: preset === "campus" ? campus : "跨校區",
         sub: theme.sub,
-        campus: dims.campus ? campus : "跨校區",
         items: [],
       });
     }
     buckets.get(key)!.items.push(art);
   }
 
-  const stories: ConstellationStory[] = [];
-  for (const [key, b] of buckets.entries()) {
-    if (b.items.length < minIncCount) continue;
+  const valid = Array.from(buckets.entries())
+    .filter(([, b]) => b.items.length >= 2)
+    .sort((a, b) => b[1].items.length - a[1].items.length);
 
-    const sorted = [...b.items].sort((a, c) => (a.published_at || "").localeCompare(c.published_at || ""));
-    const years = sorted
-      .map((x) => Number((x.published_at || "").slice(0, 4)))
-      .filter((y) => y > 0);
-    const yearStart = years.length ? Math.min(...years) : 2026;
-    const yearEnd = years.length ? Math.max(...years) : 2026;
-    const yearSpan = yearEnd - yearStart + 1;
+  // 嚴選前 5 條進入直通車，中段挑出 3 條進入孵化室，避免氾濫
+  const express = valid.slice(0, 5).map(([id, b]) =>
+    buildStoryObject(
+      id,
+      b.title,
+      b.campus,
+      b.sub,
+      b.items,
+      "express",
+      "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
+    )
+  );
 
-    const isMature = yearSpan >= minYearSpan && sorted.length >= minMatureCount;
-    const griUnion = Array.from(new Set(sorted.flatMap((x) => x.gri_tags ?? []))).slice(0, 4);
-    const starsUnion = Array.from(new Set(sorted.flatMap((x) => x.stars_tags ?? []))).slice(0, 3);
+  const incubating = valid.slice(5, 8).map(([id, b]) =>
+    buildStoryObject(
+      id,
+      b.title,
+      b.campus,
+      b.sub,
+      b.items,
+      "incubating",
+      `目前累積 ${b.items.length} 篇實證，適合作為與主責單位交流共創、串聯後續進展的對話起點。`
+    )
+  );
 
-    const obs = isMature
-      ? "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
-      : yearSpan < minYearSpan
-      ? `時間軸跨度目前為 ${yearSpan} 年（直通車門檻 ${minYearSpan} 年），期待與業務單位共同串聯後續進展。`
-      : `目前累積 ${sorted.length} 篇（直通車門檻 ${minMatureCount} 篇），適合作為與主責單位交流共創的對話起點。`;
-
-    stories.push({
-      id: key,
-      title: b.titleParts.join(" × "),
-      subtitle: `${b.campus} · ${b.sub}`,
-      campus: b.campus,
-      department: b.campus,
-      lens: "netzero",
-      status: isMature ? "mature" : "incubating",
-      track: isMature ? "express" : "incubating",
-      temperature: isMature ? 40 : 38,
-      yearStart,
-      yearEnd,
-      griTags: griUnion,
-      starsTags: starsUnion,
-      missingPuzzle: obs,
-      draftExcerpt: sorted[sorted.length - 1]?.ai_summary || "",
-      nodes: sorted.map((x) => ({
-        year: Number((x.published_at || "").slice(0, 4)) || 2026,
-        title: x.title,
-        url: x.wp_url,
-        excerpt: x.ai_summary || "",
-      })),
-    });
-  }
-
-  return stories.sort((a, b) => b.nodes.length - a.nodes.length);
+  return [...express, ...incubating];
 }

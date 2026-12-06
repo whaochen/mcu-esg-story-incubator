@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, ShieldCheck, Ban } from "lucide-react";
 import { MOCK_CONSTELLATIONS, type ConstellationStory } from "../data/mockConstellations";
+import { computeCuratedMenu, type RawDryRunArticle } from "../utils/dynamicClusterer";
 import { MasterArchitectureBlueprint, type BlueprintStats } from "../components/MasterArchitectureBlueprint";
 import { DEFAULT_CRITERIA, type StoryCriteria } from "../components/CriteriaSummaryCard";
 import { AiMethodologyMatrix } from "../components/AiMethodologyMatrix";
@@ -30,7 +31,7 @@ export function ArchitecturePage() {
               passed_ai?: number;
               criteria?: StoryCriteria;
               stories?: ConstellationStory[];
-              articles?: Array<{ published_at?: string; filter_status?: string }>;
+              articles?: RawDryRunArticle[];
             }>)
           : null
       )
@@ -42,7 +43,8 @@ export function ArchitecturePage() {
         const totalFetched = data.total_fetched ?? articles.length ?? 50;
         const passedAi = data.passed_ai ?? 48;
         const excludedCount = Math.max(0, totalFetched - passedAi);
-        const stories = data.stories && data.stories.length > 0 ? data.stories : MOCK_CONSTELLATIONS;
+        const curated = articles.length > 0 ? computeCuratedMenu(articles, "flagship") : [];
+        const stories = curated.length > 0 ? curated : data.stories && data.stories.length > 0 ? data.stories : MOCK_CONSTELLATIONS;
         const matureCount = stories.filter((s) => s.track === "express" || s.status === "mature").length;
         const incubatingCount = stories.filter((s) => s.track === "incubating" || s.status === "incubating").length;
 

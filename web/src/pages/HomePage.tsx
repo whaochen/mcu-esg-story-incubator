@@ -9,8 +9,8 @@ import { ClusteringControlBar } from "../components/ClusteringControlBar";
 import { BlindSpotRescueCard } from "../components/BlindSpotRescueCard";
 import { getRelatedSynonyms } from "../data/synonymMap";
 import {
-  computeDynamicStories,
-  type ClusterDimensions,
+  computeCuratedMenu,
+  type MenuPresetId,
   type RawDryRunArticle,
 } from "../utils/dynamicClusterer";
 import { MOCK_CONSTELLATIONS, type ConstellationStory, type LensCategory } from "../data/mockConstellations";
@@ -22,10 +22,8 @@ export function HomePage() {
   const [corpusTotal, setCorpusTotal] = useState<number>(20561);
   const [activeLens, setActiveLens] = useState<LensCategory>("all");
 
-  // 可勾選聚類維度與免孵門檻
-  const [dims, setDims] = useState<ClusterDimensions>({ theme: true, campus: true, indicator: false });
-  const [minYearSpan, setMinYearSpan] = useState<number>(3);
-  const [minMatureCount, setMinMatureCount] = useState<number>(3);
+  // 校務策展菜單（預設：菜單 A 全校旗艦成果桌）
+  const [preset, setPreset] = useState<MenuPresetId>("flagship");
 
   // Phase 1 篩選與檢索狀態
   const [query, setQuery] = useState("");
@@ -48,11 +46,7 @@ export function HomePage() {
       )
       .then((data) => {
         if (data?.corpus_total) setCorpusTotal(data.corpus_total);
-        if (data?.criteria) {
-          setCriteria(data.criteria);
-          setMinYearSpan(data.criteria.mature_thresholds.min_year_span);
-          setMinMatureCount(data.criteria.mature_thresholds.min_article_count);
-        }
+        if (data?.criteria) setCriteria(data.criteria);
         if (data?.articles && data.articles.length > 0) {
           setRawArticles(data.articles);
         }
@@ -63,19 +57,11 @@ export function HomePage() {
 
   const stories = useMemo(() => {
     if (rawArticles.length > 0) {
-      const computed = computeDynamicStories(rawArticles, dims, minYearSpan, minMatureCount);
+      const computed = computeCuratedMenu(rawArticles, preset);
       if (computed.length > 0) return computed;
     }
     return fallbackStories;
-  }, [rawArticles, fallbackStories, dims, minYearSpan, minMatureCount]);
-
-  const handleToggleDim = (key: keyof ClusterDimensions) => {
-    setDims((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      if (!next.theme && !next.campus && !next.indicator) return prev;
-      return next;
-    });
-  };
+  }, [rawArticles, fallbackStories, preset]);
 
   const featuredStory =
     [...stories].sort((a, b) => b.temperature - a.temperature || b.nodes.length - a.nodes.length)[0] ??
@@ -142,12 +128,8 @@ export function HomePage() {
         <CriteriaSummaryCard criteria={criteria} />
 
         <ClusteringControlBar
-          dims={dims}
-          onToggleDim={handleToggleDim}
-          minYearSpan={minYearSpan}
-          onMinYearSpanChange={setMinYearSpan}
-          minMatureCount={minMatureCount}
-          onMinMatureCountChange={setMinMatureCount}
+          preset={preset}
+          onPresetChange={setPreset}
           expressCount={filteredStories.filter((s) => s.track === "express").length}
           incubatingCount={filteredStories.filter((s) => s.track === "incubating").length}
         />
