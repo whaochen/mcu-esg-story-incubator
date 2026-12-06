@@ -222,12 +222,12 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
   const nodeCls = (id: string, ring = "border-amber-400/60 shadow-[0_0_18px_rgba(245,158,11,0.18)]") => {
     const isSelected = selectedNodeId === id;
     const isHighlighted = activeSet.has(id);
-    return `w-full text-left rounded-lg border p-2.5 transition-all duration-300 cursor-pointer ${
+    return `w-full text-left rounded-lg border p-2.5 transition-all duration-300 cursor-pointer backdrop-blur-xs ${
       isSelected
-        ? "bg-slate-800/95 border-white ring-2 ring-amber-400/70 opacity-100"
+        ? "bg-slate-900/75 border-white ring-2 ring-amber-400/70 opacity-100"
         : isHighlighted
-        ? `bg-slate-900/90 ${ring} opacity-100 hover:border-white/50`
-        : "bg-slate-900/40 border-white/10 opacity-35 hover:opacity-75"
+        ? `bg-slate-900/60 ${ring} opacity-100 hover:border-white/50`
+        : "bg-slate-900/35 border-white/10 opacity-40 hover:opacity-75"
     }`;
   };
 
@@ -235,12 +235,12 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
     <div className="rounded-2xl bg-[#0B1120] border border-white/15 p-4 sm:p-5 shadow-xl space-y-3.5">
       {/* 標題與四種實戰運轉劇本切換列 */}
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div>
+        <div className="shrink-0">
           <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
-            Master Architecture Blueprint
+            Master Architecture Blueprint · 點擊任一節點檢視 MRV 規格
           </span>
-          <h2 className="text-lg sm:text-xl font-serif font-semibold text-white mt-0.5">
-            語料淘金與校務脈絡動態全景圖（點擊任一節點檢視 MRV 規格）
+          <h2 className="text-lg sm:text-xl font-serif font-semibold text-white mt-0.5 sm:whitespace-nowrap">
+            語料淘金與校務脈絡動態全景圖
           </h2>
         </div>
 
