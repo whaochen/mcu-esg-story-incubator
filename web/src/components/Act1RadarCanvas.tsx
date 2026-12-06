@@ -161,15 +161,12 @@ export function Act1RadarCanvas({
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
           ctx.fillStyle = story.track === "express" ? "#10B981" : "#F59E0B";
-          ctx.shadowColor = story.track === "express" ? "#10B981" : "#F59E0B";
-          ctx.shadowBlur = 14;
           ctx.fill();
-          ctx.shadowBlur = 0;
         });
       });
       nodePositionsRef.current = currentNodes;
 
-      // 120px 漸層拖尾光束 + 2px 高亮琥珀金線（結束後轉為待機巡航微弱脈衝）
+      // 120px 漸層拖尾光束 + 2px 高亮琥珀金線（掃描完成後停止 60fps 重繪以確保捲動流暢）
       if (!isCruising) {
         const grad = ctx.createLinearGradient(scanX - 120, 0, scanX, 0);
         grad.addColorStop(0, "rgba(245, 158, 11, 0)");
@@ -179,17 +176,8 @@ export function Act1RadarCanvas({
 
         ctx.fillStyle = "#F59E0B";
         ctx.fillRect(scanX - 1, 0, 2, h);
-      } else {
-        // 待機巡航微弱脈衝
-        const pulseX = ((elapsed - scanDuration) * 0.04) % (w + 120);
-        const grad = ctx.createLinearGradient(pulseX - 120, 0, pulseX, 0);
-        grad.addColorStop(0, "rgba(245, 158, 11, 0)");
-        grad.addColorStop(1, "rgba(245, 158, 11, 0.08)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(pulseX - 120, 0, 120, h);
+        animId = requestAnimationFrame(render);
       }
-
-      animId = requestAnimationFrame(render);
     };
 
     animId = requestAnimationFrame(render);

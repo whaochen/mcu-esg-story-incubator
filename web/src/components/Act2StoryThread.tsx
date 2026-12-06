@@ -11,19 +11,28 @@ export function Act2StoryThread({ story }: Act2StoryThreadProps) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      const total = rect.height - windowH * 0.4;
-      const current = windowH * 0.65 - rect.top;
-      setProgress(Math.max(0, Math.min(1, current / Math.max(1, total))));
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const el = containerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const windowH = window.innerHeight;
+        const total = rect.height - windowH * 0.4;
+        const current = windowH * 0.65 - rect.top;
+        const nextP = Math.max(0, Math.min(1, current / Math.max(1, total)));
+        setProgress((prev) => (Math.abs(prev - nextP) > 0.01 ? nextP : prev));
+      });
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const displayNodes = story.nodes.slice(0, 3);
