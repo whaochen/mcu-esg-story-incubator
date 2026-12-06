@@ -14,7 +14,7 @@ export interface RawDryRunArticle {
   ai_summary?: string;
 }
 
-export type MenuPresetId = "flagship" | "campus" | "standards";
+export type MenuPresetId = "flagship" | "campus" | "standards" | "usr_social" | "netzero_edu";
 
 export const MENU_PRESETS: Array<{
   id: MenuPresetId;
@@ -35,6 +35,16 @@ export const MENU_PRESETS: Array<{
     id: "standards",
     label: "🍽️ 菜單 C｜GRI / STARS 評鑑專章桌",
     desc: "對齊國際永續評鑑專章，端出證據齊全的主打故事（直通車 4–5 條）與尚待補齊量化成效的專章（孵化室 3–4 條）。",
+  },
+  {
+    id: "usr_social",
+    label: "🍽️ 菜單 D｜USR 與在地共融桌",
+    desc: "聚焦地方創生、原住民文化傳承與社區陪伴，端出各校區社會實踐成果與待延展對話線索。",
+  },
+  {
+    id: "netzero_edu",
+    label: "🍽️ 菜單 E｜淨零校園與十力教育桌",
+    desc: "聚焦節能減碳、生態循環與十力教育課程創新，呈現環境永續與教學內化的代表脈絡。",
   },
 ];
 
@@ -196,24 +206,47 @@ export function computeCuratedMenu(
     return [...express, ...incubating];
   }
 
-  // 菜單 B（四校區特色）或 菜單 C（GRI/STARS 專章）
+  // 菜單 B（四校區特色）、菜單 C（GRI/STARS 專章）、菜單 D（USR 與在地共融）、菜單 E（淨零校園與十力教育）
+  const scoped =
+    preset === "usr_social"
+      ? passed.filter((a) => {
+          const t = classifyTheme(a).id;
+          return t === "indigenous-culture" || t === "usr-community";
+        })
+      : preset === "netzero_edu"
+      ? passed.filter((a) => {
+          const t = classifyTheme(a).id;
+          return t === "netzero-circular" || t === "cross-edu-global";
+        })
+      : passed;
+
   const buckets = new Map<
     string,
     { title: string; campus: ConstellationStory["campus"]; sub: string; items: RawDryRunArticle[] }
   >();
 
-  for (const art of passed) {
+  for (const art of scoped) {
     const theme = classifyTheme(art);
     const campus = normalizeCampus(art.campus);
     const indicator = art.gri_tags?.[0] || art.stars_tags?.[0] || "一般永續";
 
-    const key = preset === "campus" ? `${theme.id}::${campus}` : `${theme.id}::${indicator}`;
-    const title = preset === "campus" ? `${theme.name} × ${campus}` : `${theme.name} × ${indicator}`;
+    const key =
+      preset === "campus"
+        ? `${theme.id}::${campus}`
+        : preset === "standards"
+        ? `${theme.id}::${indicator}`
+        : `${theme.id}::${campus}::${indicator}`;
+    const title =
+      preset === "campus"
+        ? `${theme.name} × ${campus}`
+        : preset === "standards"
+        ? `${theme.name} × ${indicator}`
+        : `${theme.name} × ${campus}`;
 
     if (!buckets.has(key)) {
       buckets.set(key, {
         title,
-        campus: preset === "campus" ? campus : "跨校區",
+        campus: preset === "standards" ? "跨校區" : campus,
         sub: theme.sub,
         items: [],
       });
