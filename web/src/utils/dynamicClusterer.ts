@@ -95,6 +95,13 @@ function normalizeCampus(raw?: string): ConstellationStory["campus"] {
   return "跨校區";
 }
 
+function inferLensFromTheme(themeId: string, title: string): ConstellationStory["lens"] {
+  if (themeId === "indigenous-culture" || themeId === "usr-community") return "local";
+  if (themeId === "netzero-circular") return "netzero";
+  if (title.includes("美國") || title.includes("國際") || title.includes("跨國")) return "global";
+  return "ten_powers";
+}
+
 function buildStoryObject(
   id: string,
   title: string,
@@ -102,7 +109,8 @@ function buildStoryObject(
   sub: string,
   items: RawDryRunArticle[],
   track: "express" | "incubating",
-  obs: string
+  obs: string,
+  lens: ConstellationStory["lens"] = "netzero"
 ): ConstellationStory {
   const sorted = [...items].sort((a, c) => (a.published_at || "").localeCompare(c.published_at || ""));
   const years = sorted.map((x) => Number((x.published_at || "").slice(0, 4))).filter((y) => y > 0);
@@ -117,7 +125,7 @@ function buildStoryObject(
     subtitle: `${campus} · ${sub}`,
     campus,
     department: campus,
-    lens: "netzero",
+    lens,
     status: track === "express" ? "mature" : "incubating",
     track,
     temperature: track === "express" ? 40 : 38,
@@ -182,7 +190,8 @@ export function computeCuratedMenu(
           b.sub,
           b.items,
           "express",
-          "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
+          "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。",
+          inferLensFromTheme(id, b.name)
         )
       );
 
@@ -199,7 +208,8 @@ export function computeCuratedMenu(
           b.sub,
           b.items,
           "incubating",
-          `目前累積 ${b.items.length} 篇校區實證，適合作為與主責單位交流共創、補齊量化成效的對話起點。`
+          `目前累積 ${b.items.length} 篇校區實證，適合作為與主責單位交流共創、補齊量化成效的對話起點。`,
+          inferLensFromTheme(id.split("::")[0], b.title)
         )
       );
 
