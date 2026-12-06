@@ -188,16 +188,28 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
   const [mode, setMode] = useState<FlowMode>("main");
   const [autoPlay, setAutoPlay] = useState(true);
   const [selectedNodeId, setSelectedNodeId] = useState<string>("e05");
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const activeSet = HIGHLIGHT_MAP[mode];
   const currentMeta = FLOW_MODES.find((m) => m.id === mode)!;
-  const activeSpec = NODE_SPECS[selectedNodeId] ?? NODE_SPECS.e05;
+  const focusNodeId = hoveredNodeId ?? selectedNodeId;
+  const activeSpec = NODE_SPECS[focusNodeId] ?? NODE_SPECS.e05;
 
   useEffect(() => {
     if (!autoPlay) return;
     const order: FlowMode[] = ["main", "noise_gate", "ai_anti_hallucination", "daily_recalc"];
+    const stepNodes: Record<FlowMode, string> = {
+      main: "e01",
+      noise_gate: "gate",
+      ai_anti_hallucination: "e06",
+      daily_recalc: "e05",
+    };
     const timer = setInterval(() => {
-      setMode((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+      setMode((prev) => {
+        const next = order[(order.indexOf(prev) + 1) % order.length];
+        setSelectedNodeId(stepNodes[next]);
+        return next;
+      });
     }, 6000);
     return () => clearInterval(timer);
   }, [autoPlay]);
@@ -254,77 +266,46 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
         </div>
       </div>
 
-      {/* 四大區域全景圖 + 背景動態粒子流 */}
+      {/* 四大區域全景圖 + 高密度神經匯流排 (Neural Data Bus) */}
       <div className="relative">
         <svg
-          viewBox="0 0 1000 340"
+          viewBox="0 0 1000 320"
           preserveAspectRatio="none"
           className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
         >
-          {/* 左欄 -> 中欄（金色語料粒子流） */}
-          {(mode === "main" || mode === "daily_recalc") &&
-            Array.from({ length: 14 }, (_, i) => {
-              const y = 70 + (i % 5) * 40;
-              return (
-                <circle key={`in-${i}`} r="2.2" fill="#FBBF24" opacity="0.8">
-                  <animateMotion
-                    dur={`${1.7 + (i % 4) * 0.4}s`}
-                    begin={`${i * 0.2}s`}
-                    repeatCount="indefinite"
-                    path={`M 235 ${y} L 285 ${y}`}
-                  />
-                </circle>
-              );
-            })}
+          {/* 中央垂直語料匯流排 (Data Bus Spine) */}
+          <line x1="258" y1="28" x2="258" y2="292" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
+          {[65, 115, 165, 215, 265].map((py) => (
+            <circle key={py} cx="258" cy={py} r="4" fill="#F59E0B" opacity="0.7" />
+          ))}
 
-          {/* 劇本 ②：大量灰色雜訊粒子向下落入排除槽 */}
-          {(mode === "noise_gate" || mode === "main") &&
-            Array.from({ length: mode === "noise_gate" ? 10 : 4 }, (_, i) => (
-              <circle key={`drop-${i}`} r={mode === "noise_gate" ? "2.8" : "2"} fill="#94A3B8" opacity="0.75">
-                <animateMotion
-                  dur={`${1.6 + (i % 3) * 0.3}s`}
-                  begin={`${i * 0.25}s`}
-                  repeatCount="indefinite"
-                  path={`M ${95 + (i % 5) * 12} 175 L ${95 + (i % 5) * 12} 255`}
+          {/* 多股三次貝茲曲線：左欄 -> 匯流排 -> 中欄六大核心 -> 右欄 */}
+          {[
+            { id: "wp", d: "M 235 72 C 246 72, 248 65, 258 65", color: "#F59E0B", label: "" },
+            { id: "gate", d: "M 235 160 C 246 160, 248 165, 258 165", color: "#FB7185", label: "規則黑名單 ➔ 攔截雜訊" },
+            { id: "e01", d: "M 258 65 C 272 65, 275 88, 290 88", color: "#F59E0B", label: "實體萃取" },
+            { id: "e02", d: "M 258 115 C 272 115, 275 118, 290 118", color: "#F59E0B", label: "Enum 鎖定" },
+            { id: "e03", d: "M 258 165 C 272 165, 275 165, 290 165", color: "#F59E0B", label: "跨年聚類" },
+            { id: "e04", d: "M 258 215 C 272 215, 275 210, 290 210", color: "#F59E0B", label: "脈絡關聯" },
+            { id: "e05", d: "M 258 265 C 272 265, 275 245, 290 245", color: "#10B981", label: "評鑑尺規 ➔ 脈絡分流" },
+            { id: "e06", d: "M 735 235 C 755 235, 760 245, 775 245", color: "#FB7185", label: "防幻覺紅線" },
+            { id: "express", d: "M 735 110 C 755 110, 760 85, 775 85", color: "#10B981", label: "達標直通" },
+            { id: "incubator", d: "M 735 170 C 755 170, 760 165, 775 165", color: "#F59E0B", label: "潛力主線" },
+          ].map((curve) => {
+            const isLit = focusNodeId === curve.id || activeSet.has(curve.id);
+            return (
+              <g key={curve.id}>
+                <path
+                  d={curve.d}
+                  fill="none"
+                  stroke={curve.color}
+                  strokeWidth={isLit ? "2.6" : "1.2"}
+                  opacity={isLit ? 0.92 : 0.15}
+                  className={isLit ? "animate-bus-pulse" : ""}
                 />
-              </circle>
-            ))}
-
-          {/* 中欄 -> 右欄（收斂光束） */}
-          <path d="M 735 120 L 775 100" fill="none" stroke="#10B981" strokeWidth="2.5" strokeOpacity="0.4" />
-          <circle r="4" fill="#10B981">
-            <animateMotion dur="1.5s" repeatCount="indefinite" path="M 735 120 L 775 100" />
-          </circle>
-          <path d="M 735 185 L 775 175" fill="none" stroke="#F59E0B" strokeWidth="2.5" strokeOpacity="0.4" />
-          <circle r="4" fill="#F59E0B">
-            <animateMotion dur="1.5s" begin="0.6s" repeatCount="indefinite" path="M 735 185 L 775 175" />
-          </circle>
-
-          {/* 劇本 ③：防幻覺紅線攔截退回 */}
-          {mode === "ai_anti_hallucination" && (
-            <circle r="4.5" fill="#FB7185">
-              <animateMotion dur="1.1s" repeatCount="indefinite" path="M 775 245 L 735 230" />
-            </circle>
-          )}
-
-          {/* 劇本 ④：每日增量往上回灌 + 潛力故事晉升直通車 */}
-          {mode === "daily_recalc" && (
-            <>
-              {[0, 1, 2].map((i) => (
-                <circle key={`up-${i}`} r="3.5" fill="#38BDF8">
-                  <animateMotion
-                    dur="1.4s"
-                    begin={`${i * 0.4}s`}
-                    repeatCount="indefinite"
-                    path={`M ${480 + i * 20} 330 L ${480 + i * 20} 240`}
-                  />
-                </circle>
-              ))}
-              <circle r="4" fill="#10B981">
-                <animateMotion dur="1.4s" repeatCount="indefinite" path="M 880 180 L 880 105" />
-              </circle>
-            </>
-          )}
+              </g>
+            );
+          })}
         </svg>
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
@@ -369,6 +350,8 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
                   <button
                     key={id}
                     onClick={() => setSelectedNodeId(id)}
+                    onMouseEnter={() => setHoveredNodeId(id)}
+                    onMouseLeave={() => setHoveredNodeId(null)}
                     className={nodeCls(
                       id,
                       mode === "ai_anti_hallucination"
@@ -433,6 +416,13 @@ export function MasterArchitectureBlueprint({ stats }: { stats: BlueprintStats }
             </button>
           );
         })}
+      </div>
+
+      {/* 右下角步驟狀態字幕 */}
+      <div className="flex justify-end">
+        <span className="px-3.5 py-1.5 rounded-full bg-slate-900 border border-amber-500/40 text-xs sm:text-sm font-semibold text-amber-300">
+          {activeSpec.title} 運作中
+        </span>
       </div>
 
       {/* 整合底部：節點工程與 MRV 稽核規格抽屜 */}
