@@ -5,15 +5,27 @@ import { Act2StoryThread } from "../components/Act2StoryThread";
 import { Act3DualTrack } from "../components/Act3DualTrack";
 import { CriteriaSummaryCard, DEFAULT_CRITERIA, type StoryCriteria } from "../components/CriteriaSummaryCard";
 import { StoryFilterBar, type MaturityFilter } from "../components/StoryFilterBar";
+import { ClusteringControlBar } from "../components/ClusteringControlBar";
 import { BlindSpotRescueCard } from "../components/BlindSpotRescueCard";
 import { getRelatedSynonyms } from "../data/synonymMap";
+import {
+  computeDynamicStories,
+  type ClusterDimensions,
+  type RawDryRunArticle,
+} from "../utils/dynamicClusterer";
 import { MOCK_CONSTELLATIONS, type ConstellationStory, type LensCategory } from "../data/mockConstellations";
 
 export function HomePage() {
-  const [stories, setStories] = useState<ConstellationStory[]>(MOCK_CONSTELLATIONS);
+  const [fallbackStories, setFallbackStories] = useState<ConstellationStory[]>(MOCK_CONSTELLATIONS);
+  const [rawArticles, setRawArticles] = useState<RawDryRunArticle[]>([]);
   const [criteria, setCriteria] = useState<StoryCriteria>(DEFAULT_CRITERIA);
   const [corpusTotal, setCorpusTotal] = useState<number>(20561);
   const [activeLens, setActiveLens] = useState<LensCategory>("all");
+
+  // 可勾選聚類維度與免孵門檻
+  const [dims, setDims] = useState<ClusterDimensions>({ theme: true, campus: true, indicator: false });
+  const [minYearSpan, setMinYearSpan] = useState<number>(3);
+  const [minMatureCount, setMinMatureCount] = useState<number>(3);
 
   // Phase 1 篩選與檢索狀態
   const [query, setQuery] = useState("");
@@ -30,16 +42,40 @@ export function HomePage() {
               corpus_total?: number;
               criteria?: StoryCriteria;
               stories?: ConstellationStory[];
+              articles?: RawDryRunArticle[];
             }>)
           : null
       )
       .then((data) => {
         if (data?.corpus_total) setCorpusTotal(data.corpus_total);
-        if (data?.criteria) setCriteria(data.criteria);
-        if (data?.stories && data.stories.length > 0) setStories(data.stories);
+        if (data?.criteria) {
+          setCriteria(data.criteria);
+          setMinYearSpan(data.criteria.mature_thresholds.min_year_span);
+          setMinMatureCount(data.criteria.mature_thresholds.min_article_count);
+        }
+        if (data?.articles && data.articles.length > 0) {
+          setRawArticles(data.articles);
+        }
+        if (data?.stories && data.stories.length > 0) setFallbackStories(data.stories);
       })
       .catch(() => {});
   }, []);
+
+  const stories = useMemo(() => {
+    if (rawArticles.length > 0) {
+      const computed = computeDynamicStories(rawArticles, dims, minYearSpan, minMatureCount);
+      if (computed.length > 0) return computed;
+    }
+    return fallbackStories;
+  }, [rawArticles, fallbackStories, dims, minYearSpan, minMatureCount]);
+
+  const handleToggleDim = (key: keyof ClusterDimensions) => {
+    setDims((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      if (!next.theme && !next.campus && !next.indicator) return prev;
+      return next;
+    });
+  };
 
   const featuredStory =
     [...stories].sort((a, b) => b.temperature - a.temperature || b.nodes.length - a.nodes.length)[0] ??
@@ -104,6 +140,17 @@ export function HomePage() {
 
       <div ref={act3Ref}>
         <CriteriaSummaryCard criteria={criteria} />
+
+        <ClusteringControlBar
+          dims={dims}
+          onToggleDim={handleToggleDim}
+          minYearSpan={minYearSpan}
+          onMinYearSpanChange={setMinYearSpan}
+          minMatureCount={minMatureCount}
+          onMinMatureCountChange={setMinMatureCount}
+          expressCount={filteredStories.filter((s) => s.track === "express").length}
+          incubatingCount={filteredStories.filter((s) => s.track === "incubating").length}
+        />
 
         <StoryFilterBar
           query={query}
