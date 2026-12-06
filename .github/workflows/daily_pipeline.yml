@@ -2,11 +2,11 @@ name: Daily ESG Story Sync
 
 on:
   schedule:
-    - cron: "0 18 * * *" # 每天?�灣?��??�晨 02:00 (UTC 18:00)
+    - cron: "0 18 * * *" # 每天台灣時間凌晨 02:00 (UTC 18:00)
   workflow_dispatch:
     inputs:
       limit:
-        description: "本次抓取篇數上限（預設 450）"
+        description: "單次處理篇數上限"
         required: false
         default: "450"
 
@@ -46,7 +46,17 @@ jobs:
           git add pipeline/checkpoint.jsonl web/public/dry_run_50.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): daily ESG story sync"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase -X ours origin main || true
+              if git push; then
+                echo "Push succeeded on attempt $i."
+                exit 0
+              fi
+              echo "Push failed (attempt $i/3), retrying in 5s..."
+              sleep 5
+            done
+            echo "Failed to push after 3 attempts."
+            exit 1
           else
             echo "No data changes to commit."
           fi
