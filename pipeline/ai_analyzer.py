@@ -106,8 +106,8 @@ class GeminiAnalyzer:
             time.sleep(self.rate_limit_sec - elapsed)
         self._last_call_ts = time.monotonic()
 
-    def _call_with_retry(self, fn: Callable[[], T], max_retries: int = 3, base_delay: float = 2.0) -> T:
-        """遇到 429 最多重試 2 次（每次 15s），若仍為 429 或每日配額耗盡則拋出 QuotaExhaustedError。"""
+    def _call_with_retry(self, fn: Callable[[], T], max_retries: int = 5, base_delay: float = 5.0) -> T:
+        """遇到 429 最多重試 2 次（每次 15s）；遇到 503 UNAVAILABLE 最多重試 5 次（5s, 10s, 20s, 30s），仍失敗則拋出 QuotaExhaustedError 優雅停止。"""
         for attempt in range(max_retries):
             self._wait_rate_limit()
             try:
@@ -120,9 +120,11 @@ class GeminiAnalyzer:
                     raise QuotaExhaustedError(f"Gemini API quota exhausted: {msg[:120]}") from exc
 
                 is_503 = "503" in msg or "UNAVAILABLE" in msg
-                if not (is_429 or is_503) or attempt == max_retries - 1:
+                if is_503 and attempt == max_retries - 1:
+                    raise QuotaExhaustedError(f"Gemini API 503 high demand after {max_retries} retries: {msg[:100]}") from exc
+                if not (is_429 or is_503):
                     raise
-                delay = 15.0 if is_429 else base_delay * (2**attempt)
+                delay = 15.0 if is_429 else min(30.0, base_delay * (2**attempt))
                 print(f"[Gemini Retry] 遇到 {'429 限流' if is_429 else '503 暫時不可用'}，{delay:.1f}s 後進行第 {attempt + 1}/{max_retries} 次重試...")
                 time.sleep(delay)
         raise RuntimeError("Unreachable retry state")
