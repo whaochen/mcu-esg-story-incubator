@@ -1,11 +1,11 @@
 {
-  "corpus_total": 20577,
-  "total_fetched": 10901,
+  "corpus_total": 20578,
+  "total_fetched": 11026,
   "passed_ai": 8529,
   "token_usage": {
-    "prompt_tokens": 23063,
-    "candidates_tokens": 9068,
-    "total_tokens": 32131
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "total_tokens": 0
   },
   "criteria": {
     "version": "v1.0",
@@ -233220,6 +233220,881 @@
       ],
       "maturity_score": 3,
       "ai_summary": "針對自學計畫提出未來修正方向，規劃結合系所TA與數位學習環境，持續精進學生自主學習與互動支援機制。"
+    },
+    {
+      "id": 50274,
+      "title": "吳美慧校友 為足球隊學弟送上美味漢堡補能量",
+      "published_at": "2024-11-15T14:43:38",
+      "wp_url": "https://www.week.mcu.edu.tw/50274/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 50175,
+      "title": "填問卷抽好禮 銘傳永續新生活開跑",
+      "published_at": "2024-11-07T16:39:33",
+      "wp_url": "https://www.week.mcu.edu.tw/50175/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 50135,
+      "title": "王志偉校友 推《時代的臉》攝影展 展出33年的人物肖像精選",
+      "published_at": "2024-11-04T08:08:57",
+      "wp_url": "https://www.week.mcu.edu.tw/50135/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49969,
+      "title": "銘傳大學展「清宮食光機」 林伯川董事長表示肯定",
+      "published_at": "2024-10-15T15:46:34",
+      "wp_url": "https://www.week.mcu.edu.tw/49969/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49930,
+      "title": "南加州校友會 召開理事會規劃下半年活動行事曆",
+      "published_at": "2024-10-15T08:46:42",
+      "wp_url": "https://www.week.mcu.edu.tw/49930/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49827,
+      "title": "傳承40年的專業形象 校友愛心贊助銘傳禮賓大使團",
+      "published_at": "2024-10-01T14:07:38",
+      "wp_url": "https://www.week.mcu.edu.tw/49827/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49445,
+      "title": "陳玲娟校友與夫婿打造亞洲藏量第一黑膠音樂博物館 母校師長蒞訪表讚嘆",
+      "published_at": "2024-08-21T08:33:08",
+      "wp_url": "https://www.week.mcu.edu.tw/49445/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49365,
+      "title": "丁菱娟校友 新北有課UKO暢談職涯轉型之路",
+      "published_at": "2024-08-07T09:01:55",
+      "wp_url": "https://www.week.mcu.edu.tw/49365/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49167,
+      "title": "北區EMBA菁鷹高球聯誼賽 銘傳校友聯隊首奪冠軍盃",
+      "published_at": "2024-07-03T15:29:59",
+      "wp_url": "https://www.week.mcu.edu.tw/49167/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 49019,
+      "title": "觀光系友會舉辦醫療講座談健康 碩專班辦新生說明會歡迎113級學弟妹",
+      "published_at": "2024-06-18T16:09:04",
+      "wp_url": "https://www.week.mcu.edu.tw/49019/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48907,
+      "title": "銘傳大學112學年度畢業典禮 4,340人學成離校邁步向前",
+      "published_at": "2024-06-06T08:36:14",
+      "wp_url": "https://www.week.mcu.edu.tw/48907/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48887,
+      "title": "王維妮、楊駿母子校友 策展英風百年藝術大展",
+      "published_at": "2024-05-31T15:34:10",
+      "wp_url": "https://www.week.mcu.edu.tw/48887/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48851,
+      "title": "銘傳人｜跨海追夢的體操好手｜廣銷系江刺家禮奈",
+      "published_at": "2024-05-29T16:40:11",
+      "wp_url": "https://www.week.mcu.edu.tw/48851/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48480,
+      "title": "112學年度校長盃籃排球錦標賽火熱開賽 賽況每日更新",
+      "published_at": "2024-05-17T08:59:27",
+      "wp_url": "https://www.week.mcu.edu.tw/48480/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48541,
+      "title": "鯨神盃龍舟錦標賽 銘傳大學包辦男女雙料冠軍",
+      "published_at": "2024-05-06T09:28:19",
+      "wp_url": "https://www.week.mcu.edu.tw/48541/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48529,
+      "title": "王維妮校友 催生一代大師《我父英風》電影感動上映",
+      "published_at": "2024-05-03T11:46:05",
+      "wp_url": "https://www.week.mcu.edu.tw/48529/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48450,
+      "title": "35th銘傳文藝獎 成績出爐",
+      "published_at": "2024-04-29T09:56:07",
+      "wp_url": "https://www.week.mcu.edu.tw/48450/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 48323,
+      "title": "銘傳2比1延長逆轉輔大 UFA大專足球聯賽奪季軍",
+      "published_at": "2024-04-12T15:49:43",
+      "wp_url": "https://www.week.mcu.edu.tw/48323/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 47819,
+      "title": "銘傳規劃Fireside Chat 首場講座與Twitch創辦人Kevin Lin對話",
+      "published_at": "2024-02-23T09:50:03",
+      "wp_url": "https://www.week.mcu.edu.tw/47819/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 47601,
+      "title": "金門縣府113年度首度人事異動 陳金增校友調任行政處長",
+      "published_at": "2024-01-22T15:48:58",
+      "wp_url": "https://www.week.mcu.edu.tw/47601/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 47263,
+      "title": "銘傳大學美國分校招生 說明會12/14、12/23登場",
+      "published_at": "2023-12-13T10:02:46",
+      "wp_url": "https://www.week.mcu.edu.tw/47263/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 47142,
+      "title": "吳俊霖校友榮獲時報文學散文首獎 一圓母親文青夢",
+      "published_at": "2023-12-04T13:12:15",
+      "wp_url": "https://www.week.mcu.edu.tw/47142/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 47134,
+      "title": "高雄城市龍舟錦標賽 銘傳划回一冠一亞雙獎盃",
+      "published_at": "2023-12-04T11:38:24",
+      "wp_url": "https://www.week.mcu.edu.tw/47134/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46715,
+      "title": "銘傳之夜在台北 海青師生校友疫後大團圓",
+      "published_at": "2023-11-06T15:31:29",
+      "wp_url": "https://www.week.mcu.edu.tw/46715/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46623,
+      "title": "賴俊儒校友 教育部文藝創作獎再次奪三獎",
+      "published_at": "2023-10-30T08:55:07",
+      "wp_url": "https://www.week.mcu.edu.tw/46623/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46617,
+      "title": "蘇恆毅校友 榮獲教育部文藝創作獎戲劇劇本特優獎",
+      "published_at": "2023-10-27T15:44:18",
+      "wp_url": "https://www.week.mcu.edu.tw/46617/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46604,
+      "title": "國教處｜韓國中央大學2024冬季韓語營向你招手",
+      "published_at": "2023-10-26T16:10:29",
+      "wp_url": "https://www.week.mcu.edu.tw/46604/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46560,
+      "title": "銘傳與你一起打開台北 Open House Taipei 11/11-12登場",
+      "published_at": "2023-10-23T14:07:22",
+      "wp_url": "https://www.week.mcu.edu.tw/46560/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46452,
+      "title": "銘傳應英系洪筱晴 台灣花滑新女神 杭州亞運/全運會/亞錦賽 三金入袋",
+      "published_at": "2023-10-23T08:20:35",
+      "wp_url": "https://www.week.mcu.edu.tw/46452/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46513,
+      "title": "賀！銘傳龍舟隊勇奪大專龍舟錦標賽冠軍",
+      "published_at": "2023-10-18T10:38:40",
+      "wp_url": "https://www.week.mcu.edu.tw/46513/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 46478,
+      "title": "女鬼橋2全台上映 銘傳校友蕭秉亞執掌幕後剪輯團隊",
+      "published_at": "2023-10-13T16:58:47",
+      "wp_url": "https://www.week.mcu.edu.tw/46478/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45706,
+      "title": "銘傳大學美國移地教學團 展開海外研習與華語教學",
+      "published_at": "2023-06-19T12:41:38",
+      "wp_url": "https://www.week.mcu.edu.tw/45706/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45588,
+      "title": "校園人物｜發揮力與美  企管陳冠茹大學舞出10金",
+      "published_at": "2023-06-02T16:06:13",
+      "wp_url": "https://www.week.mcu.edu.tw/45588/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45311,
+      "title": "專題企劃｜校園。媒體。傳承",
+      "published_at": "2023-05-12T16:55:49",
+      "wp_url": "https://www.week.mcu.edu.tw/45311/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45224,
+      "title": "文藝３４ 就在５４",
+      "published_at": "2023-05-05T14:56:10",
+      "wp_url": "https://www.week.mcu.edu.tw/45224/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45217,
+      "title": "跳舞吧！東京高圓寺阿波舞重現在銘傳",
+      "published_at": "2023-05-05T14:44:19",
+      "wp_url": "https://www.week.mcu.edu.tw/45217/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45169,
+      "title": "啟發校園關注全球議題 藝術中心推出「世界難民庇護所暨中繼站」特展",
+      "published_at": "2023-05-01T08:42:52",
+      "wp_url": "https://www.week.mcu.edu.tw/45169/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45090,
+      "title": "銘傳金門分部水域/高爾夫/烘焙課 限額報名中",
+      "published_at": "2023-04-24T09:32:08",
+      "wp_url": "https://www.week.mcu.edu.tw/45090/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 45068,
+      "title": "銘傳足球推廣列車 南下屏東與幼兒互動",
+      "published_at": "2023-04-24T08:36:54",
+      "wp_url": "https://www.week.mcu.edu.tw/45068/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44948,
+      "title": "34th銘傳文藝獎 成績出爐",
+      "published_at": "2023-04-14T14:59:14",
+      "wp_url": "https://www.week.mcu.edu.tw/44948/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44923,
+      "title": "校友喜相逢 心手相連賀校慶",
+      "published_at": "2023-04-06T09:28:44",
+      "wp_url": "https://www.week.mcu.edu.tw/44923/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44803,
+      "title": "校慶活動 / 銘傳66校慶  海內外嘉賓校友同歡慶",
+      "published_at": "2023-03-20T08:33:46",
+      "wp_url": "https://www.week.mcu.edu.tw/44803/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44764,
+      "title": "足球體驗營超夯 500足球迷同樂銘傳",
+      "published_at": "2023-03-10T09:02:27",
+      "wp_url": "https://www.week.mcu.edu.tw/44764/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44517,
+      "title": "美國分校留學說明會(3/11、4/15實體+線上) 現正報名中",
+      "published_at": "2023-02-13T09:14:01",
+      "wp_url": "https://www.week.mcu.edu.tw/44517/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44373,
+      "title": "陳柏良公益信託攜手銘傳 開創大學足球隊新視野",
+      "published_at": "2023-01-13T16:24:31",
+      "wp_url": "https://www.week.mcu.edu.tw/44373/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44247,
+      "title": "包創辦人紀念音樂會暨傑出校友表揚1/9登場",
+      "published_at": "2022-12-26T07:11:10",
+      "wp_url": "https://www.week.mcu.edu.tw/44247/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44265,
+      "title": "全國唯一！銘傳大學連續三年獲教育部青年署最高金額補助",
+      "published_at": "2022-12-23T16:23:00",
+      "wp_url": "https://www.week.mcu.edu.tw/44265/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 44092,
+      "title": "銘傳大學美國分校招生啟動 說明會率先登場",
+      "published_at": "2022-12-12T08:44:42",
+      "wp_url": "https://www.week.mcu.edu.tw/44092/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43663,
+      "title": "銘傳美國分校移地教學 召募說明會登場",
+      "published_at": "2022-11-07T08:55:08",
+      "wp_url": "https://www.week.mcu.edu.tw/43663/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43636,
+      "title": "全球銘傳校友回娘家 共憶青春年華",
+      "published_at": "2022-11-04T14:14:35",
+      "wp_url": "https://www.week.mcu.edu.tw/43636/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43514,
+      "title": "銘傳校友樂贊助 學弟妹體驗傳統戲曲之美",
+      "published_at": "2022-10-21T16:04:08",
+      "wp_url": "https://www.week.mcu.edu.tw/43514/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43311,
+      "title": "校園人物｜訪111桃園校區學生會會長 謝旭威",
+      "published_at": "2022-10-05T10:57:06",
+      "wp_url": "https://www.week.mcu.edu.tw/43311/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43280,
+      "title": "銘傳金門分部水上體驗 十月場次報名中",
+      "published_at": "2022-10-03T08:52:37",
+      "wp_url": "https://www.week.mcu.edu.tw/43280/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 43243,
+      "title": "校園人物｜訪111台北校區學生會會長 張顥薰",
+      "published_at": "2022-09-30T10:11:30",
+      "wp_url": "https://www.week.mcu.edu.tw/43243/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 41994,
+      "title": "銘揚四海 傳頌千秋",
+      "published_at": "2022-03-25T15:03:47",
+      "wp_url": "https://www.week.mcu.edu.tw/41994/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 42008,
+      "title": "金銘之聲電台 學生創意新聲連線",
+      "published_at": "2022-03-25T15:00:11",
+      "wp_url": "https://www.week.mcu.edu.tw/42008/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 41982,
+      "title": "111學年度 金門/連江碩專班招生中",
+      "published_at": "2022-03-21T08:56:17",
+      "wp_url": "https://www.week.mcu.edu.tw/41982/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 41323,
+      "title": "邁向學術殿堂 銘傳大學111學年度研究所招生簡章上線",
+      "published_at": "2021-12-27T09:00:18",
+      "wp_url": "https://www.week.mcu.edu.tw/41323/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 40644,
+      "title": "校友總會攜手分會  擘劃發展藍圖",
+      "published_at": "2021-11-13T09:28:26",
+      "wp_url": "https://www.week.mcu.edu.tw/40644/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 40534,
+      "title": "銘傳男子壘球隊 總統盃慢壘錦標賽風光三連霸",
+      "published_at": "2021-11-02T17:02:28",
+      "wp_url": "https://www.week.mcu.edu.tw/40534/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 40168,
+      "title": "北區EMBA高爾夫球賽 銘傳摘亞",
+      "published_at": "2021-10-05T09:00:55",
+      "wp_url": "https://www.week.mcu.edu.tw/40168/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 39625,
+      "title": "王少偉校友集編導演開播YT頻道",
+      "published_at": "2021-06-21T15:52:44",
+      "wp_url": "https://www.week.mcu.edu.tw/39625/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 39542,
+      "title": "20位五育全能生揭曉  4位國際生風光勝出",
+      "published_at": "2021-06-03T15:05:20",
+      "wp_url": "https://www.week.mcu.edu.tw/39542/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 39231,
+      "title": "文藝３２ 精彩獨特",
+      "published_at": "2021-05-07T09:20:09",
+      "wp_url": "https://www.week.mcu.edu.tw/39231/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 37500,
+      "title": "109新生盃球賽晉級成績出爐-10/16",
+      "published_at": "2020-10-16T10:29:24",
+      "wp_url": "https://www.week.mcu.edu.tw/37500/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 35956,
+      "title": "文教話題｜面對新冠肺炎，只能哈囉嗎？",
+      "published_at": "2020-04-13T14:58:48",
+      "wp_url": "https://www.week.mcu.edu.tw/35956/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 35541,
+      "title": "銘傳大學美國分校華語文雙碩士秋季班招生辦4場說明會",
+      "published_at": "2020-03-09T13:18:33",
+      "wp_url": "https://www.week.mcu.edu.tw/35541/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 33143,
+      "title": "文藝30 恆長永續",
+      "published_at": "2019-05-10T14:56:28",
+      "wp_url": "https://www.week.mcu.edu.tw/33143/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 32459,
+      "title": "「看見銘傳」甄選入學說明會3/9-10登場",
+      "published_at": "2019-02-27T11:01:50",
+      "wp_url": "https://www.week.mcu.edu.tw/32459/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 32387,
+      "title": "包創辦人紀念音樂會暨2019傑出校友表揚 感動全場",
+      "published_at": "2019-01-16T08:37:59",
+      "wp_url": "https://www.week.mcu.edu.tw/32387/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 32384,
+      "title": "盧明珠 張獻苓 顏瓊姿 蔡惠卿 吳瑞麒 林富桂 熱情回饋母校",
+      "published_at": "2019-01-16T08:32:54",
+      "wp_url": "https://www.week.mcu.edu.tw/32384/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 32221,
+      "title": "銘傳大學金門教育．觀光碩專．馬祖公事碩專班招生簡章公告",
+      "published_at": "2019-01-03T15:44:02",
+      "wp_url": "https://www.week.mcu.edu.tw/32221/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 32192,
+      "title": "銘傳金門碩專班招生簡章公告",
+      "published_at": "2019-01-02T08:55:50",
+      "wp_url": "https://www.week.mcu.edu.tw/32192/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 31307,
+      "title": "MCUMI美國分校｜國際美食節分享台灣味",
+      "published_at": "2018-11-09T15:05:42",
+      "wp_url": "https://www.week.mcu.edu.tw/31307/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 28916,
+      "title": "特優教師話教學｜深入淺出 整合教學｜數媒系 鄧博澍",
+      "published_at": "2018-06-08T12:55:15",
+      "wp_url": "https://www.week.mcu.edu.tw/28916/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 26610,
+      "title": "2019傑出校友選拔   歡迎校友各界及各系所推薦",
+      "published_at": "2018-05-11T08:03:23",
+      "wp_url": "https://www.week.mcu.edu.tw/26610/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 26575,
+      "title": "29屆文藝青年在校園遇見幸福",
+      "published_at": "2018-05-06T22:41:31",
+      "wp_url": "https://www.week.mcu.edu.tw/26575/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 22411,
+      "title": "美國分校暑期遊學團開跑 ROTC職涯發展說明會",
+      "published_at": "2018-03-25T15:05:47",
+      "wp_url": "https://www.week.mcu.edu.tw/22411/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 21463,
+      "title": "銘傳3／3觀光碩專班招生說明會",
+      "published_at": "2018-02-27T08:07:44",
+      "wp_url": "https://www.week.mcu.edu.tw/21463/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 20090,
+      "title": "研究創作獎5人獲殊榮 說明會移師桃園",
+      "published_at": "2017-12-08T17:11:15",
+      "wp_url": "https://www.week.mcu.edu.tw/20090/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 16567,
+      "title": "12位體育老師赴金籃賽摘銅  分部熱情迎接",
+      "published_at": "2017-07-05T10:36:11",
+      "wp_url": "https://www.week.mcu.edu.tw/16567/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 16477,
+      "title": "金銘之聲線上收聽 嵌入銘傳大學最新消息",
+      "published_at": "2017-06-22T09:34:03",
+      "wp_url": "https://www.week.mcu.edu.tw/16477/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 16057,
+      "title": "【銘傳一週984期】6/20-23決戰期末考 迎接FUN暑假",
+      "published_at": "2017-06-09T17:27:37",
+      "wp_url": "https://www.week.mcu.edu.tw/16057/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 15968,
+      "title": "【銘傳一週983期】圖書館三地同步2016開卷好書展",
+      "published_at": "2017-06-03T15:26:48",
+      "wp_url": "https://www.week.mcu.edu.tw/15968/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 15939,
+      "title": "【銘傳一週983期】公事與泉州師範在金門分部共譜端午情",
+      "published_at": "2017-05-27T14:58:30",
+      "wp_url": "https://www.week.mcu.edu.tw/15939/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 4831,
+      "title": "【銘傳一週980期】設計月｜插畫家校友Kowei週三分享",
+      "published_at": "2017-05-05T15:33:30",
+      "wp_url": "https://www.week.mcu.edu.tw/4831/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 4605,
+      "title": "【銘傳一週978期】傑出校友5/22前受理推薦",
+      "published_at": "2017-04-23T22:47:45",
+      "wp_url": "https://www.week.mcu.edu.tw/4605/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 4472,
+      "title": "【銘傳一週977期】校慶啦啦錦標賽 觀院稱覇",
+      "published_at": "2017-04-12T16:23:52",
+      "wp_url": "https://www.week.mcu.edu.tw/4472/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 4450,
+      "title": "【銘傳一週977期】4/18-21期中考 收心溫書",
+      "published_at": "2017-04-12T11:29:43",
+      "wp_url": "https://www.week.mcu.edu.tw/4450/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 4223,
+      "title": "【銘傳一週976期】前程規劃處＞精彩活動續上揚",
+      "published_at": "2017-03-26T23:48:04",
+      "wp_url": "https://www.week.mcu.edu.tw/4223/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3521,
+      "title": "【972】第28屆銘傳文藝獎催稿聲聲急",
+      "published_at": "2017-02-18T15:43:31",
+      "wp_url": "https://www.week.mcu.edu.tw/3521/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3195,
+      "title": "【971】跨年迎2017 期末考再相見",
+      "published_at": "2016-12-23T17:38:36",
+      "wp_url": "https://www.week.mcu.edu.tw/3195/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3544,
+      "title": "文藝獎 Q & A – 投稿篇",
+      "published_at": "2016-12-20T16:41:27",
+      "wp_url": "https://www.week.mcu.edu.tw/3544/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 2243,
+      "title": "【965】期中考減修學分 11/21上網辦理",
+      "published_at": "2016-11-14T00:18:44",
+      "wp_url": "https://www.week.mcu.edu.tw/2243/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 2184,
+      "title": "【965】交換生返校11/16分享經驗",
+      "published_at": "2016-11-13T16:34:28",
+      "wp_url": "https://www.week.mcu.edu.tw/2184/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 2074,
+      "title": "【964】教資中心＞石美倫11/11超實用筆記術-創造有效學習",
+      "published_at": "2016-11-04T17:18:54",
+      "wp_url": "https://www.week.mcu.edu.tw/2074/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 1878,
+      "title": "【963】期中考10/31-11/3 用心溫書應試",
+      "published_at": "2016-10-21T15:04:53",
+      "wp_url": "https://www.week.mcu.edu.tw/1878/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 1441,
+      "title": "【960】金門分部9/29社團熱鬧迎新",
+      "published_at": "2016-10-02T23:16:43",
+      "wp_url": "https://www.week.mcu.edu.tw/1441/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 1288,
+      "title": "【959】新生盃本週燃戰火 遇颱風延期舉行",
+      "published_at": "2016-09-25T22:44:10",
+      "wp_url": "https://www.week.mcu.edu.tw/1288/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 1258,
+      "title": "【959】防震避難演練921各校區實地演練",
+      "published_at": "2016-09-25T22:11:08",
+      "wp_url": "https://www.week.mcu.edu.tw/1258/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 985,
+      "title": "【957】《銘傳一週》校園記者招募 線上報名9/17止",
+      "published_at": "2016-09-10T16:28:11",
+      "wp_url": "https://www.week.mcu.edu.tw/985/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 959,
+      "title": "【957】圖書館>三校經典書目 北桃金三地聯展",
+      "published_at": "2016-09-10T15:18:03",
+      "wp_url": "https://www.week.mcu.edu.tw/959/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 446,
+      "title": "【105S】亞太產業經營研究會蒞金門訪問",
+      "published_at": "2016-06-30T17:00:16",
+      "wp_url": "https://www.week.mcu.edu.tw/446/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 466,
+      "title": "【105S】27屆文藝獎專刊 帶給你校園文學脈動",
+      "published_at": "2016-06-27T14:00:50",
+      "wp_url": "https://www.week.mcu.edu.tw/466/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 3654,
+      "title": "第26屆銘傳文藝獎 得獎全項",
+      "published_at": "2015-05-04T20:09:42",
+      "wp_url": "https://www.week.mcu.edu.tw/3654/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13202,
+      "title": "【904】美國分校留學說明會12/8.9登場",
+      "published_at": "2014-12-01T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13202/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13155,
+      "title": "【903】碩士&碩專班招生簡章公告",
+      "published_at": "2014-11-24T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13155/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13081,
+      "title": "【902】新生盃攝影賽週五前收件",
+      "published_at": "2014-11-17T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13081/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13100,
+      "title": "【902】博士班招生簡章出爐 逕修讀企管、應中博班學位申請11/24截止",
+      "published_at": "2014-11-17T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13100/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13062,
+      "title": "【901-1】期中考今登場 自動櫃員機可辦臨時學生證",
+      "published_at": "2014-11-10T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13062/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 13043,
+      "title": "【901】首屆新生盃校園攝影賽即起收件",
+      "published_at": "2014-11-03T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/13043/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12816,
+      "title": "【896】新生盃本週抽籤定戰",
+      "published_at": "2014-09-29T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12816/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12757,
+      "title": "【895】新生盃火熱報名中",
+      "published_at": "2014-09-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12757/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12593,
+      "title": "【892】期末考6/16-20舉行",
+      "published_at": "2014-06-10T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12593/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12195,
+      "title": "【884】期中考4/14-18登場",
+      "published_at": "2014-03-31T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12195/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12202,
+      "title": "【884】美國分校4/8桃園舉辦說明會",
+      "published_at": "2014-03-31T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12202/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12168,
+      "title": "【883】期中考將至 請先上網詳閱考試規則",
+      "published_at": "2014-03-24T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12168/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 12166,
+      "title": "【883】美國分校招生說明會台北桃園登場",
+      "published_at": "2014-03-24T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/12166/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 11905,
+      "title": "【878】下學期碩士在職專班學分班招生中",
+      "published_at": "2014-02-17T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/11905/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 11897,
+      "title": "【877A】下學期碩士在職專班學分班招生中-1/24",
+      "published_at": "2014-01-24T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/11897/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 10837,
+      "title": "【857】酷！在金門分部考美國大學期末考",
+      "published_at": "2013-05-20T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/10837/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 10567,
+      "title": "【853】雙碩士招生計畫說明會本週出擊",
+      "published_at": "2013-04-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/10567/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 10505,
+      "title": "【851】Roberts Fellows赴台參訪行前說明會",
+      "published_at": "2013-03-25T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/10505/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 10155,
+      "title": "【845】金門英語冬日學堂招生中",
+      "published_at": "2012-12-24T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/10155/",
+      "filter_status": "excluded_rule"
+    },
+    {
+      "id": 9756,
+      "title": "【839】金門分部初體驗期中考 學生恪遵校規",
+      "published_at": "2012-11-12T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/9756/",
+      "filter_status": "excluded_rule"
     }
   ]
 }
