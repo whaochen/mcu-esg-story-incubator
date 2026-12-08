@@ -1,11 +1,11 @@
 {
   "corpus_total": 20578,
-  "total_fetched": 12837,
-  "passed_ai": 9743,
+  "total_fetched": 13016,
+  "passed_ai": 9841,
   "token_usage": {
-    "prompt_tokens": 291899,
-    "candidates_tokens": 104292,
-    "total_tokens": 396191
+    "prompt_tokens": 27221,
+    "candidates_tokens": 7652,
+    "total_tokens": 34873
   },
   "criteria": {
     "version": "v1.0",
@@ -34,11 +34,11 @@
       "yearStart": 2011,
       "yearEnd": 2026,
       "griTags": [
+        "GRI 102 治理",
         "GRI 203 間接經濟衝擊",
         "GRI 302 能源",
         "GRI 304 生物多樣性",
-        "GRI 305 排放",
-        "GRI 306 廢棄物"
+        "GRI 305 排放"
       ],
       "starsTags": [
         "AC 課程",
@@ -72,6 +72,24 @@
           "title": "【806】金門高教 再創高峰／金門之子擁抱「銘傳」之星",
           "url": "https://www.week.mcu.edu.tw/8078/",
           "excerpt": "金門在地EMBA學員分享跨海求學歷程，肯定銘傳嚴謹學程與師資，期盼運用企管專業與創新理念貢獻金門聚落，促進地方文化傳承與發展。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】多元文化週展現各國風情",
+          "url": "https://www.week.mcu.edu.tw/8823/",
+          "excerpt": "僑聯會舉辦多元文化週，融合僑生、陸生與原住民文化，透過展覽與義賣促進校園多元共融與文化交流。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】教育所義盛國小出隊服務",
+          "url": "https://www.week.mcu.edu.tw/8868/",
+          "excerpt": "教育研究所張國保所長帶領師生前往桃園義盛國小進行福祿貝爾教學服務，透過恩物體驗與美感活動啟發原住民學童想像力。"
+        },
+        {
+          "year": 2012,
+          "title": "【822N】兩岸劉銘傳暨徽文化學術研討會4/20盛大登場",
+          "url": "https://www.week.mcu.edu.tw/8899/",
+          "excerpt": "銘傳大學與安徽大學共同舉辦兩岸劉銘傳暨徽文化學術研討會，深化兩岸高等教育學術交流與歷史文化傳承。"
         },
         {
           "year": 2012,
@@ -1011,6 +1029,150 @@
         },
         {
           "year": 2012,
+          "title": "【820】都市再生設計擂台賽建築都防好創意",
+          "url": "https://www.week.mcu.edu.tw/8732/",
+          "excerpt": "建築系與都防系學生參與桃園市都市再生設計擂台賽表現優異，結合永續、防災與綠意規劃鐵路沿線空間。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】嘉賓賀校慶 頒王洪瑞客座教授",
+          "url": "https://www.week.mcu.edu.tw/8734/",
+          "excerpt": "銘傳大學舉辦55週年校慶，迎來美、日、韓、中等百餘位海內外嘉賓與多所大學校長參與，並頒發河北大學校長王洪瑞客座教授聘書，深化國際及兩岸學術交流。"
+        },
+        {
+          "year": 2012,
+          "title": "【820Enews】English News Summary",
+          "url": "https://www.week.mcu.edu.tw/8736/",
+          "excerpt": "MCU celebrates its 55th anniversary with global guests, sports events, and alumni activities, highlighting international cooperation and community engagement."
+        },
+        {
+          "year": 2012,
+          "title": "【820】本校與日本白鷗大學3/23締盟姐妹校",
+          "url": "https://www.week.mcu.edu.tw/8740/",
+          "excerpt": "銘傳大學於55週年校慶前夕與日本白鷗大學正式締結姊妹校，由校長李校長與白鷗大學校長森山真弓代表簽署，進一步拓展國際教育合作夥伴關係。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】淮北大學來訪",
+          "url": "https://www.week.mcu.edu.tw/8742/",
+          "excerpt": "淮北市人民政府市長牛弩韜率領經貿與產官學代表團蒞臨桃園校區參訪，在中華工商文化經貿促進協會陪同下進行交流。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】55週年校慶師生友同享榮耀",
+          "url": "https://www.week.mcu.edu.tw/8743/",
+          "excerpt": "銘傳大學舉辦55週年校慶系列活動，包含校慶酒會表揚傑出教職員、全球校友會館揭幕、啦啦舞競賽及餐旅系桑椹派手作活動，凝聚師生與校友向心力。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】慈青社週日中小學課輔",
+          "url": "https://www.week.mcu.edu.tw/8744/",
+          "excerpt": "慈青社前往靜思堂辦理中小學課業輔導與求學經驗分享，提供服務學習時數，展現大學社會責任與在地關懷。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】崇德志工社週五兒童讀經班",
+          "url": "https://www.week.mcu.edu.tw/8747/",
+          "excerpt": "崇德志工社前往龜山國小辦理兒童讀經班，並赴陽明養護中心與愛愛院服務，提供服務學習時數。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】僑生春季聯誼會熱鬧交誼",
+          "url": "https://www.week.mcu.edu.tw/8752/",
+          "excerpt": "本校120位僑生參與北區大專院校僑生春季聯誼會，透過園遊會與跨校交流促進多元文化共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】中文聽說讀寫嚇嚇叫的巴祐寧",
+          "url": "https://www.week.mcu.edu.tw/8754/",
+          "excerpt": "來自布吉納法索的學生巴祐寧透過融入在地生活與學習中文的堅持，克服文化差異並榮獲中文演講與散文比賽佳績，展現跨國多元共融與積極學習的精神。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】衛保組健康邀約",
+          "url": "https://www.week.mcu.edu.tw/8760/",
+          "excerpt": "衛保組結合地方衛生機關舉辦健康篩檢與防治講座，推動預防醫學觀念，照顧教職員工及社區居民的健康與福祉。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】樹立典範護地球 植樹減碳在銘傳",
+          "url": "https://www.week.mcu.edu.tw/8762/",
+          "excerpt": "桃園縣政府與銘傳大學聯合舉辦植樹減碳活動，師生與在地居民攜手綠化校園，落實減碳與生物多樣性維護，深化社區化大學之永續價值。"
+        },
+        {
+          "year": 2012,
+          "title": "【55特】啦啦舞戰報／應中系",
+          "url": "https://www.week.mcu.edu.tw/8796/",
+          "excerpt": "應中系創意啦啦舞挑戰同性戀議題，以彩虹軍團傳遞包容、自由、平等價值，喚起大眾對多元社群的尊重與理解，展現社會關懷。"
+        },
+        {
+          "year": 2012,
+          "title": "【55特】啦啦舞戰報／觀光學院",
+          "url": "https://www.week.mcu.edu.tw/8801/",
+          "excerpt": "觀光學院以「愛護地球，推動綠色觀光」為主題參與啦啦舞競賽，透過舞蹈與創意道具呼籲重視環保與永續。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】大馬行 海青校友大連結",
+          "url": "https://www.week.mcu.edu.tw/8807/",
+          "excerpt": "國教處赴馬來西亞進行年度訪問與海青班校友回娘家活動，深化海外校友網絡與招生宣傳，推動國際教育交流。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】連4年獲教育部學輔工作特色主題補助",
+          "url": "https://www.week.mcu.edu.tw/8813/",
+          "excerpt": "本校連續四年獲教育部學輔工作特色主題補助，以「HEART MCU品味鯨采」為主題，深化學生品德教育與公民實踐。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】校慶舞啦啦 電通二連霸",
+          "url": "https://www.week.mcu.edu.tw/8816/",
+          "excerpt": "銘傳舉辦55週年校慶啦啦隊競賽，吸引萬名師生與社區居民參與，電通系勇奪二連霸，展現團隊合作與青春活力。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】國民外交社文化巡禮畢",
+          "url": "https://www.week.mcu.edu.tw/8817/",
+          "excerpt": "國民外交社前往南投文化巡禮並舉辦臉譜變變變社課，促進外籍生與本籍生之文化交流與傳承。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】崇德志工社週六出隊服務",
+          "url": "https://www.week.mcu.edu.tw/8819/",
+          "excerpt": "崇德志工社前往陽明養護中心、愛愛院及龜山國小進行志工服務與兒童讀經輔導，實踐社會關懷。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】觀院桑椹派對美味圓滿",
+          "url": "https://www.week.mcu.edu.tw/8829/",
+          "excerpt": "觀光學院舉辦桑椹派對，結合生科系物料與業界師傅指導，由學生手作在地農產製品，展現食農教育與實作傳承。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】校慶週歡喜熱身",
+          "url": "https://www.week.mcu.edu.tw/8841/",
+          "excerpt": "桃園學生自治會舉辦55校慶週活動，融合台灣廟會文化與園遊會，吸引外籍生參與，促進文化交流與校園共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】校慶週歡喜熱身2",
+          "url": "https://www.week.mcu.edu.tw/8842/",
+          "excerpt": "台北校區舉辦校際聯合愛心勸募義賣，師生及義工熱情投入，募款所得捐助罕見疾病基金會、家扶中心及偏鄉國小，善盡大學社會責任。"
+        },
+        {
+          "year": 2012,
+          "title": "【821N】55週年校慶 馬英九蒞臨親頒優秀青年獎",
+          "url": "https://www.week.mcu.edu.tw/8846/",
+          "excerpt": "銘傳大學舉辦55週年校慶，總統馬英九蒞臨頒獎並肯定國際化成果，強調境外生交流與全球知識在地化的發展願景。"
+        },
+        {
+          "year": 2012,
+          "title": "【821N】外籍生all pass鳳梨節 週四開Party",
+          "url": "https://www.week.mcu.edu.tw/8847/",
+          "excerpt": "國教處舉辦「all pass鳳梨節」與Party，由台灣學伴送鳳梨酥祝福外籍生，促進本地與外籍學生的文化交流與共融。"
+        },
+        {
+          "year": 2012,
           "title": "【822】金門連江碩專班4/18-26報名",
           "url": "https://www.week.mcu.edu.tw/8870/",
           "excerpt": "金門與連江碩專班開放報名，持續建構離島高等教育進修平台，深耕在地人才培育。"
@@ -1020,6 +1182,54 @@
           "title": "【822社論】校慶啦啦傳承 校友精神永續",
           "url": "https://www.week.mcu.edu.tw/8848/",
           "excerpt": "銘傳55週年校慶以「與全球化進程同步，邁向世界大學之林」為主題，透過傳統創意啦啦舞競賽與校友傳承，凝聚師生向心力與發揚銘傳精神。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】All Pass鳳梨節在銘傳",
+          "url": "https://www.week.mcu.edu.tw/8852/",
+          "excerpt": "國際教育交流處舉辦鳳梨節活動，由台灣學伴贈送鳳梨酥給外籍生，傳遞祝福並促進校園多元文化融合。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】心理和北監建立產學合作 建立實習",
+          "url": "https://www.week.mcu.edu.tw/8858/",
+          "excerpt": "諮商與工商心理系與法務部矯正署桃園監獄建立產學合作與實習機制，結合學術與司法心理實務，促進社會參與。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】崇德志工社週六出隊",
+          "url": "https://www.week.mcu.edu.tw/8863/",
+          "excerpt": "崇德志工社前往陽明養護中心、愛愛院及龜山國小出隊志工服務，落實大學社會責任與在地關懷。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】多元文化週現風情",
+          "url": "https://www.week.mcu.edu.tw/8869/",
+          "excerpt": "桃明園舉辦多元文化週，透過捐發票試穿異國服飾活動吸引同學熱烈迴響，推動文化交流與公益回饋。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】「宜蘭文化行」樂活滿分",
+          "url": "https://www.week.mcu.edu.tw/8872/",
+          "excerpt": "秘書處舉辦校慶海外校友宜蘭文化之旅，走訪傳藝中心、三富農場及新寮瀑布，體驗生態景觀與在地文化。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】海青班校友成就非凡 訪馬招生團揪感心",
+          "url": "https://www.week.mcu.edu.tw/8875/",
+          "excerpt": "銘傳大學馬來西亞招生團拜訪當地中學、姊妹校，並舉辦海青班校友回娘家活動，連結在地校友網絡，展現跨國教育成果與校友卓越成就。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】結盟高中新伙伴週三談合作",
+          "url": "https://www.week.mcu.edu.tw/8876/",
+          "excerpt": "銘傳大學舉辦高中合作交流聯盟簽約暨卓越教學研討會議，與22所高中簽訂合作契約，推動圖書館合作、大學先修課程與生涯規劃輔導，共創教育互助。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】國企 經濟、心理週活動精彩．美食當前",
+          "url": "https://www.week.mcu.edu.tw/8881/",
+          "excerpt": "各系舉辦系週活動，其中心理系結合義賣與捐發票傳遞愛心，經濟系與國企系提供學生活動與互動平台，展現學生社群活力與社會關懷。"
         },
         {
           "year": 2012,
@@ -1104,6 +1314,36 @@
           "title": "【823Enews】Calligraphy contest for Int\\\\\\’l Students",
           "url": "https://www.week.mcu.edu.tw/8931/",
           "excerpt": "為外籍生舉辦書法比賽，推廣傳統中華文化，讓外籍學生透過實際體驗融入在地文化環境。"
+        },
+        {
+          "year": 2012,
+          "title": "【823Enews】195 students awarded foreign student scholarships",
+          "url": "https://www.week.mcu.edu.tw/8937/",
+          "excerpt": "銘傳大學發放101學年度第二學期外籍生獎學金，嘉惠195位國際學生，總金額達140萬元，支持境外學生安心就學與在地發展。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】銘傳校友4月春遊花博館",
+          "url": "https://www.week.mcu.edu.tw/8939/",
+          "excerpt": "銘傳大學校友總會與萬客隆旅行社合作辦理春遊花博活動，凝聚校友向心力並促進在地社群交流。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】木吉他社民歌大賽報名開始",
+          "url": "https://www.week.mcu.edu.tw/8941/",
+          "excerpt": "木吉他社舉辦民歌大賽及三峽老街賣藝活動，結合服務學習時數，鼓勵學生參與地方社區文化回饋。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】捐血徵文 達人餐敘",
+          "url": "https://www.week.mcu.edu.tw/8950/",
+          "excerpt": "衛生保健組舉辦捐血徵文與達人餐敘，鼓勵師生參與公益捐血助人，推動校園互助社會責任。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】國際學院外籍生足球賽週六舉行",
+          "url": "https://www.week.mcu.edu.tw/8957/",
+          "excerpt": "國際學院主辦外籍生五人制足球賽，促進兩校區國際生與本地師生交流，展現多元文化共融與團隊精神。"
         },
         {
           "year": 2012,
@@ -21873,9 +22113,27 @@
         },
         {
           "year": 2012,
+          "title": "【821】慈青社蔬食拼拼樂",
+          "url": "https://www.week.mcu.edu.tw/8825/",
+          "excerpt": "慈青社舉辦蔬食拼拼樂活動，推廣健康飲食與樂活STYLE，引導師生從日常飲食落實永續實踐。"
+        },
+        {
+          "year": 2012,
           "title": "【823】週五拿掃把環保愛地球",
           "url": "https://www.week.mcu.edu.tw/8909/",
           "excerpt": "全校舉辦校園整潔比賽，動員大一至大三學生進行校園環境維護與打掃，落實校園永續與環境清潔。"
+        },
+        {
+          "year": 2012,
+          "title": "【823Enews】Clean Campuses Together on Friday",
+          "url": "https://www.week.mcu.edu.tw/8938/",
+          "excerpt": "銘傳大學舉辦全校校園清潔競賽，透過師生動員打掃維護校園環境，推動環境保護意識並形塑乾淨舒適的學習空間。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】中文週 鐘樓怪人出現了",
+          "url": "https://www.week.mcu.edu.tw/8940/",
+          "excerpt": "中文週活動結合文學與公益，辦理二手商品交換尋新家，推動循環經濟與永續消費概念。"
         },
         {
           "year": 2012,
@@ -24776,9 +25034,237 @@
         },
         {
           "year": 2012,
+          "title": "【820】教育部參事陳德華週二談大學評鑑",
+          "url": "https://www.week.mcu.edu.tw/8730/",
+          "excerpt": "邀請教育部參事陳德華主講大學評鑑制度，並安排親職教育與量化研究專題演講。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】莊佳琦策劃攝影國際研討 高志尊發表影像蒐研",
+          "url": "https://www.week.mcu.edu.tw/8731/",
+          "excerpt": "數媒系莊佳琦老師擔任國際研討會論文組召集人，商設系高志尊主任將發表日治時期影像蒐研與數位保存計畫。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】商設畢展週二登場",
+          "url": "https://www.week.mcu.edu.tw/8733/",
+          "excerpt": "商設系第19屆畢業生於桃園校區舉辦「ON釐米Unlimited」畢業成果展，展出平面、包裝及應用藝術等31個組別，呈現大學四年的學習成果與生活體驗創意。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】校慶表揚學術研究成果 洪啟東等獲產學合作獎勵",
+          "url": "https://www.week.mcu.edu.tw/8737/",
+          "excerpt": "本校為鼓勵教師從事學術與產學合作研究，頒發100學年度學術研究成果獎勵及產學合作獎勵，總獎金超過360萬元，並發放行政管理費回饋以提升研究動能。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】莊懿妃等9位教學特優教師受獎",
+          "url": "https://www.week.mcu.edu.tw/8739/",
+          "excerpt": "為鼓勵教學卓越並提升教學品質，99學年度共有9位專任教師獲得教學特優教師獎勵，於校慶酒會受獎並頒發獎牌及獎金以茲鼓勵。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】日研社週五日本文化講座",
+          "url": "https://www.week.mcu.edu.tw/8750/",
+          "excerpt": "日研社舉辦日本文化講座，邀請產界人士分享日本文化與禮儀，促進跨文化理解與學習。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】「多元性別」有獎徵答",
+          "url": "https://www.week.mcu.edu.tw/8755/",
+          "excerpt": "前程規劃處舉辦多元性別有獎徵答活動，藉此提升校內師生對多元性別議題的認識與尊重，促進校園社會共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】前進越南蒙古招生 拜訪姊妹校",
+          "url": "https://www.week.mcu.edu.tw/8761/",
+          "excerpt": "國際教育交流處赴越南與蒙古拓展高等教育國際合作，推動雙聯課程與華語文教學國際論壇，深化國際學術交流與跨國教育共融。"
+        },
+        {
+          "year": 2012,
           "title": "【821社論】銘傳55週年慶 常懷感恩心",
           "url": "https://www.week.mcu.edu.tw/8804/",
           "excerpt": "銘傳55週年校慶強調感恩惜福與全校同仁一條心，致力改善員工工作環境、建立優秀職工制度，並推動學用合一與品德教育以迎向未來就業環境。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】通識連結國光 週五師生座談",
+          "url": "https://www.week.mcu.edu.tw/8808/",
+          "excerpt": "通識教育中心舉辦駐校藝術家活動及師生座談，引導學生反思人類對自然的改造與環境處境，提升美學與永續思維。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】應英週六畢業論文成果發表",
+          "url": "https://www.week.mcu.edu.tw/8811/",
+          "excerpt": "應用英語系主辦大四畢業論文口試暨成果發表會，分為英語教學、翻譯、國企和觀光四大學群，提供學生發表與學術交流平台。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】數媒開發APP付費下載第一",
+          "url": "https://www.week.mcu.edu.tw/8812/",
+          "excerpt": "數媒系與國立台北教育大學合作開發兒童科學實驗App「實驗好好玩！」，榮獲台灣iTunes Store付費排行榜第一名，展現產學與數位創新成果。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】應屆畢業僑生座談會週五中午D205舉行",
+          "url": "https://www.week.mcu.edu.tw/8824/",
+          "excerpt": "僑生輔導組舉辦應屆畢業僑生座談會，說明離境注意事項、在台實習及全球僑商服務網，支援境外生職涯發展。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】101年青年政策論壇主持人培訓受理報名",
+          "url": "https://www.week.mcu.edu.tw/8828/",
+          "excerpt": "進修推廣處承辦青年政策論壇主持人才培訓，培育學生公共參與與會議主持能力，提升青年政策對話能量。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】教學卓越專欄PART103／跨域學分學程 強化就業競爭",
+          "url": "https://www.week.mcu.edu.tw/8831/",
+          "excerpt": "教學卓越計畫推動跨領域學分學程、雙主修及輔系，強化學生跨域整合能力與就業競爭力，落實多元人才培育。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】銘傳大學學生學習成效與核心能力的評量",
+          "url": "https://www.week.mcu.edu.tw/8832/",
+          "excerpt": "銘傳大學通過美國MSCHE認證並落實學生學習成效與核心能力評量，建立完善基本能力檢核機制，提升教育品質。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】英語配音競賽4/16截止報名",
+          "url": "https://www.week.mcu.edu.tw/8836/",
+          "excerpt": "英語教學中心舉辦英語配音競賽並發放校外英檢獎勵金，鼓勵學生透過情境模擬提升口語表達與英語能力。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】生涯適性測驗週二施測",
+          "url": "https://www.week.mcu.edu.tw/8837/",
+          "excerpt": "前程規劃處舉辦生涯適性測驗與專題演講，協助學生自我探索並建立正確職場與學習態度。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】兩場勞動教育講座歡迎聆聽",
+          "url": "https://www.week.mcu.edu.tw/8838/",
+          "excerpt": "桃銘職涯輔導組舉辦勞動教育講座，邀請就服站站長講解求職防陷阱與勞動權益，保障學生就業安全。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】活力運動週歡迎報名",
+          "url": "https://www.week.mcu.edu.tw/8839/",
+          "excerpt": "體育室舉辦活力運動週系列活動，結合專題講座與趣味競賽，協助學生釋放壓力並促進身心健康。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】第六屆微笑國際先生小姐選拔",
+          "url": "https://www.week.mcu.edu.tw/8844/",
+          "excerpt": "兩校區學生會辦理微笑國際先生小姐選拔與系列講座，涵蓋自信培養、禮節及溝通藝術，提升學生國際視野與全人素養。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】教職員生閱(悅)讀會核准名單",
+          "url": "https://www.week.mcu.edu.tw/8845/",
+          "excerpt": "學校核准多組教職員生悅(閱)讀會補助，透過團體互動激發讀書風氣，並核發教育訓練時數認證，營造永續學習校園。"
+        },
+        {
+          "year": 2012,
+          "title": "【821N】校友葉傑生 樂當孩子王",
+          "url": "https://www.week.mcu.edu.tw/8849/",
+          "excerpt": "校友葉傑生接任Baby Boss總經理，分享將動物園與教育服務經驗運用於兒童職業體驗，鼓勵正增強與尊重選擇的教育理念。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】演講X人事短波",
+          "url": "https://www.week.mcu.edu.tw/8850/",
+          "excerpt": "統資系與廈門大學合作開設數據挖掘講座，廣告系主任舉辦廢墟美學個展，並有多位校友在產官學界展現卓越成就。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】商設藝廊",
+          "url": "https://www.week.mcu.edu.tw/8851/",
+          "excerpt": "商設系邀請瑞士當代藝術學院EPAC師生來校交流並展出畢業生作品，同時展出本土文化與自然題材插畫創作。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】畢聯會週五職場經驗分享",
+          "url": "https://www.week.mcu.edu.tw/8854/",
+          "excerpt": "畢聯會舉辦職場經驗分享講座，邀請資深講師分享職場內幕，協助學生銜接職涯發展。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】英語文競賽5/17前報名 寫作朗讀演講唱歌樣樣賽",
+          "url": "https://www.week.mcu.edu.tw/8855/",
+          "excerpt": "應英系舉辦英語文競賽，並特邀廈門理工學院外語系學生來台交流競賽，強化學生語言能力並促進跨國共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】資工課程結合實務及證照 SAS提供獎學金",
+          "url": "https://www.week.mcu.edu.tw/8856/",
+          "excerpt": "資工系將證照融入教學，獲軟體大廠SAS授權軟體並提供獎學金，落實學用合一並提升學生就業競爭力。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】信望愛社職涯講座",
+          "url": "https://www.week.mcu.edu.tw/8861/",
+          "excerpt": "信望愛社舉辦職涯講座，邀請人力銀行講師指導面試技巧與求職規劃，強化學生就業力。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】品德標語徵選延至4/25",
+          "url": "https://www.week.mcu.edu.tw/8871/",
+          "excerpt": "學務處舉辦品德標語徵選與票選活動，旨在推廣校內品德教育觀念，邀請全校學生踴躍投稿參與。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】相招來進步48組人馬報名",
+          "url": "https://www.week.mcu.edu.tw/8874/",
+          "excerpt": "學校推動「相招來進步」讀書小組計畫，鼓勵大學部學生組成學習群體，透過定期聚會與心得反思提升學習成效。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】李校長獲頒雲南大學客座教授",
+          "url": "https://www.week.mcu.edu.tw/8878/",
+          "excerpt": "銘傳大學積極推動國際與兩岸教育交流，校長率團參訪雲南大學並獲聘客座教授，深化學術合作，並接待澳門聖若瑟中學訪團，促進多元文化共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】兩岸共同檢討招收陸生機制",
+          "url": "https://www.week.mcu.edu.tw/8879/",
+          "excerpt": "銘傳大學承辦第七屆海峽兩岸高等及技職教育論壇，會同兩岸教育單位發表合作交流聲明，檢討並優化陸生招生機制，提升高教品質。"
+        },
+        {
+          "year": 2012,
+          "title": "【822Enews】English News Summary",
+          "url": "https://www.week.mcu.edu.tw/8880/",
+          "excerpt": "英文電子報匯整期中考後減修學分申請規定及國際先生小姐微笑選拔資訊，提供全校師生即時且中英對照的校務與活動資訊。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】國際先生小姐初選 桃銘週五截止",
+          "url": "https://www.week.mcu.edu.tw/8885/",
+          "excerpt": "第六屆微笑國際先生小姐選拔初選展開，透過才藝與自我介紹展現多元文化校園的親善交流與國際化氛圍。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】北銘 心有零吸 戒菸班招生",
+          "url": "https://www.week.mcu.edu.tw/8890/",
+          "excerpt": "學務處與醫療院所合辦戒菸班及世界無菸日宣導，推動無菸校園，落實健康促進與師生身心健康維護。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】企業博覽會 桃北銘相繼登場",
+          "url": "https://www.week.mcu.edu.tw/8891/",
+          "excerpt": "前程規劃處舉辦企業博覽會，提供全職、實習與工讀機會，協助學生提早接軌職場，強化就業競爭力與社會連結。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】活力運動週熱力放送",
+          "url": "https://www.week.mcu.edu.tw/8895/",
+          "excerpt": "體育室舉辦活力運動週，透過專題講座、有氧運動與球類競賽，促進師生身心健康與校園運動風氣。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】青春健康行 交通安全宣導上路",
+          "url": "https://www.week.mcu.edu.tw/8889/",
+          "excerpt": "學務處舉辦交通安全宣導月，邀請警官進行專題講座並搭配有獎徵答，強化學生對交通安全與尊重生命的認知。"
         },
         {
           "year": 2012,
@@ -24815,6 +25301,54 @@
           "title": "【823Enews】Dr. Lee Appointed as Visiting Professor by Yunnan University",
           "url": "https://www.week.mcu.edu.tw/8934/",
           "excerpt": "李校長率團訪問雲南大學並簽署學術合作協議，獲聘訪問教授，深化兩岸高等教育交流與合作夥伴關係。"
+        },
+        {
+          "year": 2012,
+          "title": "【823Enews】Who are the 6th Mr. and Miss International Smile?",
+          "url": "https://www.week.mcu.edu.tw/8935/",
+          "excerpt": "銘傳大學舉辦第六屆國際親善大使選拔，透過自我介紹、才藝表演與問答，促進境外生溝通與跨文化交流，展現校園多元共融。"
+        },
+        {
+          "year": 2012,
+          "title": "【823Enews】 International Scholarship Average Academic Grade Changes",
+          "url": "https://www.week.mcu.edu.tw/8936/",
+          "excerpt": "為鼓勵國際學生提升學業表現，銘傳大學調整國際獎學金申請標準，學士班與碩士班平均成績門檻分別提高，以落實優質教育。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】英語檢定獎勵金受理申請",
+          "url": "https://www.week.mcu.edu.tw/8943/",
+          "excerpt": "英語教學中心辦理校外英語檢定獎勵金申請，激勵學生提升外語能力，落實全人教育與國際競爭力培養。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】英文四格漫畫創意徵稿",
+          "url": "https://www.week.mcu.edu.tw/8944/",
+          "excerpt": "英語教學中心舉辦英文四格漫畫創意大賽，鼓勵學生以校園趣事創作，發揮創意與外語表達能力。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】AIESEC邁向國際 追求人生心方向",
+          "url": "https://www.week.mcu.edu.tw/8946/",
+          "excerpt": "AIESEC舉辦國際週與系列講座，帶領學生探索國際職場競爭力與跨文化挑戰，拓展全球視野。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】團體心理測驗歡迎報名",
+          "url": "https://www.week.mcu.edu.tw/8949/",
+          "excerpt": "前程規劃處資源教室舉辦團體心理測驗，協助學生探索自我概念與生涯信念，規劃未來發展。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】微笑禮貌徵圖",
+          "url": "https://www.week.mcu.edu.tw/8952/",
+          "excerpt": "桃園學生會舉辦微笑禮貌運動徵圖比賽，提倡校園品格教育與友善人際互動氛圍。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】企業博覽會徵才 本週在台北舉行",
+          "url": "https://www.week.mcu.edu.tw/8954/",
+          "excerpt": "台北校區舉辦企業博覽會，邀請三十多家企業及機構提供畢業生全職與實習機會，促進青年就業。"
         },
         {
           "year": 2012,
@@ -53298,6 +53832,54 @@
         },
         {
           "year": 2012,
+          "title": "【820】75位資深員工獲表揚 林靜卿等3人滿40年",
+          "url": "https://www.week.mcu.edu.tw/8738/",
+          "excerpt": "銘傳大學55週年校慶表揚75位資深教職員工，感謝其長年奉獻心力。其中服務滿40年有3人、30年8人、20年10人、10年54人，展現穩定優良的人力資源治理。"
+        },
+        {
+          "year": 2012,
+          "title": "【820】捐肝救父的胡家豪",
+          "url": "https://www.week.mcu.edu.tw/8753/",
+          "excerpt": "觀一乙胡家豪同學捐肝救父，展現孝心與勇氣，經休養後已順利返校復原正常上課。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】與華東師大等7校展開交流新章",
+          "url": "https://www.week.mcu.edu.tw/8814/",
+          "excerpt": "銘傳大學於校慶前夕與河北大學、日本白鷗大學、華東師範大學等海內外多所知名大學締結姐妹校並簽署學術交流協議，推動師生互訪。"
+        },
+        {
+          "year": 2012,
+          "title": "【821】大二體適能檢測舉行",
+          "url": "https://www.week.mcu.edu.tw/8840/",
+          "excerpt": "體育室執行大二體適能檢測，透過各項體能指標評估促進學生健康管理，落實健康校園理念。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】品設系「奇．想設計大賽」大放異彩",
+          "url": "https://www.week.mcu.edu.tw/8860/",
+          "excerpt": "品設系學生參加技嘉科技奇想設計大賽榮獲銅賞獎與評審團特別獎，展現創新設計實力與產學連結。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】「校友啦啦隊」師生也瘋狂",
+          "url": "https://www.week.mcu.edu.tw/8873/",
+          "excerpt": "朱岩蘭校友號召跨世代校友組成啦啦隊參與校慶演出，透過網路協作練習並展現凝聚力與傳承精神。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】減修學分5/4前受理申請",
+          "url": "https://www.week.mcu.edu.tw/8877/",
+          "excerpt": "為協助期中考成績不理想的學生，註冊組依新通過辦法受理期中考後減修學分申請，兼顧學習輔導與學生福祉之制度優化。"
+        },
+        {
+          "year": 2012,
+          "title": "【822】「健康作息我最行」填字活動",
+          "url": "https://www.week.mcu.edu.tw/8883/",
+          "excerpt": "衛生保健組辦理「健康作息我最行」填字活動，藉由趣味填字推廣校園健康常識，促進全校師生身心健康與福祉。"
+        },
+        {
+          "year": 2012,
           "title": "【823】台北軍訓室週四交通安全一起行",
           "url": "https://www.week.mcu.edu.tw/8905/",
           "excerpt": "台北軍訓室舉辦交通安全宣導活動，透過社團表演、影片播放與有獎徵答，強化學生校外行安全與意外防範意識。"
@@ -53307,6 +53889,12 @@
           "title": "【823】龍騰微笑競賽挑戰200創業基金",
           "url": "https://www.week.mcu.edu.tw/8911/",
           "excerpt": "教學卓越計畫舉辦三創系列競賽，資工系、應中系與企管系等團隊分別提出銀髮防衛、文創點心與行銷提案獲獎，展現學生創新創業實作力。"
+        },
+        {
+          "year": 2012,
+          "title": "【823】輪椅公主江偉君今晚與你面對面",
+          "url": "https://www.week.mcu.edu.tw/8948/",
+          "excerpt": "邀請克服身體障礙的總監江偉君舉辦勵志講座，分享逆境中發掘自我潛力與自信的方法。"
         },
         {
           "year": 2012,
@@ -270325,6 +270913,2783 @@
       ],
       "maturity_score": 3,
       "ai_summary": "李校長率團訪問雲南大學並簽署學術合作協議，獲聘訪問教授，深化兩岸高等教育交流與合作夥伴關係。"
+    },
+    {
+      "id": 8935,
+      "title": "【823Enews】Who are the 6th Mr. and Miss International Smile?",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8935/",
+      "filter_status": "passed",
+      "campus": "台北及桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學舉辦第六屆國際親善大使選拔，透過自我介紹、才藝表演與問答，促進境外生溝通與跨文化交流，展現校園多元共融。"
+    },
+    {
+      "id": 8936,
+      "title": "【823Enews】 International Scholarship Average Academic Grade Changes",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8936/",
+      "filter_status": "passed",
+      "campus": "國際教育處",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "為鼓勵國際學生提升學業表現，銘傳大學調整國際獎學金申請標準，學士班與碩士班平均成績門檻分別提高，以落實優質教育。"
+    },
+    {
+      "id": 8937,
+      "title": "【823Enews】195 students awarded foreign student scholarships",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8937/",
+      "filter_status": "passed",
+      "campus": "國際教育交流處",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學發放101學年度第二學期外籍生獎學金，嘉惠195位國際學生，總金額達140萬元，支持境外學生安心就學與在地發展。"
+    },
+    {
+      "id": 8938,
+      "title": "【823Enews】Clean Campuses Together on Friday",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8938/",
+      "filter_status": "passed",
+      "campus": "台北及桃園校區",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 306 廢棄物"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學舉辦全校校園清潔競賽，透過師生動員打掃維護校園環境，推動環境保護意識並形塑乾淨舒適的學習空間。"
+    },
+    {
+      "id": 8939,
+      "title": "【823】銘傳校友4月春遊花博館",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8939/",
+      "filter_status": "passed",
+      "campus": "校友總會",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "銘傳大學校友總會與萬客隆旅行社合作辦理春遊花博活動，凝聚校友向心力並促進在地社群交流。"
+    },
+    {
+      "id": 8940,
+      "title": "【823】中文週 鐘樓怪人出現了",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8940/",
+      "filter_status": "passed",
+      "campus": "中文系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 306 廢棄物"
+      ],
+      "stars_tags": [
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "中文週活動結合文學與公益，辦理二手商品交換尋新家，推動循環經濟與永續消費概念。"
+    },
+    {
+      "id": 8941,
+      "title": "【823】木吉他社民歌大賽報名開始",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8941/",
+      "filter_status": "passed",
+      "campus": "木吉他社",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "木吉他社舉辦民歌大賽及三峽老街賣藝活動，結合服務學習時數，鼓勵學生參與地方社區文化回饋。"
+    },
+    {
+      "id": 8942,
+      "title": "【823】學術學藝社團聯展 我們結婚了！",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8942/",
+      "filter_status": "excluded_ai",
+      "campus": "學術學藝性社團",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "學術與學藝性社團聯合舉辦成果展，以希臘海洋風婚禮主題展現社團活力與團隊合作精神。"
+    },
+    {
+      "id": 8943,
+      "title": "【823】英語檢定獎勵金受理申請",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8943/",
+      "filter_status": "passed",
+      "campus": "英語教學中心",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "英語教學中心辦理校外英語檢定獎勵金申請，激勵學生提升外語能力，落實全人教育與國際競爭力培養。"
+    },
+    {
+      "id": 8944,
+      "title": "【823】英文四格漫畫創意徵稿",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8944/",
+      "filter_status": "passed",
+      "campus": "英語教學中心",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "英語教學中心舉辦英文四格漫畫創意大賽，鼓勵學生以校園趣事創作，發揮創意與外語表達能力。"
+    },
+    {
+      "id": 8945,
+      "title": "【823】數媒電玩高手出爐",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8945/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8946,
+      "title": "【823】AIESEC邁向國際 追求人生心方向",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8946/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "AIESEC舉辦國際週與系列講座，帶領學生探索國際職場競爭力與跨文化挑戰，拓展全球視野。"
+    },
+    {
+      "id": 8947,
+      "title": "【823】活力有氧運動週歡樂謝幕",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8947/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8948,
+      "title": "【823】輪椅公主江偉君今晚與你面對面",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8948/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "邀請克服身體障礙的總監江偉君舉辦勵志講座，分享逆境中發掘自我潛力與自信的方法。"
+    },
+    {
+      "id": 8949,
+      "title": "【823】團體心理測驗歡迎報名",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8949/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "前程規劃處資源教室舉辦團體心理測驗，協助學生探索自我概念與生涯信念，規劃未來發展。"
+    },
+    {
+      "id": 8950,
+      "title": "【823】捐血徵文 達人餐敘",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8950/",
+      "filter_status": "passed",
+      "campus": "台北/桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "衛生保健組舉辦捐血徵文與達人餐敘，鼓勵師生參與公益捐血助人，推動校園互助社會責任。"
+    },
+    {
+      "id": 8951,
+      "title": "【823】24系舞蹈 卡拉競飆",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8951/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8952,
+      "title": "【823】微笑禮貌徵圖",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8952/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "桃園學生會舉辦微笑禮貌運動徵圖比賽，提倡校園品格教育與友善人際互動氛圍。"
+    },
+    {
+      "id": 8953,
+      "title": "【823】國際先生小姐秀才藝",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8953/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8954,
+      "title": "【823】企業博覽會徵才 本週在台北舉行",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8954/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "台北校區舉辦企業博覽會，邀請三十多家企業及機構提供畢業生全職與實習機會，促進青年就業。"
+    },
+    {
+      "id": 8955,
+      "title": "【823】系際盃籃球賽下週開火",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8955/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8956,
+      "title": "【823】五人制足球 揪團報名中",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8956/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8957,
+      "title": "【823】國際學院外籍生足球賽週六舉行",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8957/",
+      "filter_status": "passed",
+      "campus": "台北校區國際學院",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "國際學院主辦外籍生五人制足球賽，促進兩校區國際生與本地師生交流，展現多元文化共融與團隊精神。"
+    },
+    {
+      "id": 8958,
+      "title": "【823】桃銘系際盃排球賽續戰",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8958/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8959,
+      "title": "【823】桃銘系際盃羽球賽今天開打",
+      "published_at": "2012-04-23T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8959/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8899,
+      "title": "【822N】兩岸劉銘傳暨徽文化學術研討會4/20盛大登場",
+      "published_at": "2012-04-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8899/",
+      "filter_status": "passed",
+      "campus": "台北校區通識教育中心 / 安徽教育中心",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學與安徽大學共同舉辦兩岸劉銘傳暨徽文化學術研討會，深化兩岸高等教育學術交流與歷史文化傳承。"
+    },
+    {
+      "id": 8850,
+      "title": "【822】演講X人事短波",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8850/",
+      "filter_status": "passed",
+      "campus": "廣告系 / 統資系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "IN 創新"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "統資系與廈門大學合作開設數據挖掘講座，廣告系主任舉辦廢墟美學個展，並有多位校友在產官學界展現卓越成就。"
+    },
+    {
+      "id": 8851,
+      "title": "【822】商設藝廊",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8851/",
+      "filter_status": "passed",
+      "campus": "商業設計學系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "商設系邀請瑞士當代藝術學院EPAC師生來校交流並展出畢業生作品，同時展出本土文化與自然題材插畫創作。"
+    },
+    {
+      "id": 8852,
+      "title": "【822】All Pass鳳梨節在銘傳",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8852/",
+      "filter_status": "passed",
+      "campus": "國際教育交流處",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "國際教育交流處舉辦鳳梨節活動，由台灣學伴贈送鳳梨酥給外籍生，傳遞祝福並促進校園多元文化融合。"
+    },
+    {
+      "id": 8853,
+      "title": "【822】醫管、國際、公事、安管、商設、經濟、統資系等系歡唱卡啦邀你快來紓壓",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8853/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8854,
+      "title": "【822】畢聯會週五職場經驗分享",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8854/",
+      "filter_status": "passed",
+      "campus": "畢聯會",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "畢聯會舉辦職場經驗分享講座，邀請資深講師分享職場內幕，協助學生銜接職涯發展。"
+    },
+    {
+      "id": 8855,
+      "title": "【822】英語文競賽5/17前報名 寫作朗讀演講唱歌樣樣賽",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8855/",
+      "filter_status": "passed",
+      "campus": "應用英語學系",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "應英系舉辦英語文競賽，並特邀廈門理工學院外語系學生來台交流競賽，強化學生語言能力並促進跨國共融。"
+    },
+    {
+      "id": 8856,
+      "title": "【822】資工課程結合實務及證照 SAS提供獎學金",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8856/",
+      "filter_status": "passed",
+      "campus": "資訊工程學系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "資工系將證照融入教學，獲軟體大廠SAS授權軟體並提供獎學金，落實學用合一並提升學生就業競爭力。"
+    },
+    {
+      "id": 8857,
+      "title": "【822】管理學院一週一競賽",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8857/",
+      "filter_status": "excluded_ai",
+      "campus": "管理學院",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "管理學院舉辦代言力調查問答活動，提供獎金鼓勵學生參與。"
+    },
+    {
+      "id": 8858,
+      "title": "【822】心理和北監建立產學合作 建立實習",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8858/",
+      "filter_status": "passed",
+      "campus": "諮商與工商心理系",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "諮商與工商心理系與法務部矯正署桃園監獄建立產學合作與實習機制，結合學術與司法心理實務，促進社會參與。"
+    },
+    {
+      "id": 8859,
+      "title": "【822】訂購蘭陽商品週四、五取貨",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8859/",
+      "filter_status": "excluded_ai",
+      "campus": "蘭友會",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "蘭友會舉辦蘭陽商品訂購與領取活動。"
+    },
+    {
+      "id": 8860,
+      "title": "【822】品設系「奇．想設計大賽」大放異彩",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8860/",
+      "filter_status": "passed",
+      "campus": "商品設計學系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "品設系學生參加技嘉科技奇想設計大賽榮獲銅賞獎與評審團特別獎，展現創新設計實力與產學連結。"
+    },
+    {
+      "id": 8861,
+      "title": "【822】信望愛社職涯講座",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8861/",
+      "filter_status": "passed",
+      "campus": "信望愛社",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "信望愛社舉辦職涯講座，邀請人力銀行講師指導面試技巧與求職規劃，強化學生就業力。"
+    },
+    {
+      "id": 8862,
+      "title": "【822】調酒社花式調酒教學",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8862/",
+      "filter_status": "excluded_ai",
+      "campus": "調酒社",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "調酒社邀請世界冠軍授課花式調酒教學。"
+    },
+    {
+      "id": 8863,
+      "title": "【822】崇德志工社週六出隊",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8863/",
+      "filter_status": "passed",
+      "campus": "崇德志工社",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "崇德志工社前往陽明養護中心、愛愛院及龜山國小出隊志工服務，落實大學社會責任與在地關懷。"
+    },
+    {
+      "id": 8864,
+      "title": "【822】梅花社說故事技巧教學",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8864/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8865,
+      "title": "【822】生命靈數-愛情課題",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8865/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8866,
+      "title": "【822】動漫同好社邀你加入東西軍",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8866/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8867,
+      "title": "【822】攝影美學社人物肖像教拍",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8867/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8868,
+      "title": "【822】教育所義盛國小出隊服務",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8868/",
+      "filter_status": "passed",
+      "campus": "教育研究所",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "教育研究所張國保所長帶領師生前往桃園義盛國小進行福祿貝爾教學服務，透過恩物體驗與美感活動啟發原住民學童想像力。"
+    },
+    {
+      "id": 8869,
+      "title": "【822】多元文化週現風情",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8869/",
+      "filter_status": "passed",
+      "campus": "桃明園",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "桃明園舉辦多元文化週，透過捐發票試穿異國服飾活動吸引同學熱烈迴響，推動文化交流與公益回饋。"
+    },
+    {
+      "id": 8871,
+      "title": "【822】品德標語徵選延至4/25",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8871/",
+      "filter_status": "passed",
+      "campus": "台北生輔組、桃園學務組",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "學務處舉辦品德標語徵選與票選活動，旨在推廣校內品德教育觀念，邀請全校學生踴躍投稿參與。"
+    },
+    {
+      "id": 8872,
+      "title": "【822】「宜蘭文化行」樂活滿分",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8872/",
+      "filter_status": "passed",
+      "campus": "秘書處校友聯絡組",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "秘書處舉辦校慶海外校友宜蘭文化之旅，走訪傳藝中心、三富農場及新寮瀑布，體驗生態景觀與在地文化。"
+    },
+    {
+      "id": 8873,
+      "title": "【822】「校友啦啦隊」師生也瘋狂",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8873/",
+      "filter_status": "passed",
+      "campus": "校友總會",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "朱岩蘭校友號召跨世代校友組成啦啦隊參與校慶演出，透過網路協作練習並展現凝聚力與傳承精神。"
+    },
+    {
+      "id": 8874,
+      "title": "【822】相招來進步48組人馬報名",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8874/",
+      "filter_status": "passed",
+      "campus": "教務處",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "學校推動「相招來進步」讀書小組計畫，鼓勵大學部學生組成學習群體，透過定期聚會與心得反思提升學習成效。"
+    },
+    {
+      "id": 8875,
+      "title": "【822】海青班校友成就非凡 訪馬招生團揪感心",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8875/",
+      "filter_status": "passed",
+      "campus": "海外與海青班",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學馬來西亞招生團拜訪當地中學、姊妹校，並舉辦海青班校友回娘家活動，連結在地校友網絡，展現跨國教育成果與校友卓越成就。"
+    },
+    {
+      "id": 8876,
+      "title": "【822】結盟高中新伙伴週三談合作",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8876/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學舉辦高中合作交流聯盟簽約暨卓越教學研討會議，與22所高中簽訂合作契約，推動圖書館合作、大學先修課程與生涯規劃輔導，共創教育互助。"
+    },
+    {
+      "id": 8877,
+      "title": "【822】減修學分5/4前受理申請",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8877/",
+      "filter_status": "passed",
+      "campus": "教務處註冊組",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "為協助期中考成績不理想的學生，註冊組依新通過辦法受理期中考後減修學分申請，兼顧學習輔導與學生福祉之制度優化。"
+    },
+    {
+      "id": 8878,
+      "title": "【822】李校長獲頒雲南大學客座教授",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8878/",
+      "filter_status": "passed",
+      "campus": "國際及兩岸教育交流",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學積極推動國際與兩岸教育交流，校長率團參訪雲南大學並獲聘客座教授，深化學術合作，並接待澳門聖若瑟中學訪團，促進多元文化共融。"
+    },
+    {
+      "id": 8879,
+      "title": "【822】兩岸共同檢討招收陸生機制",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8879/",
+      "filter_status": "passed",
+      "campus": "基河校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學承辦第七屆海峽兩岸高等及技職教育論壇，會同兩岸教育單位發表合作交流聲明，檢討並優化陸生招生機制，提升高教品質。"
+    },
+    {
+      "id": 8880,
+      "title": "【822Enews】English News Summary",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8880/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "英文電子報匯整期中考後減修學分申請規定及國際先生小姐微笑選拔資訊，提供全校師生即時且中英對照的校務與活動資訊。"
+    },
+    {
+      "id": 8881,
+      "title": "【822】國企 經濟、心理週活動精彩．美食當前",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8881/",
+      "filter_status": "passed",
+      "campus": "國企系、經濟系、心理系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "各系舉辦系週活動，其中心理系結合義賣與捐發票傳遞愛心，經濟系與國企系提供學生活動與互動平台，展現學生社群活力與社會關懷。"
+    },
+    {
+      "id": 8883,
+      "title": "【822】「健康作息我最行」填字活動",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8883/",
+      "filter_status": "passed",
+      "campus": "衛生保健組",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "衛生保健組辦理「健康作息我最行」填字活動，藉由趣味填字推廣校園健康常識，促進全校師生身心健康與福祉。"
+    },
+    {
+      "id": 8884,
+      "title": "【822】數媒校園電玩大賽開打",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8884/",
+      "filter_status": "excluded_ai",
+      "campus": "數位媒體設計學系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "數媒系主辦第一屆全校系際盃電玩大賽，跨平台進行多項遊戲競賽，豐富校園休閒生活，屬常規學生活動。"
+    },
+    {
+      "id": 8885,
+      "title": "【822】國際先生小姐初選 桃銘週五截止",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8885/",
+      "filter_status": "passed",
+      "campus": "台北校區與桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "第六屆微笑國際先生小姐選拔初選展開，透過才藝與自我介紹展現多元文化校園的親善交流與國際化氛圍。"
+    },
+    {
+      "id": 8886,
+      "title": "【822】數媒畢業展中庭秀",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8886/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8888,
+      "title": "【822】微笑禮貌運動徵圖比賽",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8888/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8890,
+      "title": "【822】北銘 心有零吸 戒菸班招生",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8890/",
+      "filter_status": "passed",
+      "campus": "台北校區、桃園校區",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "學務處與醫療院所合辦戒菸班及世界無菸日宣導，推動無菸校園，落實健康促進與師生身心健康維護。"
+    },
+    {
+      "id": 8891,
+      "title": "【822】企業博覽會 桃北銘相繼登場",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8891/",
+      "filter_status": "passed",
+      "campus": "桃園校區、台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "前程規劃處舉辦企業博覽會，提供全職、實習與工讀機會，協助學生提早接軌職場，強化就業競爭力與社會連結。"
+    },
+    {
+      "id": 8892,
+      "title": "【822】徵求畢業典禮中英文司儀、致答詞人選",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8892/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8893,
+      "title": "【822】社團學會幹部改選啟動",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8893/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8894,
+      "title": "【822】系際盃籃球賽抽籤 羽球賽報名",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8894/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8895,
+      "title": "【822】活力運動週熱力放送",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8895/",
+      "filter_status": "passed",
+      "campus": "台北校區、桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "體育室舉辦活力運動週，透過專題講座、有氧運動與球類競賽，促進師生身心健康與校園運動風氣。"
+    },
+    {
+      "id": 8896,
+      "title": "【822】男壘校隊傳捷報",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8896/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8898,
+      "title": "【822】花友會洄瀾美食今嚐鮮",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8898/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8849,
+      "title": "【821N】校友葉傑生 樂當孩子王",
+      "published_at": "2012-04-05T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8849/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "校友葉傑生接任Baby Boss總經理，分享將動物園與教育服務經驗運用於兒童職業體驗，鼓勵正增強與尊重選擇的教育理念。"
+    },
+    {
+      "id": 8846,
+      "title": "【821N】55週年校慶 馬英九蒞臨親頒優秀青年獎",
+      "published_at": "2012-03-28T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8846/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 102 治理"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學舉辦55週年校慶，總統馬英九蒞臨頒獎並肯定國際化成果，強調境外生交流與全球知識在地化的發展願景。"
+    },
+    {
+      "id": 8847,
+      "title": "【821N】外籍生all pass鳳梨節 週四開Party",
+      "published_at": "2012-03-28T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8847/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "國教處舉辦「all pass鳳梨節」與Party，由台灣學伴送鳳梨酥祝福外籍生，促進本地與外籍學生的文化交流與共融。"
+    },
+    {
+      "id": 8805,
+      "title": "【821】English Summary",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8805/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8806,
+      "title": "【821】電子系國際期刊表現亮眼",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8806/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8807,
+      "title": "【821】大馬行 海青校友大連結",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8807/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "國教處赴馬來西亞進行年度訪問與海青班校友回娘家活動，深化海外校友網絡與招生宣傳，推動國際教育交流。"
+    },
+    {
+      "id": 8808,
+      "title": "【821】通識連結國光 週五師生座談",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8808/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "通識教育中心舉辦駐校藝術家活動及師生座談，引導學生反思人類對自然的改造與環境處境，提升美學與永續思維。"
+    },
+    {
+      "id": 8809,
+      "title": "【821】商設藝廊展個人形象識別設計",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8809/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8810,
+      "title": "【821】演講訊息",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8810/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8811,
+      "title": "【821】應英週六畢業論文成果發表",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8811/",
+      "filter_status": "passed",
+      "campus": "桃園校區應用英語學系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "應用英語系主辦大四畢業論文口試暨成果發表會，分為英語教學、翻譯、國企和觀光四大學群，提供學生發表與學術交流平台。"
+    },
+    {
+      "id": 8812,
+      "title": "【821】數媒開發APP付費下載第一",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8812/",
+      "filter_status": "passed",
+      "campus": "數媒系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "數媒系與國立台北教育大學合作開發兒童科學實驗App「實驗好好玩！」，榮獲台灣iTunes Store付費排行榜第一名，展現產學與數位創新成果。"
+    },
+    {
+      "id": 8813,
+      "title": "【821】連4年獲教育部學輔工作特色主題補助",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8813/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "本校連續四年獲教育部學輔工作特色主題補助，以「HEART MCU品味鯨采」為主題，深化學生品德教育與公民實踐。"
+    },
+    {
+      "id": 8814,
+      "title": "【821】與華東師大等7校展開交流新章",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8814/",
+      "filter_status": "passed",
+      "campus": "台北校區、桃園校區、基河校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學於校慶前夕與河北大學、日本白鷗大學、華東師範大學等海內外多所知名大學締結姐妹校並簽署學術交流協議，推動師生互訪。"
+    },
+    {
+      "id": 8816,
+      "title": "【821】校慶舞啦啦 電通二連霸",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8816/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳舉辦55週年校慶啦啦隊競賽，吸引萬名師生與社區居民參與，電通系勇奪二連霸，展現團隊合作與青春活力。"
+    },
+    {
+      "id": 8817,
+      "title": "【821】國民外交社文化巡禮畢",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8817/",
+      "filter_status": "passed",
+      "campus": "桃園校區國民外交社",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "國民外交社前往南投文化巡禮並舉辦臉譜變變變社課，促進外籍生與本籍生之文化交流與傳承。"
+    },
+    {
+      "id": 8818,
+      "title": "【821】炎風熱音社飆風演唱會",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8818/",
+      "filter_status": "excluded_ai",
+      "campus": "炎風熱音社",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "炎風熱音社舉辦期初成發飆風啟示錄與Tempo PK大賽，豐富校園音樂文化生活。"
+    },
+    {
+      "id": 8819,
+      "title": "【821】崇德志工社週六出隊服務",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8819/",
+      "filter_status": "passed",
+      "campus": "崇德志工社",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "崇德志工社前往陽明養護中心、愛愛院及龜山國小進行志工服務與兒童讀經輔導，實踐社會關懷。"
+    },
+    {
+      "id": 8820,
+      "title": "【821】信望愛社命中注定就是你",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8820/",
+      "filter_status": "excluded_ai",
+      "campus": "信望愛社",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "信望愛社舉辦命中注定就是你社課，探討愛情學分並協助同學建立戀愛自信心。"
+    },
+    {
+      "id": 8821,
+      "title": "【821】蘭陽週本週明園、自由廣場見",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8821/",
+      "filter_status": "excluded_ai",
+      "campus": "蘭友會",
+      "lens": "地方創生",
+      "gri_tags": [],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "蘭友會舉辦蘭陽週活動，將宜蘭道地美食帶至台北與桃園校區，展現地方特色特產文化。"
+    },
+    {
+      "id": 8822,
+      "title": "【821】迴蘭週花蓮名產嚐鮮",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8822/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8823,
+      "title": "【821】多元文化週展現各國風情",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8823/",
+      "filter_status": "passed",
+      "campus": "台北校區明園",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "僑聯會舉辦多元文化週，融合僑生、陸生與原住民文化，透過展覽與義賣促進校園多元共融與文化交流。"
+    },
+    {
+      "id": 8824,
+      "title": "【821】應屆畢業僑生座談會週五中午D205舉行",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8824/",
+      "filter_status": "passed",
+      "campus": "台北校區D205",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "僑生輔導組舉辦應屆畢業僑生座談會，說明離境注意事項、在台實習及全球僑商服務網，支援境外生職涯發展。"
+    },
+    {
+      "id": 8825,
+      "title": "【821】慈青社蔬食拼拼樂",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8825/",
+      "filter_status": "passed",
+      "campus": "台北校區B403",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 302 能源",
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "OP 營運",
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "慈青社舉辦蔬食拼拼樂活動，推廣健康飲食與樂活STYLE，引導師生從日常飲食落實永續實踐。"
+    },
+    {
+      "id": 8826,
+      "title": "【821】校園LED跑馬燈台北上線",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8826/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8827,
+      "title": "【821】賀！應日女排南日盃奪冠",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8827/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8828,
+      "title": "【821】101年青年政策論壇主持人培訓受理報名",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8828/",
+      "filter_status": "passed",
+      "campus": "進修推廣處",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "進修推廣處承辦青年政策論壇主持人才培訓，培育學生公共參與與會議主持能力，提升青年政策對話能量。"
+    },
+    {
+      "id": 8829,
+      "title": "【821】觀院桑椹派對美味圓滿",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8829/",
+      "filter_status": "passed",
+      "campus": "觀光學院",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "觀光學院舉辦桑椹派對，結合生科系物料與業界師傅指導，由學生手作在地農產製品，展現食農教育與實作傳承。"
+    },
+    {
+      "id": 8830,
+      "title": "【821】教育暨語文學院 網頁啄木鳥比賽得獎名單",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8830/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8831,
+      "title": "【821】教學卓越專欄PART103／跨域學分學程 強化就業競爭",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8831/",
+      "filter_status": "passed",
+      "campus": "教學卓越計畫",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "教學卓越計畫推動跨領域學分學程、雙主修及輔系，強化學生跨域整合能力與就業競爭力，落實多元人才培育。"
+    },
+    {
+      "id": 8889,
+      "title": "【822】青春健康行 交通安全宣導上路",
+      "published_at": "2012-04-16T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8889/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "學務處舉辦交通安全宣導月，邀請警官進行專題講座並搭配有獎徵答，強化學生對交通安全與尊重生命的認知。"
+    },
+    {
+      "id": 8832,
+      "title": "【821】銘傳大學學生學習成效與核心能力的評量",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8832/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學通過美國MSCHE認證並落實學生學習成效與核心能力評量，建立完善基本能力檢核機制，提升教育品質。"
+    },
+    {
+      "id": 8833,
+      "title": "【821】許你一個生日。快樂",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8833/",
+      "filter_status": "excluded_ai",
+      "campus": "全校",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "學生投稿分享難忘的生日經驗與友情故事，探討生命中的失落與陪伴。"
+    },
+    {
+      "id": 8834,
+      "title": "【821】羽球隊晉級大運全國賽",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8834/",
+      "filter_status": "excluded_ai",
+      "campus": "國際傳播系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 2,
+      "ai_summary": "銘傳羽球隊參加全國大專校院運動會分區錦標賽表現優異，多組選手順利晉級全國賽。"
+    },
+    {
+      "id": 8835,
+      "title": "【821】排球隊大聯賽摘亞",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8835/",
+      "filter_status": "excluded_ai",
+      "campus": "全校",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 2,
+      "ai_summary": "排球隊遠征義守大學參與大專排球聯賽三級男子決賽，克服壓力勇奪隊史第二的亞軍。"
+    },
+    {
+      "id": 8836,
+      "title": "【821】英語配音競賽4/16截止報名",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8836/",
+      "filter_status": "passed",
+      "campus": "英語教學中心",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "英語教學中心舉辦英語配音競賽並發放校外英檢獎勵金，鼓勵學生透過情境模擬提升口語表達與英語能力。"
+    },
+    {
+      "id": 8837,
+      "title": "【821】生涯適性測驗週二施測",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8837/",
+      "filter_status": "passed",
+      "campus": "前程規劃處職涯輔導組",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "前程規劃處舉辦生涯適性測驗與專題演講，協助學生自我探索並建立正確職場與學習態度。"
+    },
+    {
+      "id": 8838,
+      "title": "【821】兩場勞動教育講座歡迎聆聽",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8838/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "桃銘職涯輔導組舉辦勞動教育講座，邀請就服站站長講解求職防陷阱與勞動權益，保障學生就業安全。"
+    },
+    {
+      "id": 8839,
+      "title": "【821】活力運動週歡迎報名",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8839/",
+      "filter_status": "passed",
+      "campus": "體育室",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "體育室舉辦活力運動週系列活動，結合專題講座與趣味競賽，協助學生釋放壓力並促進身心健康。"
+    },
+    {
+      "id": 8840,
+      "title": "【821】大二體適能檢測舉行",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8840/",
+      "filter_status": "passed",
+      "campus": "體育室",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "OP 營運"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "體育室執行大二體適能檢測，透過各項體能指標評估促進學生健康管理，落實健康校園理念。"
+    },
+    {
+      "id": 8841,
+      "title": "【821】校慶週歡喜熱身",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8841/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "桃園學生自治會舉辦55校慶週活動，融合台灣廟會文化與園遊會，吸引外籍生參與，促進文化交流與校園共融。"
+    },
+    {
+      "id": 8842,
+      "title": "【821】校慶週歡喜熱身2",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8842/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "台北校區舉辦校際聯合愛心勸募義賣，師生及義工熱情投入，募款所得捐助罕見疾病基金會、家扶中心及偏鄉國小，善盡大學社會責任。"
+    },
+    {
+      "id": 8843,
+      "title": "【821】聖石傳說你找到沒？",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8843/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8844,
+      "title": "【821】第六屆微笑國際先生小姐選拔",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8844/",
+      "filter_status": "passed",
+      "campus": "兩校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "兩校區學生會辦理微笑國際先生小姐選拔與系列講座，涵蓋自信培養、禮節及溝通藝術，提升學生國際視野與全人素養。"
+    },
+    {
+      "id": 8845,
+      "title": "【821】教職員生閱(悅)讀會核准名單",
+      "published_at": "2012-03-26T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8845/",
+      "filter_status": "passed",
+      "campus": "台北與桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "學校核准多組教職員生悅(閱)讀會補助，透過團體互動激發讀書風氣，並核發教育訓練時數認證，營造永續學習校園。"
+    },
+    {
+      "id": 8776,
+      "title": "【55特】啦啦舞戰報／安管系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8776/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8777,
+      "title": "【55特】啦啦舞戰報／法律學院",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8777/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8778,
+      "title": "【55特】啦啦舞戰報／品設系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8778/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8779,
+      "title": "【55特】啦啦舞戰報／建築系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8779/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8780,
+      "title": "【55特】啦啦舞戰報／風保系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8780/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8781,
+      "title": "【55特】啦啦舞戰報／財金系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8781/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8782,
+      "title": "【55特】啦啦舞戰報／商設系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8782/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8783,
+      "title": "【55特】啦啦舞戰報／國企系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8783/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8784,
+      "title": "【55特】啦啦舞戰報／國際學院",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8784/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8785,
+      "title": "【55特】啦啦舞戰報／統資系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8785/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8786,
+      "title": "【55特】啦啦舞戰報／都防系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8786/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8787,
+      "title": "【55特】啦啦舞戰報／華教系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8787/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8788,
+      "title": "【55特】啦啦舞戰報／傳播學院",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8788/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8789,
+      "title": "【55特】啦啦舞戰報／會計系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8789/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8790,
+      "title": "【55特】啦啦舞戰報／經濟系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8790/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8791,
+      "title": "【55特】啦啦舞戰報／資工系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8791/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8792,
+      "title": "【55特】啦啦舞戰報／資傳系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8792/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8793,
+      "title": "【55特】啦啦舞戰報／資管系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8793/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8794,
+      "title": "【55特】啦啦舞戰報／電子系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8794/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8795,
+      "title": "【55特】啦啦舞戰報／數媒系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8795/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8796,
+      "title": "【55特】啦啦舞戰報／應中系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8796/",
+      "filter_status": "passed",
+      "campus": "應中系",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "應中系創意啦啦舞挑戰同性戀議題，以彩虹軍團傳遞包容、自由、平等價值，喚起大眾對多元社群的尊重與理解，展現社會關懷。"
+    },
+    {
+      "id": 8797,
+      "title": "【55特】啦啦舞戰報／應日系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8797/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8798,
+      "title": "【55特】啦啦舞戰報／應英系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8798/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8799,
+      "title": "【55特】啦啦舞戰報／醫工系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8799/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8800,
+      "title": "【55特】啦啦舞戰報／醫管系",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8800/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8801,
+      "title": "【55特】啦啦舞戰報／觀光學院",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8801/",
+      "filter_status": "passed",
+      "campus": "觀光學院",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "觀光學院以「愛護地球，推動綠色觀光」為主題參與啦啦舞競賽，透過舞蹈與創意道具呼籲重視環保與永續。"
+    },
+    {
+      "id": 8802,
+      "title": "【55特】啦啦舞戰報／創意啦啦舞蹈錦標賽評分辦法",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8802/",
+      "filter_status": "excluded_ai",
+      "campus": "體育室",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "公告55屆創意啦啦舞錦標賽評分辦法與評分標準，旨在提昇學生健康體能與團隊精神。"
+    },
+    {
+      "id": 8803,
+      "title": "【55特】創意啦啦舞錦標賽／即時資訊／預測送禮活動",
+      "published_at": "2012-03-22T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8803/",
+      "filter_status": "excluded_ai",
+      "campus": "全校",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "報導55屆創意啦啦舞錦標賽得獎名單與即時資訊，電通系拿下二連霸。"
+    },
+    {
+      "id": 8772,
+      "title": "【55特】啦啦舞戰報／公事系",
+      "published_at": "2012-03-21T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8772/",
+      "filter_status": "excluded_ai",
+      "campus": "公事系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "公事系參與55屆啦啦舞競賽，以時尚風主題展現動感與團隊向心力。"
+    },
+    {
+      "id": 8773,
+      "title": "【55特】啦啦舞戰報／心理系",
+      "published_at": "2012-03-21T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8773/",
+      "filter_status": "excluded_ai",
+      "campus": "心理系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "心理系以70、80年代復古主題參與啦啦舞競賽，展現跨時空的情境設計與團隊凝聚力。"
+    },
+    {
+      "id": 8774,
+      "title": "【55特】啦啦舞戰報／生科系",
+      "published_at": "2012-03-21T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8774/",
+      "filter_status": "excluded_ai",
+      "campus": "生科系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "生科系以重溫大一清澀時光為主題參與啦啦舞競賽，結合LED光條與大型機器人道具。"
+    },
+    {
+      "id": 8775,
+      "title": "【55特】啦啦舞戰報／企管系",
+      "published_at": "2012-03-21T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8775/",
+      "filter_status": "excluded_ai",
+      "campus": "企管系",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 1,
+      "ai_summary": "企管系以畢業慶典音樂會為主題參與啦啦舞競賽，展現大學生涯收穫的時刻。"
+    },
+    {
+      "id": 8730,
+      "title": "【820】教育部參事陳德華週二談大學評鑑",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8730/",
+      "filter_status": "passed",
+      "campus": "全校治理",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "邀請教育部參事陳德華主講大學評鑑制度，並安排親職教育與量化研究專題演講。"
+    },
+    {
+      "id": 8731,
+      "title": "【820】莊佳琦策劃攝影國際研討 高志尊發表影像蒐研",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8731/",
+      "filter_status": "passed",
+      "campus": "數位媒體學系 / 商品設計學系",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程",
+        "IN 創新"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "數媒系莊佳琦老師擔任國際研討會論文組召集人，商設系高志尊主任將發表日治時期影像蒐研與數位保存計畫。"
+    },
+    {
+      "id": 8732,
+      "title": "【820】都市再生設計擂台賽建築都防好創意",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8732/",
+      "filter_status": "passed",
+      "campus": "建築學系 / 都市計畫與防災學系",
+      "lens": "地方創生",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "IN 創新"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "建築系與都防系學生參與桃園市都市再生設計擂台賽表現優異，結合永續、防災與綠意規劃鐵路沿線空間。"
+    },
+    {
+      "id": 8733,
+      "title": "【820】商設畢展週二登場",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8733/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "商設系第19屆畢業生於桃園校區舉辦「ON釐米Unlimited」畢業成果展，展出平面、包裝及應用藝術等31個組別，呈現大學四年的學習成果與生活體驗創意。"
+    },
+    {
+      "id": 8734,
+      "title": "【820】嘉賓賀校慶 頒王洪瑞客座教授",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8734/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學舉辦55週年校慶，迎來美、日、韓、中等百餘位海內外嘉賓與多所大學校長參與，並頒發河北大學校長王洪瑞客座教授聘書，深化國際及兩岸學術交流。"
+    },
+    {
+      "id": 8735,
+      "title": "【820】文藝走廊",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8735/",
+      "filter_status": "excluded_ai",
+      "campus": "桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": "商設系舉辦「我是誰-個人形象識別體系設計」學生作品展，透過企業識別基礎作業與專題操作，讓學生重新認識與定義自己。"
+    },
+    {
+      "id": 8736,
+      "title": "【820Enews】English News Summary",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8736/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "MCU celebrates its 55th anniversary with global guests, sports events, and alumni activities, highlighting international cooperation and community engagement."
+    },
+    {
+      "id": 8737,
+      "title": "【820】校慶表揚學術研究成果 洪啟東等獲產學合作獎勵",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8737/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊",
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "本校為鼓勵教師從事學術與產學合作研究，頒發100學年度學術研究成果獎勵及產學合作獎勵，總獎金超過360萬元，並發放行政管理費回饋以提升研究動能。"
+    },
+    {
+      "id": 8738,
+      "title": "【820】75位資深員工獲表揚 林靜卿等3人滿40年",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8738/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 403 職業安全衛生"
+      ],
+      "stars_tags": [
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學55週年校慶表揚75位資深教職員工，感謝其長年奉獻心力。其中服務滿40年有3人、30年8人、20年10人、10年54人，展現穩定優良的人力資源治理。"
+    },
+    {
+      "id": 8739,
+      "title": "【820】莊懿妃等9位教學特優教師受獎",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8739/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "為鼓勵教學卓越並提升教學品質，99學年度共有9位專任教師獲得教學特優教師獎勵，於校慶酒會受獎並頒發獎牌及獎金以茲鼓勵。"
+    },
+    {
+      "id": 8740,
+      "title": "【820】本校與日本白鷗大學3/23締盟姐妹校",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8740/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學於55週年校慶前夕與日本白鷗大學正式締結姊妹校，由校長李校長與白鷗大學校長森山真弓代表簽署，進一步拓展國際教育合作夥伴關係。"
+    },
+    {
+      "id": 8742,
+      "title": "【820】淮北大學來訪",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8742/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "淮北市人民政府市長牛弩韜率領經貿與產官學代表團蒞臨桃園校區參訪，在中華工商文化經貿促進協會陪同下進行交流。"
+    },
+    {
+      "id": 8743,
+      "title": "【820】55週年校慶師生友同享榮耀",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8743/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "銘傳大學舉辦55週年校慶系列活動，包含校慶酒會表揚傑出教職員、全球校友會館揭幕、啦啦舞競賽及餐旅系桑椹派手作活動，凝聚師生與校友向心力。"
+    },
+    {
+      "id": 8744,
+      "title": "【820】慈青社週日中小學課輔",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8744/",
+      "filter_status": "passed",
+      "campus": "慈青社",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "慈青社前往靜思堂辦理中小學課業輔導與求學經驗分享，提供服務學習時數，展現大學社會責任與在地關懷。"
+    },
+    {
+      "id": 8745,
+      "title": "【820】信望愛社帶你探索保羅",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8745/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8746,
+      "title": "【820】梅花社POP教學課程",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8746/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8747,
+      "title": "【820】崇德志工社週五兒童讀經班",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8747/",
+      "filter_status": "passed",
+      "campus": "崇德志工社",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "崇德志工社前往龜山國小辦理兒童讀經班，並赴陽明養護中心與愛愛院服務，提供服務學習時數。"
+    },
+    {
+      "id": 8748,
+      "title": "【820】第2屆全球校友年會圓滿",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8748/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8749,
+      "title": "【820】國民外交社教做專屬面具",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8749/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8750,
+      "title": "【820】日研社週五日本文化講座",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8750/",
+      "filter_status": "passed",
+      "campus": "日研社",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "日研社舉辦日本文化講座，邀請產界人士分享日本文化與禮儀，促進跨文化理解與學習。"
+    },
+    {
+      "id": 8751,
+      "title": "【820】羽球校隊華岡盃表現亮眼",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8751/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8752,
+      "title": "【820】僑生春季聯誼會熱鬧交誼",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8752/",
+      "filter_status": "passed",
+      "campus": "僑生聯誼",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "本校120位僑生參與北區大專院校僑生春季聯誼會，透過園遊會與跨校交流促進多元文化共融。"
+    },
+    {
+      "id": 8753,
+      "title": "【820】捐肝救父的胡家豪",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8753/",
+      "filter_status": "passed",
+      "campus": "觀一乙",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 2,
+      "ai_summary": "觀一乙胡家豪同學捐肝救父，展現孝心與勇氣，經休養後已順利返校復原正常上課。"
+    },
+    {
+      "id": 8754,
+      "title": "【820】中文聽說讀寫嚇嚇叫的巴祐寧",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8754/",
+      "filter_status": "passed",
+      "campus": "全校",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 404 訓練與教育",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 3,
+      "ai_summary": "來自布吉納法索的學生巴祐寧透過融入在地生活與學習中文的堅持，克服文化差異並榮獲中文演講與散文比賽佳績，展現跨國多元共融與積極學習的精神。"
+    },
+    {
+      "id": 8755,
+      "title": "【820】「多元性別」有獎徵答",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8755/",
+      "filter_status": "passed",
+      "campus": "台北校區、桃園校區",
+      "lens": "十力教育",
+      "gri_tags": [
+        "GRI 404 訓練與教育"
+      ],
+      "stars_tags": [
+        "AC 課程"
+      ],
+      "maturity_score": 2,
+      "ai_summary": "前程規劃處舉辦多元性別有獎徵答活動，藉此提升校內師生對多元性別議題的認識與尊重，促進校園社會共融。"
+    },
+    {
+      "id": 8756,
+      "title": "【820】電子資源Fun時事 有獎徵答",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8756/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8757,
+      "title": "【820】學習講座．自學計畫",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8757/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8758,
+      "title": "【820】101級畢業生專屬MV製作中",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8758/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8759,
+      "title": "【820】語言測驗看板",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8759/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
+    },
+    {
+      "id": 8760,
+      "title": "【820】衛保組健康邀約",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8760/",
+      "filter_status": "passed",
+      "campus": "台北校區、桃園校區",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 403 職業安全衛生",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "OP 營運",
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "衛保組結合地方衛生機關舉辦健康篩檢與防治講座，推動預防醫學觀念，照顧教職員工及社區居民的健康與福祉。"
+    },
+    {
+      "id": 8761,
+      "title": "【820】前進越南蒙古招生 拜訪姊妹校",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8761/",
+      "filter_status": "passed",
+      "campus": "國際教育交流處",
+      "lens": "跨國共融",
+      "gri_tags": [
+        "GRI 203 間接經濟衝擊"
+      ],
+      "stars_tags": [
+        "EN 社會參與"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "國際教育交流處赴越南與蒙古拓展高等教育國際合作，推動雙聯課程與華語文教學國際論壇，深化國際學術交流與跨國教育共融。"
+    },
+    {
+      "id": 8762,
+      "title": "【820】樹立典範護地球 植樹減碳在銘傳",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8762/",
+      "filter_status": "passed",
+      "campus": "桃園校區",
+      "lens": "淨零校園",
+      "gri_tags": [
+        "GRI 304 生物多樣性",
+        "GRI 305 排放",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "OP 營運",
+        "EN 社會參與"
+      ],
+      "maturity_score": 5,
+      "ai_summary": "桃園縣政府與銘傳大學聯合舉辦植樹減碳活動，師生與在地居民攜手綠化校園，落實減碳與生物多樣性維護，深化社區化大學之永續價值。"
+    },
+    {
+      "id": 8763,
+      "title": "【820】拔河．田徑錦標賽成績看過來",
+      "published_at": "2012-03-19T00:00:00",
+      "wp_url": "https://www.week.mcu.edu.tw/8763/",
+      "filter_status": "excluded_ai",
+      "campus": "",
+      "lens": "全校治理",
+      "gri_tags": [],
+      "stars_tags": [],
+      "maturity_score": 1,
+      "ai_summary": ""
     }
   ]
 }
