@@ -93,7 +93,7 @@ export function ArchitecturePage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { label: "母體總量", value: `${stats.corpusTotal.toLocaleString()} 篇`, sub: "啟動基數 20,561 篇 + 持續新增報導" },
-              { label: "已盤點篇數", value: `${stats.totalFetched.toLocaleString()} 篇`, sub: `更新至 ${stats.lastUpdated}` },
+              { label: "已盤點篇數", value: `${stats.totalFetched.toLocaleString()} 篇`, sub: `白名單核心分類｜更新至 ${stats.lastUpdated}` },
               { label: "有效永續語料", value: `${stats.passedAi.toLocaleString()} 篇`, sub: "通過雙軌指標對齊" },
               { label: "已成形跨年度故事線", value: `${stats.matureCount + stats.incubatingCount} 條`, sub: `直通車 ${stats.matureCount} ｜ 孵化室 ${stats.incubatingCount}` },
             ].map((kpi) => (
@@ -103,6 +103,19 @@ export function ArchitecturePage() {
                 <p className="text-[11px] text-amber-400/90 mt-1">{kpi.sub}</p>
               </div>
             ))}
+          </div>
+
+          {/* MRV 母體帳目透明揭露條 */}
+          <div className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+            <span>
+              <strong className="text-slate-200">MRV 語料帳目核對：</strong>
+              母體總量 <span className="text-white font-semibold">{stats.corpusTotal.toLocaleString()}</span> 篇
+              ＝ 白名單核心新聞已盤點 <span className="text-emerald-400 font-semibold">{stats.totalFetched.toLocaleString()}</span> 篇
+              ＋ 非白名單分類排除 <span className="text-slate-300 font-semibold">{Math.max(0, stats.corpusTotal - stats.totalFetched).toLocaleString()}</span> 篇
+            </span>
+            <span className="text-[11px] text-slate-400">
+              （非白名單分類包含純行政公告、英語新聞、一般活動剪影等，不納入 AI 盤點；若母體因新行政公告增加，排除數將同步跳動）
+            </span>
           </div>
 
           {/* 唯一整合版：語料淘金與校務脈絡動態全景圖 */}
