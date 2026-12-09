@@ -106,16 +106,22 @@ export function ArchitecturePage() {
           </div>
 
           {/* MRV 母體帳目透明揭露條 */}
-          <div className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
-            <span>
-              <strong className="text-slate-200">MRV 語料帳目核對：</strong>
-              母體總量 <span className="text-white font-semibold">{stats.corpusTotal.toLocaleString()}</span> 篇
-              ＝ 白名單核心新聞已盤點 <span className="text-emerald-400 font-semibold">{stats.totalFetched.toLocaleString()}</span> 篇
-              ＋ 非白名單分類排除 <span className="text-slate-300 font-semibold">{Math.max(0, stats.corpusTotal - stats.totalFetched).toLocaleString()}</span> 篇
-            </span>
-            <span className="text-[11px] text-slate-400">
-              （非白名單分類包含純行政公告、英語新聞、一般活動剪影等，不納入 AI 盤點；若母體因新行政公告增加，排除數將同步跳動）
-            </span>
+          <div className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 flex flex-col gap-1.5 text-xs text-[#94A3B8]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <strong className="text-slate-200">MRV 完整漏斗帳目核對：</strong>
+              <span>母體總量 <strong className="text-white">{stats.corpusTotal.toLocaleString()}</strong> 篇</span>
+              <span className="text-slate-500">➔</span>
+              <span>略過非白名單分類 <strong className="text-slate-300">{Math.max(0, stats.corpusTotal - stats.totalFetched).toLocaleString()}</strong> 篇</span>
+              <span className="text-slate-500">➔</span>
+              <span>進入盤點 <strong className="text-amber-300">{stats.totalFetched.toLocaleString()}</strong> 篇</span>
+              <span className="text-slate-500">➔</span>
+              <span>攔截無涉永續雜訊 <strong className="text-rose-300">{Math.max(0, stats.totalFetched - stats.passedAi).toLocaleString()}</strong> 篇</span>
+              <span className="text-slate-500">➔</span>
+              <span>有效永續語料 <strong className="text-emerald-400">{stats.passedAi.toLocaleString()}</strong> 篇</span>
+            </div>
+            <p className="text-[11px] text-slate-400">
+              註：非白名單分類（純行政公告、英語新聞、一般活動剪影等）不納入 AI 盤點；若母體因新行政公告增加，該項排除數將同步跳動，確保全鏈路數字零誤差。
+            </p>
           </div>
 
           {/* 唯一整合版：語料淘金與校務脈絡動態全景圖 */}
