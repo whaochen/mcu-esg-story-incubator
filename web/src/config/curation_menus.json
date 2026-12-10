@@ -86,6 +86,66 @@
         "expressLimit": 5,
         "incubatingLimit": 3
       }
+    },
+    {
+      "id": "menu_g_ai_empowerment",
+      "label": "🍽️ 菜單 G｜AI 增能轉型桌",
+      "desc": "聚焦生成式 AI 導入教學、智慧校園治理、跨領域數位賦能、大數據應用與資訊安全等跨年度數位轉型軌跡。",
+      "mode": "scoped",
+      "filterRule": {
+        "keywords": [
+          "ai",
+          "人工智慧",
+          "生成式",
+          "智慧校園",
+          "數位轉型",
+          "數位賦能",
+          "大數據",
+          "雲端",
+          "資安",
+          "元宇宙",
+          "程式",
+          "智慧教學",
+          "自動化",
+          "in ",
+          "ac ",
+          "pa "
+        ],
+        "grouping": "campus",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "menu_h_industry_startup",
+      "label": "🍽️ 菜單 H｜產學創新創業桌",
+      "desc": "嚴選產學合作、創新育成、師生創業競賽、專利技轉、企業實習與校友產業鏈結等跨年度實務與創新能量。",
+      "mode": "scoped",
+      "filterRule": {
+        "keywords": [
+          "產學",
+          "創新創業",
+          "育成",
+          "新創",
+          "創業",
+          "專利",
+          "技轉",
+          "企業實習",
+          "實習",
+          "競賽",
+          "紅點",
+          "金點",
+          "商轉",
+          "校友",
+          "產官學",
+          "gri 203",
+          "in ",
+          "en "
+        ],
+        "grouping": "campus",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
     }
   ]
 }
