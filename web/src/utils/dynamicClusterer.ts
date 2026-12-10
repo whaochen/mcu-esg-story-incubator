@@ -1,4 +1,5 @@
 import type { ConstellationStory } from "../data/mockConstellations";
+import curationMenusConfig from "../config/curation_menus.json";
 
 export interface RawDryRunArticle {
   id: number;
@@ -14,39 +15,26 @@ export interface RawDryRunArticle {
   ai_summary?: string;
 }
 
-export type MenuPresetId = "flagship" | "campus" | "standards" | "usr_social" | "netzero_edu";
+export interface MenuFilterRule {
+  themeIds?: string[];
+  campuses?: string[];
+  keywords?: string[];
+  grouping: "theme" | "campus" | "standards" | "theme_campus_indicator";
+  expressLimit?: number;
+  incubatingLimit?: number;
+}
 
-export const MENU_PRESETS: Array<{
-  id: MenuPresetId;
+export interface MenuPresetConfig {
+  id: string;
   label: string;
   desc: string;
-}> = [
-  {
-    id: "flagship",
-    label: "🍽️ 菜單 A｜全校旗艦成果桌",
-    desc: "嚴選全校最具代表性的跨年度旗艦成果（直通車 4–5 條），搭配高潛力待串聯主線（孵化室 2–3 條）。",
-  },
-  {
-    id: "campus",
-    label: "🍽️ 菜單 B｜四校區特色盤點桌",
-    desc: "依「主題 × 校區」精選各校區成熟亮點（直通車 4–6 條）與剛萌芽的校區特色線索（孵化室 3–4 條）。",
-  },
-  {
-    id: "standards",
-    label: "🍽️ 菜單 C｜GRI / STARS 評鑑專章桌",
-    desc: "對齊國際永續評鑑專章，端出證據齊全的主打故事（直通車 4–5 條）與尚待補齊量化成效的專章（孵化室 3–4 條）。",
-  },
-  {
-    id: "usr_social",
-    label: "🍽️ 菜單 D｜USR 與在地共融桌",
-    desc: "聚焦地方創生、原住民文化傳承與社區陪伴，端出各校區社會實踐成果與待延展對話線索。",
-  },
-  {
-    id: "netzero_edu",
-    label: "🍽️ 菜單 E｜淨零校園與十力教育桌",
-    desc: "聚焦節能減碳、生態循環與十力教育課程創新，呈現環境永續與教學內化的代表脈絡。",
-  },
-];
+  mode: "flagship" | "scoped";
+  filterRule: MenuFilterRule;
+}
+
+export type MenuPresetId = string;
+
+export const MENU_PRESETS: MenuPresetConfig[] = curationMenusConfig.menus as MenuPresetConfig[];
 
 const THEME_RULES: Array<{ id: string; name: string; sub: string; keywords: string[] }> = [
   {
@@ -216,19 +204,30 @@ export function computeCuratedMenu(
     return [...express, ...incubating];
   }
 
-  // 菜單 B（四校區特色）、菜單 C（GRI/STARS 專章）、菜單 D（USR 與在地共融）、菜單 E（淨零校園與十力教育）
-  const scoped =
-    preset === "usr_social"
-      ? passed.filter((a) => {
-          const t = classifyTheme(a).id;
-          return t === "indigenous-culture" || t === "usr-community";
-        })
-      : preset === "netzero_edu"
-      ? passed.filter((a) => {
-          const t = classifyTheme(a).id;
-          return t === "netzero-circular" || t === "cross-edu-global";
-        })
-      : passed;
+  const activeMenu = MENU_PRESETS.find((m) => m.id === preset) ?? MENU_PRESETS[0];
+  const rule = activeMenu.filterRule;
+
+  // 依據設定檔 filterRule 進行語料篩選（Governance-as-Config）
+  const scoped = passed.filter((a) => {
+    const hasThemeRule = Boolean(rule.themeIds?.length);
+    const hasCampusRule = Boolean(rule.campuses?.length);
+    const hasKeywordRule = Boolean(rule.keywords?.length);
+
+    if (!hasThemeRule && !hasCampusRule && !hasKeywordRule) return true;
+
+    const themeMatch = hasThemeRule ? rule.themeIds!.includes(classifyTheme(a).id) : false;
+    const campusRaw = (a.campus ?? "").toLowerCase();
+    const campusMatch = hasCampusRule ? rule.campuses!.some((c) => campusRaw.includes(c.toLowerCase())) : false;
+
+    let keywordMatch = false;
+    if (hasKeywordRule) {
+      const tags = [...(a.gri_tags ?? []), ...(a.stars_tags ?? [])].join(" ");
+      const haystack = `${a.title} ${a.ai_summary ?? ""} ${a.campus ?? ""} ${tags}`.toLowerCase();
+      keywordMatch = rule.keywords!.some((kw) => haystack.includes(kw.toLowerCase()));
+    }
+
+    return themeMatch || campusMatch || keywordMatch;
+  });
 
   const buckets = new Map<
     string,
@@ -241,22 +240,22 @@ export function computeCuratedMenu(
     const indicator = art.gri_tags?.[0] || art.stars_tags?.[0] || "一般永續";
 
     const key =
-      preset === "campus"
+      rule.grouping === "campus"
         ? `${theme.id}::${campus}`
-        : preset === "standards"
+        : rule.grouping === "standards"
         ? `${theme.id}::${indicator}`
         : `${theme.id}::${campus}::${indicator}`;
     const title =
-      preset === "campus"
+      rule.grouping === "campus"
         ? `${theme.name} × ${campus}`
-        : preset === "standards"
+        : rule.grouping === "standards"
         ? `${theme.name} × ${indicator}`
         : `${theme.name} × ${campus}`;
 
     if (!buckets.has(key)) {
       buckets.set(key, {
         title,
-        campus: preset === "standards" ? "跨校區" : campus,
+        campus: rule.grouping === "standards" ? "跨校區" : campus,
         sub: theme.sub,
         items: [],
       });
@@ -268,8 +267,11 @@ export function computeCuratedMenu(
     .filter(([, b]) => b.items.length >= 2)
     .sort((a, b) => b[1].items.length - a[1].items.length);
 
-  // 嚴選前 5 條進入直通車，中段挑出 3 條進入孵化室，避免氾濫
-  const express = valid.slice(0, 5).map(([id, b]) =>
+  const expressLimit = rule.expressLimit ?? 5;
+  const incubatingLimit = rule.incubatingLimit ?? 3;
+
+  // 嚴選前 expressLimit 條進入直通車，中段挑出 incubatingLimit 條進入孵化室，避免氾濫
+  const express = valid.slice(0, expressLimit).map(([id, b]) =>
     buildStoryObject(
       id,
       b.title,
@@ -277,11 +279,12 @@ export function computeCuratedMenu(
       b.sub,
       b.items,
       "express",
-      "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。"
+      "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。",
+      inferLensFromTheme(id.split("::")[0], b.title)
     )
   );
 
-  const incubating = valid.slice(5, 8).map(([id, b]) =>
+  const incubating = valid.slice(expressLimit, expressLimit + incubatingLimit).map(([id, b]) =>
     buildStoryObject(
       id,
       b.title,
@@ -289,7 +292,8 @@ export function computeCuratedMenu(
       b.sub,
       b.items,
       "incubating",
-      `目前累積 ${b.items.length} 篇實證，適合作為與主責單位交流共創、串聯後續進展的對話起點。`
+      `目前累積 ${b.items.length} 篇實證，適合作為與主責單位交流共創、串聯後續進展的對話起點。`,
+      inferLensFromTheme(id.split("::")[0], b.title)
     )
   );
 

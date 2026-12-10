@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-10",
+  "menus": [
+    {
+      "id": "flagship",
+      "label": "🍽️ 菜單 A｜全校旗艦成果桌",
+      "desc": "嚴選全校最具代表性的跨年度旗艦成果（直通車 4–5 條），搭配高潛力待串聯主線（孵化室 2–3 條）。",
+      "mode": "flagship",
+      "filterRule": {
+        "grouping": "theme",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "campus",
+      "label": "🍽️ 菜單 B｜四校區特色盤點桌",
+      "desc": "依「主題 × 校區」精選各校區成熟亮點（直通車 4–6 條）與剛萌芽的校區特色線索（孵化室 3–4 條）。",
+      "mode": "scoped",
+      "filterRule": {
+        "grouping": "campus",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "standards",
+      "label": "🍽️ 菜單 C｜GRI / STARS 評鑑專章桌",
+      "desc": "對齊國際永續評鑑專章，端出證據齊全的主打故事（直通車 4–5 條）與尚待補齊量化成效的專章（孵化室 3–4 條）。",
+      "mode": "scoped",
+      "filterRule": {
+        "grouping": "standards",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "usr_social",
+      "label": "🍽️ 菜單 D｜USR 與在地共融桌",
+      "desc": "聚焦地方創生、原住民文化傳承與社區陪伴，端出各校區社會實踐成果與待延展對話線索。",
+      "mode": "scoped",
+      "filterRule": {
+        "themeIds": ["indigenous-culture", "usr-community"],
+        "grouping": "theme_campus_indicator",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "netzero_edu",
+      "label": "🍽️ 菜單 E｜淨零校園與十力教育桌",
+      "desc": "聚焦節能減碳、生態循環與十力教育課程創新，呈現環境永續與教學內化的代表脈絡。",
+      "mode": "scoped",
+      "filterRule": {
+        "themeIds": ["netzero-circular", "cross-edu-global"],
+        "grouping": "theme_campus_indicator",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    },
+    {
+      "id": "international",
+      "label": "🍽️ 菜單 F｜國際教育推動桌",
+      "desc": "嚴選美國分校、國際學院、海外姊妹校交流、外籍生共融、EMI 全英語教學與跨國移地學習等跨年度國際化發展軌跡。",
+      "mode": "scoped",
+      "filterRule": {
+        "campuses": ["美國", "美國分校"],
+        "keywords": [
+          "國際",
+          "美國分校",
+          "密西根",
+          "姊妹校",
+          "交換",
+          "外籍生",
+          "境外生",
+          "海青班",
+          "雙聯",
+          "移地教學",
+          "emi",
+          "全英語",
+          "海外",
+          "跨國"
+        ],
+        "grouping": "campus",
+        "expressLimit": 5,
+        "incubatingLimit": 3
+      }
+    }
+  ]
+}
