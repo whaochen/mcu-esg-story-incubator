@@ -3,9 +3,9 @@
   "total_fetched": 16540,
   "passed_ai": 12158,
   "token_usage": {
-    "prompt_tokens": 2464,
-    "candidates_tokens": 888,
-    "total_tokens": 3352
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "total_tokens": 0
   },
   "criteria": {
     "version": "v1.0",
