@@ -114,7 +114,7 @@ export function Act2StoryThread({ story }: Act2StoryThreadProps) {
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#1E293B]">發光實線（脈絡完整）➔ 免孵直通、直接入冊</p>
+                <p className="text-sm font-semibold text-[#1E293B]">發光實線（脈絡完整）➔ 直通車・待編審</p>
                 <p className="text-xs text-slate-600 mt-0.5">
                   歷年實證齊全的故事，可作為校務政策對話與對外敘事基準版本。
                 </p>
