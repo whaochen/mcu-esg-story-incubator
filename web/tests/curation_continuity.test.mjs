@@ -166,34 +166,42 @@ test("正例：具明確系列（如山山山）且有跨年具體成效可進�
   assert.ok(express[0].title.includes("山山山"), "標題應能一眼識別該系列");
 });
 
-test("真實資料回歸：dry_run_50.json 中山山山(8篇)、大崗國小(5篇)、賴銘毅助學金(10篇，排除44382)正確串聯", () => {
+test("真實資料回歸：dry_run_50.json 固定已知 ID 子集中山山山(8篇)、大崗國小(5篇)、賴銘毅助學金(11篇，排除44382)精確串聯", () => {
   const raw = JSON.parse(
     fs.readFileSync(path.join(webDir, "public/dry_run_50.json"), "utf8")
   );
-  const passed = (raw.articles || []).filter((a) => a.filter_status === "passed");
-  const textOf = (a) => `${a.title || ""} ${a.ai_summary || ""}`;
-
-  // 1. 山山山跨地點系列
-  const shanSubset = passed.filter((a) => textOf(a).includes("山山山"));
-  const shanStories = computeCuratedMenu(shanSubset, "flagship");
-  assert.equal(shanStories.length, 1, "山山山應歸一為 1 條跨年度系列");
-  assert.equal(shanStories[0].nodes.length, 8, "山山山應完整納入 8 篇（2022–2026）");
-
-  // 2. 大崗國小魚菜共生合作系列
-  const dagangSubset = passed.filter((a) => textOf(a).includes("大崗國小"));
-  const dagangStories = computeCuratedMenu(dagangSubset, "flagship");
-  assert.equal(dagangStories.length, 1, "大崗國小應歸一為 1 條合作系列");
-  assert.equal(dagangStories[0].nodes.length, 5, "大崗國小應完整納入 5 篇（2021–2023）");
-
-  // 3. 賴銘毅助學金系列（排除 44382 傑出校友表揚）
-  const laiSubset = passed.filter((a) => textOf(a).includes("賴銘毅"));
-  const laiStories = computeCuratedMenu(laiSubset, "flagship");
-  assert.equal(laiStories.length, 1, "賴銘毅助學金應歸一為 1 條系列");
-  assert.equal(laiStories[0].nodes.length, 10, "賴銘毅助學金應納入 10 篇，排除 44382");
-  assert.ok(
-    !laiStories[0].nodes.some((n) => n.url.includes("/44382/")),
-    "44382 傑出校友表揚不得混入助學金系列"
+  const byId = new Map(
+    (raw.articles || [])
+      .filter((a) => a.filter_status === "passed")
+      .map((a) => [Number(a.id), a])
   );
+  const pickIds = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
+  const extractIds = (story) =>
+    story.nodes
+      .map((n) => {
+        const m = n.url.match(/week\.mcu\.edu\.tw\/(\d+)/);
+        return m ? Number(m[1]) : null;
+      })
+      .filter((x) => x !== null)
+      .sort((a, b) => a - b);
+
+  // 1. 山山山跨地點系列（8 篇）
+  const shanExpected = [44238, 46070, 46263, 47924, 51406, 54766, 54864, 54919].sort((a, b) => a - b);
+  const shanStories = computeCuratedMenu(pickIds(shanExpected), "flagship");
+  assert.equal(shanStories.length, 1, "山山山應歸一為 1 條跨年度系列");
+  assert.deepEqual(extractIds(shanStories[0]), shanExpected, "山山山應精確納入 8 篇");
+
+  // 2. 大崗國小魚菜共生合作系列（5 篇）
+  const dagangExpected = [40619, 42087, 42396, 42802, 45287].sort((a, b) => a - b);
+  const dagangStories = computeCuratedMenu(pickIds(dagangExpected), "flagship");
+  assert.equal(dagangStories.length, 1, "大崗國小應歸一為 1 條合作系列");
+  assert.deepEqual(extractIds(dagangStories[0]), dagangExpected, "大崗國小應精確納入 5 篇");
+
+  // 3. 賴銘毅助學金系列（11 篇納入，輸入含反例 44382 且輸出必須排除）
+  const laiExpected = [31683, 34779, 39229, 45731, 47409, 48896, 50772, 52066, 54368, 55798, 57750].sort((a, b) => a - b);
+  const laiStories = computeCuratedMenu(pickIds([...laiExpected, 44382]), "flagship");
+  assert.equal(laiStories.length, 1, "賴銘毅助學金應歸一為 1 條系列");
+  assert.deepEqual(extractIds(laiStories[0]), laiExpected, "賴銘毅助學金應精確納入 11 篇並排除 44382");
   const laiReport = evaluateStoryContinuityFrontend(laiStories[0]);
   const laiPersonCheck = laiReport.checks.find((c) => c.key === "person_continuity");
   assert.equal(laiPersonCheck?.status, "有佐證", "賴銘毅助學金跨多年度出現同一具名人物，人物延續應為有佐證");
