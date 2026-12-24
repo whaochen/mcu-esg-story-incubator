@@ -5,9 +5,17 @@
   "mature_thresholds": {
     "min_year_span": 3,
     "min_article_count": 3,
-    "require_evidence_or_institutionalization": true
+    "require_evidence_or_institutionalization": true,
+    "require_entity_or_site_continuity": true,
+    "require_supported_outcome_no_contradiction": true
   },
   "incubating_thresholds": {
     "min_article_count": 2
+  },
+  "continuity_gate": {
+    "express_label": "直通車・待編審",
+    "require_manual_verification_before_publish": true,
+    "block_express_on_contradiction": true,
+    "theme_only_destination": "語料典藏館"
   }
 }

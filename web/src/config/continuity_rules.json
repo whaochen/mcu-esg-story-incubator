@@ -1,0 +1,53 @@
+{
+  "version": "v1.0",
+  "updated_at": "2026-12-24",
+  "aliases": {
+    "大崗國小": ["桃園市龜山區大崗國小", "龜山大崗國小", "大崗國民小學"],
+    "銘傳校內農場": ["銘傳農場", "校內實驗農場", "桃園校區農場"],
+    "龍潭農場": ["龍潭有機農場", "桃園龍潭農場"],
+    "賴銘毅": ["賴銘毅校友", "賴銘毅學長"],
+    "日月光環保永續基金會": ["日月光基金會", "ASE 環保永續基金會"]
+  },
+  "person_aliases": {
+    "賴銘毅": ["賴銘毅", "賴銘毅校友", "賴銘毅會計師", "賴銘毅學長"]
+  },
+  "site_disambiguation": [
+    {
+      "group": "aquaponics_sites",
+      "distinct_sites": ["大崗國小", "銘傳校內農場", "龍潭農場"],
+      "rule": "不同場地不可因同為魚菜共生或農場主題而合併為同一設施"
+    }
+  ],
+  "dedup_rules": {
+    "repost_markers": ["轉載", "摘錄", "延伸閱讀", "預告", "回顧報導"],
+    "separate_counts": ["article_count", "event_count", "distinct_years"]
+  },
+  "manual_overrides": {
+    "splits": [],
+    "merges": [],
+    "reviews": {}
+  },
+  "series_rules": [
+    {
+      "id": "shanshanshan-series",
+      "title": "山山山生活節與市集系列",
+      "aliases": ["山山山", "山山山市集", "山山山生活節", "2026山山山生活節", "2026山山山市集"],
+      "required_cooccurrence_keywords": [],
+      "exclude_title_keywords": []
+    },
+    {
+      "id": "dagang-aquaponics-series",
+      "title": "大崗國小魚菜共生合作系列",
+      "aliases": ["大崗國小", "桃園大崗國小"],
+      "required_cooccurrence_keywords": ["魚菜共生", "食農教育", "永續教育", "永續校園", "樂齡"],
+      "exclude_title_keywords": []
+    },
+    {
+      "id": "lai-mingyi-scholarship-series",
+      "title": "賴銘毅校友助學金系列",
+      "aliases": ["賴銘毅"],
+      "required_cooccurrence_keywords": ["助學金", "獎學金", "獎助學金", "捐贈", "資助"],
+      "exclude_title_keywords": ["傑出校友"]
+    }
+  ]
+}

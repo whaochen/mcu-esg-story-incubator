@@ -39,6 +39,7 @@ def cluster_articles(
         min_cluster_size=min_cluster_size,
         metric="euclidean",
         cluster_selection_method="eom",
+        allow_single_cluster=True,
     )
     labels = clusterer.fit_predict(matrix)
 

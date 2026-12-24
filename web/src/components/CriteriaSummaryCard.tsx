@@ -57,7 +57,9 @@ export function CriteriaSummaryCard({ criteria }: { criteria: StoryCriteria }) {
           </div>
         </div>
 
-        <p className="text-xs text-stone-500">{criteria.governance_note}</p>
+        <p className="text-xs text-stone-500">
+          {criteria.governance_note}（直通車故事預設標示為「直通車・待編審」，須具備明確主體／場域連結、具體成果佐證且無未解矛盾，未經人工核實不得逕稱可直接入冊。）
+        </p>
       </div>
     </div>
   );

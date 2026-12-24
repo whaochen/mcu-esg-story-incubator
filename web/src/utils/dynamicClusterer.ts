@@ -1,5 +1,7 @@
 import type { ConstellationStory } from "../data/mockConstellations";
 import curationMenusConfig from "../config/curation_menus.json";
+import continuityRulesConfig from "../config/continuity_rules.json";
+import { evaluateStoryContinuityFrontend } from "./continuityEvaluator";
 
 export interface RawDryRunArticle {
   id: number;
@@ -135,6 +137,84 @@ function buildStoryObject(
 /**
  * 依據所選「校務策展菜單」嚴選出一桌菜（同時包含免孵直通車主菜與故事孵化室潛力線）。
  */
+function normalizeEntityAlias(raw: string): string {
+  const aliases = (continuityRulesConfig.aliases ?? {}) as Record<string, string[]>;
+  for (const [canonical, variants] of Object.entries(aliases)) {
+    if (raw === canonical || variants.includes(raw)) {
+      return canonical;
+    }
+  }
+  return raw;
+}
+
+/**
+ * 萃取具名計畫、活動系列、特定合作學校/場域或具名主體。
+ * 找不到具體共同實體時回傳 null（留在典藏館），避免把同校區、同 GRI 或泛稱硬湊成一條故事。
+ */
+function extractSpecificEntity(art: RawDryRunArticle): { key: string; title: string } | null {
+  const title = (art.title ?? "").trim();
+  const text = `${title} ${art.ai_summary ?? ""}`;
+
+  // 0. 優先依設定檔 series_rules 進行具名系列歸一（使用別名與必要共現關鍵詞，不寫死文章 ID）
+  const seriesRules = (continuityRulesConfig as {
+    series_rules?: Array<{
+      id: string;
+      title: string;
+      aliases: string[];
+      required_cooccurrence_keywords?: string[];
+      exclude_title_keywords?: string[];
+    }>;
+  }).series_rules ?? [];
+
+  for (const rule of seriesRules) {
+    const aliasHit = rule.aliases.some((a) => text.includes(a));
+    if (!aliasHit) continue;
+    const excluded = (rule.exclude_title_keywords ?? []).some((ex) => title.includes(ex));
+    if (excluded) continue;
+    const reqs = rule.required_cooccurrence_keywords ?? [];
+    if (reqs.length > 0 && !reqs.some((kw) => text.includes(kw))) continue;
+    return { key: rule.id, title: rule.title };
+  }
+
+  const genericBlacklist = new Set([
+    "銘傳一週",
+    "銘傳大學",
+    "本校",
+    "社區",
+    "校友",
+    "中心",
+    "學院",
+    "學系",
+    "活動",
+    "計畫",
+    "課程",
+    "永續",
+  ]);
+
+  // 1. 引號內具名計畫／系列（如「綠能微電網計畫」）
+  const quoted = title.match(/[「《]([^」》]{2,16})[」》]/);
+  if (quoted && quoted[1] && !genericBlacklist.has(quoted[1])) {
+    const norm = normalizeEntityAlias(quoted[1].trim());
+    return { key: norm, title: norm };
+  }
+
+  // 2. 具名學校／合作組織／特定場域
+  const orgMatch = text.match(/([一-龥]{2,6}(?:國小|國中|高中|基金會|實驗場|農場))/);
+  if (orgMatch && orgMatch[1] && !genericBlacklist.has(orgMatch[1])) {
+    const norm = normalizeEntityAlias(orgMatch[1].trim());
+    return { key: norm, title: norm };
+  }
+
+  // 3. 具名系列／計畫／競賽／聯盟專稱（排除「...頒發獎」等截斷詞）
+  const seriesMatch = title.match(/([一-龥A-Za-z0-9]{2,10}(?:報導獎|設計獎|文學獎|金點獎|聯盟|計畫|專案|市集|生活節|工作坊))/);
+  if (seriesMatch && seriesMatch[1] && !genericBlacklist.has(seriesMatch[1])) {
+    const norm = normalizeEntityAlias(seriesMatch[1].trim());
+    return { key: norm, title: norm };
+  }
+
+  return null;
+}
+
 export function computeCuratedMenu(
   articles: RawDryRunArticle[],
   preset: MenuPresetId
@@ -144,65 +224,6 @@ export function computeCuratedMenu(
     (a) => a.filter_status === "passed" && (a.maturity_score ?? 3) >= 3
   );
   if (passed.length === 0) return [];
-
-  if (preset === "flagship") {
-    // 菜單 A：主題旗艦直通車 (最多 5 條) + 高潛力細分校區孵化室 (精選 3 條)
-    const themeBuckets = new Map<string, { name: string; sub: string; items: RawDryRunArticle[] }>();
-    const campusSubBuckets = new Map<string, { title: string; campus: ConstellationStory["campus"]; sub: string; items: RawDryRunArticle[] }>();
-
-    for (const art of passed) {
-      const theme = classifyTheme(art);
-      const campus = normalizeCampus(art.campus);
-      if (!themeBuckets.has(theme.id)) {
-        themeBuckets.set(theme.id, { name: theme.name, sub: theme.sub, items: [] });
-      }
-      themeBuckets.get(theme.id)!.items.push(art);
-
-      if (campus !== "跨校區") {
-        const ck = `${theme.id}::${campus}`;
-        if (!campusSubBuckets.has(ck)) {
-          campusSubBuckets.set(ck, { title: `${theme.name} × ${campus}`, campus, sub: theme.sub, items: [] });
-        }
-        campusSubBuckets.get(ck)!.items.push(art);
-      }
-    }
-
-    const express = Array.from(themeBuckets.entries())
-      .sort((a, b) => b[1].items.length - a[1].items.length)
-      .slice(0, 5)
-      .map(([id, b]) =>
-        buildStoryObject(
-          id,
-          b.name,
-          "跨校區",
-          b.sub,
-          b.items,
-          "express",
-          "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。",
-          inferLensFromTheme(id, b.name)
-        )
-      );
-
-    // 從校區細分中挑選篇數適中（2~40 篇）的高潛力主線作為孵化室
-    const incubating = Array.from(campusSubBuckets.entries())
-      .filter(([, b]) => b.items.length >= 2)
-      .sort((a, b) => a[1].items.length - b[1].items.length)
-      .slice(0, 3)
-      .map(([id, b]) =>
-        buildStoryObject(
-          `inc-${id}`,
-          b.title,
-          b.campus,
-          b.sub,
-          b.items,
-          "incubating",
-          `目前累積 ${b.items.length} 篇校區實證，適合作為與主責單位交流共創、補齊量化成效的對話起點。`,
-          inferLensFromTheme(id.split("::")[0], b.title)
-        )
-      );
-
-    return [...express, ...incubating];
-  }
 
   const activeMenu = MENU_PRESETS.find((m) => m.id === preset) ?? MENU_PRESETS[0];
   const rule = activeMenu.filterRule;
@@ -235,22 +256,17 @@ export function computeCuratedMenu(
   >();
 
   for (const art of scoped) {
+    const entity = extractSpecificEntity(art);
+    if (!entity) continue; // 找不到具體共同實體，留在典藏館，不強行合併
+
     const theme = classifyTheme(art);
     const campus = normalizeCampus(art.campus);
-    const indicator = art.gri_tags?.[0] || art.stars_tags?.[0] || "一般永續";
-
     const key =
-      rule.grouping === "campus"
-        ? `${theme.id}::${campus}`
-        : rule.grouping === "standards"
-        ? `${theme.id}::${indicator}`
-        : `${theme.id}::${campus}::${indicator}`;
+      rule.grouping === "campus" ? `${entity.key}::${campus}` : entity.key;
     const title =
-      rule.grouping === "campus"
-        ? `${theme.name} × ${campus}`
-        : rule.grouping === "standards"
-        ? `${theme.name} × ${indicator}`
-        : `${theme.name} × ${campus}`;
+      rule.grouping === "campus" && campus !== "跨校區"
+        ? `${entity.title}（${campus}）`
+        : entity.title;
 
     if (!buckets.has(key)) {
       buckets.set(key, {
@@ -270,22 +286,9 @@ export function computeCuratedMenu(
   const expressLimit = rule.expressLimit ?? 5;
   const incubatingLimit = rule.incubatingLimit ?? 3;
 
-  // 嚴選前 expressLimit 條進入直通車，中段挑出 incubatingLimit 條進入孵化室，避免氾濫
-  const express = valid.slice(0, expressLimit).map(([id, b]) =>
-    buildStoryObject(
-      id,
-      b.title,
-      b.campus,
-      b.sub,
-      b.items,
-      "express",
-      "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。",
-      inferLensFromTheme(id.split("::")[0], b.title)
-    )
-  );
-
-  const incubating = valid.slice(expressLimit, expressLimit + incubatingLimit).map(([id, b]) =>
-    buildStoryObject(
+  // 先對候選故事執行五項延續性與證據判斷，再依真實分流結果排序與菜單截取
+  const evaluated = valid.map(([id, b]) => {
+    const draft = buildStoryObject(
       id,
       b.title,
       b.campus,
@@ -294,8 +297,26 @@ export function computeCuratedMenu(
       "incubating",
       `目前累積 ${b.items.length} 篇實證，適合作為與主責單位交流共創、串聯後續進展的對話起點。`,
       inferLensFromTheme(id.split("::")[0], b.title)
-    )
-  );
+    );
+    const report = evaluateStoryContinuityFrontend(draft);
+    const realTrack: ConstellationStory["track"] =
+      report.triageLabel === "直通車・待編審"
+        ? "express"
+        : report.triageLabel === "故事孵化室"
+        ? "incubating"
+        : "archived";
+    return {
+      ...draft,
+      track: realTrack,
+      missingPuzzle:
+        realTrack === "express"
+          ? "已通過五項延續性檢核（直通車・待編審），請編審人員核實口徑與外部佐證後納入報告書。"
+          : draft.missingPuzzle,
+    };
+  });
+
+  const express = evaluated.filter((s) => s.track === "express").slice(0, expressLimit);
+  const incubating = evaluated.filter((s) => s.track === "incubating").slice(0, incubatingLimit);
 
   return [...express, ...incubating];
 }

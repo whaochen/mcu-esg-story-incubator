@@ -1,0 +1,18 @@
+{
+  "version": "v1.0",
+  "updated_at": "2026-12-24",
+  "records": [
+    {
+      "id": "ext-dagang-ase-2026",
+      "story_id": "dagang-aquaponics",
+      "article_ids": [40619, 42802],
+      "publisher": "日月光環保永續基金會",
+      "published_at": "2026-10-02",
+      "url": "https://www.aseepsfund.org.tw/news-detail/232__8/",
+      "supported_fact": "大崗國小魚菜共生系統由國小端自主營運延續",
+      "source_relation": "partner_self_report",
+      "verification_status": "verified",
+      "note": "合作夥伴公開紀錄，佐證交棒後國小端自主運作；非獨立第三方稽核。"
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Check, ExternalLink, Compass, MessageSquareHeart, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import { EvidenceGapBadge } from "./EvidenceGapBadge";
+import { ContinuityChecksPanel } from "./ContinuityChecksPanel";
+import { evaluateStoryContinuityFrontend } from "../utils/continuityEvaluator";
 import type { ConstellationStory } from "../data/mockConstellations";
 
 interface Act3DualTrackProps {
@@ -126,6 +128,11 @@ export function Act3DualTrack({ stories }: Act3DualTrackProps) {
                       <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed pt-1">
                         {story.draftExcerpt}
                       </p>
+
+                      <ContinuityChecksPanel
+                        report={evaluateStoryContinuityFrontend(story)}
+                        department={story.department}
+                      />
                     </div>
 
                     <div className="space-y-4 pt-2">
@@ -231,7 +238,7 @@ export function Act3DualTrack({ stories }: Act3DualTrackProps) {
                 目前潛力主線皆已熟成並駛入「免孵直通車」
               </h3>
               <p className="text-base text-[#1E293B] leading-relaxed">
-                系統正持續盤點《銘傳一週》歷史與最新報導（依據目前評鑑標準：跨度 ≥ 3 年且 ≥ 3 篇直接進入直通車）。當後續語料聚類出累積 ≥ 2 篇、時間軸尚在延展中的新興校務亮點時，將自動進駐此區，作為永續處與各單位對話共創的起點。
+                系統正持續盤點《銘傳一週》歷史與最新報導（依據目前評鑑標準：須同時符合跨度 ≥ 3 年、≥ 3 篇且通過五項延續性檢核，始進入「直通車・待編審」）。當後續語料聚類出累積 ≥ 2 篇、時間軸尚在延展中或待補證的主線時，將自動進駐此區，作為永續處與各單位對話共創的起點。
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
@@ -276,6 +283,11 @@ export function Act3DualTrack({ stories }: Act3DualTrackProps) {
                     </div>
 
                     <EvidenceGapBadge story={story} />
+
+                    <ContinuityChecksPanel
+                      report={evaluateStoryContinuityFrontend(story)}
+                      department={story.department}
+                    />
                   </div>
 
                   <button
