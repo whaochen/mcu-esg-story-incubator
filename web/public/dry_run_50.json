@@ -1,11 +1,11 @@
 {
-  "corpus_total": 20623,
-  "total_fetched": 16545,
+  "corpus_total": 20628,
+  "total_fetched": 16546,
   "passed_ai": 12163,
   "token_usage": {
-    "prompt_tokens": 2065,
-    "candidates_tokens": 764,
-    "total_tokens": 2829
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "total_tokens": 0
   },
   "criteria": {
     "version": "v1.0",
@@ -14,10 +14,18 @@
     "mature_thresholds": {
       "min_year_span": 3,
       "min_article_count": 3,
-      "require_evidence_or_institutionalization": true
+      "require_evidence_or_institutionalization": true,
+      "require_entity_or_site_continuity": true,
+      "require_supported_outcome_no_contradiction": true
     },
     "incubating_thresholds": {
       "min_article_count": 2
+    },
+    "continuity_gate": {
+      "express_label": "直通車・待編審",
+      "require_manual_verification_before_publish": true,
+      "block_express_on_contradiction": true,
+      "theme_only_destination": "語料典藏館"
     }
   },
   "stories": [
@@ -343877,6 +343885,13 @@
       ],
       "maturity_score": 2,
       "ai_summary": "高雄市校友會於12/12舉辦日月潭一日輕旅行，由理事長陳麗華與輔導理事長黃瑞蓮邀集校友走訪羅莎玫瑰莊園、日月潭與向山遊客中心。活動促進校友間交流與情感連結，展現社群凝聚力與社會參與價值。"
+    },
+    {
+      "id": 57807,
+      "title": "揮汗有禮銘傳版！iPad、Switch 2等你帶回家",
+      "published_at": "2026-12-24T09:36:30",
+      "wp_url": "https://www.week.mcu.edu.tw/57807/",
+      "filter_status": "excluded_rule"
     }
   ]
 }
