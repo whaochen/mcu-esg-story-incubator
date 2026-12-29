@@ -1,11 +1,11 @@
 {
-  "corpus_total": 20631,
+  "corpus_total": 20636,
   "total_fetched": 16547,
   "passed_ai": 12164,
   "token_usage": {
-    "prompt_tokens": 1014,
-    "candidates_tokens": 240,
-    "total_tokens": 1254
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "total_tokens": 0
   },
   "criteria": {
     "version": "v1.0",
