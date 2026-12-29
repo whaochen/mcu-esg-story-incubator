@@ -1,11 +1,11 @@
 {
-  "corpus_total": 20628,
-  "total_fetched": 16546,
-  "passed_ai": 12163,
+  "corpus_total": 20631,
+  "total_fetched": 16547,
+  "passed_ai": 12164,
   "token_usage": {
-    "prompt_tokens": 0,
-    "candidates_tokens": 0,
-    "total_tokens": 0
+    "prompt_tokens": 1014,
+    "candidates_tokens": 240,
+    "total_tokens": 1254
   },
   "criteria": {
     "version": "v1.0",
@@ -799,7 +799,7 @@
         "OP 營運"
       ],
       "missingPuzzle": "時間軸與紀實脈絡已臻完整，可作為對外溝通與校務政策對話之基準版本。",
-      "draftExcerpt": "美東校友會於12月12日舉辦聖誕聯歡餐會，凝聚海外校友與新舊成員情誼。活動由校友分工合作規劃，展現跨世代交流與海外社群凝聚力，延續母校情緣並促進社區互助。",
+      "draftExcerpt": "銘傳大學傑出校友、龍寶建設董事長張麗莉於交屋33年後仍親自出席社區區權會，主動分擔地下室修繕工程款，並實踐長期陪伴與關懷住戶的承諾，展現卓越的企業社會責任與永續治理價值。",
       "nodes": [
         {
           "year": 2004,
@@ -26924,6 +26924,12 @@
           "title": "美東校友會聖誕聯歡 新舊校友歡聚迎新年",
           "url": "https://www.week.mcu.edu.tw/57787/",
           "excerpt": "美東校友會於12月12日舉辦聖誕聯歡餐會，凝聚海外校友與新舊成員情誼。活動由校友分工合作規劃，展現跨世代交流與海外社群凝聚力，延續母校情緣並促進社區互助。"
+        },
+        {
+          "year": 2026,
+          "title": "交屋33年仍守護住戶 龍寶建設董事長張麗莉親赴區權會獲讚",
+          "url": "https://www.week.mcu.edu.tw/57821/",
+          "excerpt": "銘傳大學傑出校友、龍寶建設董事長張麗莉於交屋33年後仍親自出席社區區權會，主動分擔地下室修繕工程款，並實踐長期陪伴與關懷住戶的承諾，展現卓越的企業社會責任與永續治理價值。"
         }
       ]
     },
@@ -343892,6 +343898,25 @@
       "published_at": "2026-12-24T09:36:30",
       "wp_url": "https://www.week.mcu.edu.tw/57807/",
       "filter_status": "excluded_rule"
+    },
+    {
+      "id": 57821,
+      "title": "交屋33年仍守護住戶 龍寶建設董事長張麗莉親赴區權會獲讚",
+      "published_at": "2026-12-28T15:10:31",
+      "wp_url": "https://www.week.mcu.edu.tw/57821/",
+      "filter_status": "passed",
+      "campus": "台北校區",
+      "lens": "全校治理",
+      "gri_tags": [
+        "GRI 102 治理",
+        "GRI 413 當地社區"
+      ],
+      "stars_tags": [
+        "EN 社會參與",
+        "PA 規劃與行政"
+      ],
+      "maturity_score": 4,
+      "ai_summary": "銘傳大學傑出校友、龍寶建設董事長張麗莉於交屋33年後仍親自出席社區區權會，主動分擔地下室修繕工程款，並實踐長期陪伴與關懷住戶的承諾，展現卓越的企業社會責任與永續治理價值。"
     }
   ]
 }
